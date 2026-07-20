@@ -15,8 +15,11 @@ export const Route = createFileRoute("/users/$userId/")({
     try {
       const [user] = await Promise.all([
         context.queryClient.ensureQueryData(users.get.queryOptions({ userId })),
-        context.queryClient.ensureInfiniteQueryData(
-          users.activity.infiniteQueryOptions({ userId }),
+        context.queryClient.ensureQueryData(
+          users.videosPreview.queryOptions({ userId }),
+        ),
+        context.queryClient.ensureQueryData(
+          users.activityPreview.queryOptions({ userId }),
         ),
       ])
       return { user }
