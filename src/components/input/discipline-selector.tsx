@@ -1,5 +1,5 @@
 import { Badge } from "~/components/ui/badge"
-import { USER_DISCIPLINES, type UserDiscipline } from "~/db/schema"
+import { USER_DISCIPLINES, type UserDiscipline } from "~/db/enums"
 import { cn } from "~/lib/utils"
 
 const DISCIPLINE_LABELS: Record<UserDiscipline, string> = {

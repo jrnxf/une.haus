@@ -1,6 +1,6 @@
 import { z } from "zod"
 
-import { TRICK_SUBMISSION_STATUSES, USER_DISCIPLINES } from "~/db/schema"
+import { TRICK_SUBMISSION_STATUSES, USER_DISCIPLINES } from "~/db/enums"
 
 const commaArrayOf = <T extends string>(enumValues: readonly [T, ...T[]]) =>
   z

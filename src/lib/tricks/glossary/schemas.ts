@@ -4,7 +4,7 @@ import {
   GLOSSARY_PROPOSAL_ACTIONS,
   GLOSSARY_PROPOSAL_TYPES,
   TRICK_SUBMISSION_STATUSES,
-} from "~/db/schema"
+} from "~/db/enums"
 
 export const createGlossaryProposalSchema = z.object({
   action: z.enum(GLOSSARY_PROPOSAL_ACTIONS),
