@@ -2,9 +2,8 @@ import "@tanstack/react-start/server-only"
 import { and, eq, sql } from "drizzle-orm"
 
 import { db } from "~/db"
+import { type NotificationEntityType, type NotificationType } from "~/db/enums"
 import {
-  type NotificationEntityType,
-  type NotificationType,
   notifications,
   userFollows,
   userNotificationSettings,

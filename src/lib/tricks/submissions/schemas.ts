@@ -1,10 +1,7 @@
 import getYoutubeVideoId from "get-youtube-id"
 import { z } from "zod"
 
-import {
-  TRICK_RELATIONSHIP_TYPES,
-  TRICK_SUBMISSION_STATUSES,
-} from "~/db/schema"
+import { TRICK_RELATIONSHIP_TYPES, TRICK_SUBMISSION_STATUSES } from "~/db/enums"
 
 // Submission relationship schema
 const submissionRelationshipSchema = z.object({

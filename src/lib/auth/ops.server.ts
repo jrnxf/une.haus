@@ -5,13 +5,8 @@ import { Resend } from "resend"
 
 import AuthCodeTemplate from "../../../emails/auth-code"
 import { db } from "~/db"
-import {
-  authCodes,
-  type USER_DISCIPLINES,
-  userLocations,
-  userSocials,
-  users,
-} from "~/db/schema"
+import { type USER_DISCIPLINES } from "~/db/enums"
+import { authCodes, userLocations, userSocials, users } from "~/db/schema"
 import { rateLimit } from "~/lib/auth/rate-limit"
 import { env } from "~/lib/env"
 import { logger } from "~/lib/logger"

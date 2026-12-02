@@ -1,6 +1,6 @@
 import { z } from "zod"
 
-import { USER_DISCIPLINES } from "~/db/schema"
+import { USER_DISCIPLINES } from "~/db/enums"
 import { commaArrayOf } from "~/lib/schema-utils"
 
 export const listUsersSchema = z.object({

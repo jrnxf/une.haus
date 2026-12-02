@@ -1,8 +1,8 @@
 import { asc, count, desc, eq } from "drizzle-orm"
 import { z } from "zod"
 
+import { USER_DISCIPLINES } from "~/db/enums"
 import {
-  USER_DISCIPLINES,
   muxVideos,
   users,
   utvVideoLikes,

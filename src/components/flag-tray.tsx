@@ -12,7 +12,7 @@ import {
 } from "~/components/ui/tooltip"
 import { useFlagContent } from "~/lib/flags/hooks"
 
-import type { FlagEntityType } from "~/db/schema"
+import type { FlagEntityType } from "~/db/enums"
 
 type FlagTrayProps = {
   entityType: FlagEntityType
