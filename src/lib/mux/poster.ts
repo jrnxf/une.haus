@@ -27,3 +27,23 @@ export function getMuxPoster({
     },
   })
 }
+
+// A `srcset` of the same poster at several widths, so the browser fetches
+// the smallest one that fills the slot at the screen's pixel density.
+export function getMuxPosterSrcSet({
+  playbackId,
+  widths,
+  time = 0,
+}: {
+  playbackId: null | string | undefined
+  widths: number[]
+  time?: number
+}) {
+  if (!playbackId) {
+    return undefined
+  }
+
+  return widths
+    .map((width) => `${getMuxPoster({ playbackId, width, time })} ${width}w`)
+    .join(", ")
+}
