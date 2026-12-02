@@ -204,6 +204,10 @@ function HeroPanel({ hero }: { hero: HomeHero }) {
         // Full width below lg, then 7 of 12 columns of a max-w-6xl board:
         // never wider than about 640px.
         sizes="(min-width: 1024px) 640px, calc(100vw - 2rem)"
+        // The hero is the LCP element. High priority keeps it ahead of the
+        // route chunks and loader fetches that viewport preload starts.
+        // React copies this onto the SSR preload link.
+        fetchPriority="high"
         alt=""
         className="absolute inset-0 size-full object-cover transition-transform duration-500 ease-out group-hover:scale-103"
       />
