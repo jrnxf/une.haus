@@ -15,7 +15,7 @@ import {
 } from "lucide-react"
 
 import { StackItUpIcon } from "~/components/icons/stack-it-up-icon"
-import { type NotificationEntityType, type NotificationType } from "~/db/schema"
+import { type NotificationEntityType, type NotificationType } from "~/db/enums"
 
 function ContentIcon({ entityType }: { entityType?: NotificationEntityType }) {
   switch (entityType) {

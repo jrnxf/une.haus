@@ -13,7 +13,7 @@ import { Button } from "~/components/ui/button"
 import { CodeViewer } from "~/components/ui/code-viewer"
 import { DiffViewer } from "~/components/ui/diff-viewer"
 import { VideoPlayer } from "~/components/video-player"
-import { type FlagEntityType } from "~/db/schema"
+import { type FlagEntityType } from "~/db/enums"
 import { useQueueMutation } from "~/lib/admin/hooks"
 import {
   glossaryEditReview,

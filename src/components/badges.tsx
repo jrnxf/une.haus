@@ -1,5 +1,5 @@
 import { Badge } from "~/components/ui/badge"
-import { type UserDiscipline } from "~/db/schema"
+import { type UserDiscipline } from "~/db/enums"
 import { cn } from "~/lib/utils"
 
 type BadgesProps = {

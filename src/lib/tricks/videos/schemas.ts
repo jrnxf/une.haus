@@ -1,6 +1,6 @@
 import { z } from "zod"
 
-import { TRICK_VIDEO_STATUSES } from "~/db/schema"
+import { TRICK_VIDEO_STATUSES } from "~/db/enums"
 
 // Shared quick-reject copy for the admin review surfaces
 export const MULTIPLE_TRICKS_REJECTION =

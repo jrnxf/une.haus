@@ -3,7 +3,7 @@ import { and, asc, desc, eq, getTableName } from "drizzle-orm"
 import { type AnySQLiteColumn, type SQLiteTable } from "drizzle-orm/sqlite-core"
 
 import { db } from "~/db"
-import { type NotificationEntityType } from "~/db/schema"
+import { type NotificationEntityType } from "~/db/enums"
 import { columnKey } from "~/lib/engagement/column-key.server"
 import {
   type EngagementContentType,

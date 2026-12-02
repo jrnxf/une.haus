@@ -1,7 +1,7 @@
 import getYoutubeVideoId from "get-youtube-id"
 import { z } from "zod"
 
-import { POST_TAGS } from "~/db/schema"
+import { POST_TAGS } from "~/db/enums"
 import { commaArrayOf } from "~/lib/schema-utils"
 
 export const getPostSchema = z.object({
