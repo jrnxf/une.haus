@@ -15,7 +15,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "~/components/ui/avatar"
 import { buttonVariants } from "~/components/ui/button"
 import { useAskThread } from "~/lib/ask/thread-context"
 import { home } from "~/lib/home"
-import { getMuxPoster, getMuxPosterSrcSet } from "~/lib/mux/poster"
+import { getMuxPosterSrcSet, getOptimizedMuxPoster } from "~/lib/mux/poster"
 import { SITE_NAME, SITE_URL, seo } from "~/lib/seo"
 import { useSessionUser } from "~/lib/session/hooks"
 import { cn } from "~/lib/utils"
@@ -193,7 +193,10 @@ function HeroPanel({ hero }: { hero: HomeHero }) {
   return (
     <HeroLink hero={hero}>
       <img
-        src={getMuxPoster({ playbackId: hero.playbackId, width: 1280 })}
+        src={getOptimizedMuxPoster({
+          playbackId: hero.playbackId,
+          width: 1280,
+        })}
         srcSet={getMuxPosterSrcSet({
           playbackId: hero.playbackId,
           widths: HERO_WIDTHS,
