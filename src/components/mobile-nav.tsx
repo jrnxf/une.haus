@@ -143,6 +143,7 @@ function MobileNavFooter() {
           <DropdownMenu>
             <DropdownMenuTrigger
               render={
+                // oxlint-disable-next-line jsx-a11y/control-has-associated-label -- the trigger renders the user name inside it
                 <button className="hover:bg-accent/50 relative flex items-center gap-2 rounded-md p-1 pr-2" />
               }
             >
