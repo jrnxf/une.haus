@@ -83,7 +83,7 @@ group:
   recency") and `:134` ("listGrouped unreadOnly filters out read groups and
   counts only unread rows"). These MUST pass unchanged.
 - Table/columns (snake_case in SQL): `notifications(id, user_id, actor_id,
-type, entity_type, entity_id, data, read_at, created_at)`; actors come from
+  type, entity_type, entity_id, data, read_at, created_at)`; actors come from
   `users(id, name, avatar_id)`.
 - Convention: server-only modules start with `import "@tanstack/react-start/server-only"`;
   raw SQL via the `sql` template from `drizzle-orm` is already used in this file.
@@ -199,10 +199,10 @@ return result.map((row) => ({
 Implementation notes:
 
 - `db.execute(sql\`...\`)`with drizzle returns driver rows; check how other
-raw queries in this repo type their results (e.g. the`sql<...>`casts in
-this same file) and add an explicit row`type`(use`type`, not
-`interface`). Cast date columns to `Date`consistently with what the route
-expects — the previous implementation returned`latestAt`from a`sql<Date>`aggregate; postgres.js returns`timestamp`columns as`Date`
+  raw queries in this repo type their results (e.g. the`sql<...>`casts in
+  this same file) and add an explicit row`type`(use`type`, not
+  `interface`). Cast date columns to `Date`consistently with what the route
+  expects — the previous implementation returned`latestAt`from a`sql<Date>`aggregate; postgres.js returns`timestamp`columns as`Date`
   already.
 - If `json_agg` comes back as a string rather than parsed JSON, `JSON.parse`
   it — assert via the integration tests, don't guess.

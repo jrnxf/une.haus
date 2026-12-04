@@ -44,7 +44,7 @@ export function AskCompose({
       if (node && !editorRef.current) node.textContent = defaultText
       editorRef.current = node
     },
-    // oxlint-disable-next-line react/exhaustive-deps -- the first text only
+    // oxlint-disable-next-line react/memo-dependencies -- the first text only
     [],
   )
 

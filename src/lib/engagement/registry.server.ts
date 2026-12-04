@@ -393,9 +393,9 @@ export type EngagementEntityType = keyof typeof ENTITY_REGISTRY
  * registry.
  */
 export type EngagementContentType = {
-  [K in EngagementEntityType]: (typeof ENTITY_REGISTRY)[K]["kind"] extends "content"
-    ? K
-    : never
+  [
+    K in EngagementEntityType
+  ]: (typeof ENTITY_REGISTRY)[K]["kind"] extends "content" ? K : never
 }[EngagementEntityType]
 
 /** The subset of engagement entity types whose binding kind is `message`. */

@@ -65,7 +65,9 @@
     ],
 
     "react/react-in-jsx-scope": "off",
-    "react/exhaustive-deps": "warn",
+    "react/exhaustive-deps": "off",
+    "react/memo-dependencies": "warn",
+    "react/exhaustive-effect-dependencies": "warn",
     "react/refs": "warn",
     "react/set-state-in-effect": "warn",
     "react/incompatible-library": "warn",

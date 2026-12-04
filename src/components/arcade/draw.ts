@@ -434,24 +434,22 @@ function drawStairset(
   ctx.stroke()
 
   // Ramp cones
-  if (t.rampSpikes.length > 0) {
-    for (const spike of t.rampSpikes) {
-      const off = spike.offset + spike.width / 2
-      const p = off / t.rampW
-      const baseX = t.x + off
-      let baseY: number
-      let coneAngle: number
-      if (t.ascent === "curve") {
-        baseY = groundY - Math.sin(p * Math.PI * 0.5) * t.height
-        const dydx =
-          (Math.cos(p * Math.PI * 0.5) * Math.PI * 0.5 * t.height) / t.rampW
-        coneAngle = -Math.atan(dydx)
-      } else {
-        baseY = groundY - p * t.height
-        coneAngle = -Math.atan2(t.height, t.rampW)
-      }
-      drawCone(ctx, baseX, baseY, CONE_H, fg, coneAngle)
+  for (const spike of t.rampSpikes) {
+    const off = spike.offset + spike.width / 2
+    const p = off / t.rampW
+    const baseX = t.x + off
+    let baseY: number
+    let coneAngle: number
+    if (t.ascent === "curve") {
+      baseY = groundY - Math.sin(p * Math.PI * 0.5) * t.height
+      const dydx =
+        (Math.cos(p * Math.PI * 0.5) * Math.PI * 0.5 * t.height) / t.rampW
+      coneAngle = -Math.atan(dydx)
+    } else {
+      baseY = groundY - p * t.height
+      coneAngle = -Math.atan2(t.height, t.rampW)
     }
+    drawCone(ctx, baseX, baseY, CONE_H, fg, coneAngle)
   }
 
   // --- Handrail ---

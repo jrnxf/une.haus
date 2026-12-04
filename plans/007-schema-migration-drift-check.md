@@ -60,7 +60,7 @@ and CI.
 - Repo convention: standalone scripts live in `apps/web/src/scripts/*.ts` and are
   run via `bun src/scripts/<name>.ts` from a `package.json` script (see
   `run-integration-tests.ts`, `reset-dev-db.ts`). Bun Shell (`import { $ } from
-"bun"`) is available.
+  "bun"`) is available.
 
 ## Commands you will need
 
@@ -105,9 +105,8 @@ schema is ahead of the migrations — it reverts the generated artifacts (so the
 check is side-effect-free) and exits non-zero. Target:
 
 ```ts
-import { readdirSync, rmSync } from "node:fs"
-
 import { $ } from "bun"
+import { readdirSync, rmSync } from "node:fs"
 
 // drizzle.config requires DATABASE_URL to exist; generate never connects, so a
 // dummy value is fine when one isn't already set (local dev / CI both provide it).

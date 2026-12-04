@@ -85,7 +85,7 @@ function RouteComponent() {
         data: { code, action: { type: "resetTimer" } },
       })
     }
-    // oxlint-disable-next-line react/exhaustive-deps -- run once on mount
+    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- run once on mount
   }, [])
 
   const usersMap = useMemo(() => {
