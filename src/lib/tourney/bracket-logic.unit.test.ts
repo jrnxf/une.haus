@@ -1,3 +1,5 @@
+import { describe, expect, it } from "bun:test"
+
 import { type ResolvedRiderEntry } from "./bracket"
 import {
   applyWinners,
@@ -191,7 +193,7 @@ describe("generateBracket seeding", () => {
     // Match with BYE should have null seed for the BYE player
     const byeMatch = r1.find((m) => isBye(m.player1) || isBye(m.player2))
     expect(byeMatch).toBeDefined()
-    if (isBye(byeMatch?.player1)) {
+    if (isBye(byeMatch?.player1 ?? null)) {
       expect(byeMatch?.player1Seed).toBeNull()
     } else {
       expect(byeMatch?.player2Seed).toBeNull()

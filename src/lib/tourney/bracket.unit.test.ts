@@ -1,3 +1,5 @@
+import { describe, expect, it } from "bun:test"
+
 import {
   decodeRider,
   decodeWinners,
@@ -97,8 +99,8 @@ describe("encodeRidersParam", () => {
       { userId: 329, name: null },
       { userId: null, name: "John" },
       { userId: 160, name: null },
-    ] as const
-    expect(encodeRidersParam([...riders])).toBe("329,~John,160")
+    ]
+    expect(encodeRidersParam(riders)).toBe("329,~John,160")
   })
 
   it("returns undefined for empty array", () => {
@@ -149,19 +151,19 @@ describe("encodeRidersParam / parseRidersParam round-trip", () => {
       { userId: 329, name: null },
       { userId: null, name: "John" },
       { userId: 160, name: null },
-    ] as const
-    const encoded = encodeRidersParam([...original])
+    ]
+    const encoded = encodeRidersParam(original)
     expect(parseRidersParam(encoded)).toEqual(original)
   })
 
   it("round-trips single userId rider", () => {
-    const original = [{ userId: 1, name: null }] as const
-    expect(parseRidersParam(encodeRidersParam([...original]))).toEqual(original)
+    const original = [{ userId: 1, name: null }]
+    expect(parseRidersParam(encodeRidersParam(original))).toEqual(original)
   })
 
   it("round-trips single name rider", () => {
-    const original = [{ userId: null, name: "Sam" }] as const
-    expect(parseRidersParam(encodeRidersParam([...original]))).toEqual(original)
+    const original = [{ userId: null, name: "Sam" }]
+    expect(parseRidersParam(encodeRidersParam(original))).toEqual(original)
   })
 })
 

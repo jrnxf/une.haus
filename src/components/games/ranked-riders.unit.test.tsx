@@ -1,13 +1,15 @@
 import { describe, expect, it, mock } from "bun:test"
 import { renderToStaticMarkup } from "react-dom/server"
 
+import type { ReactNode } from "react"
+
 mock.module("@tanstack/react-router", () => ({
   useNavigate: () => () => {},
   Link: ({
     children,
     params,
   }: {
-    children: unknown
+    children: ReactNode
     params?: { submissionId?: number; setId?: number }
   }) => (
     <a
@@ -23,12 +25,14 @@ mock.module("@tanstack/react-router", () => ({
 }))
 
 mock.module("~/components/ui/accordion", () => ({
-  Accordion: ({ children }: { children: unknown }) => <div>{children}</div>,
-  AccordionContent: ({ children }: { children: unknown }) => (
+  Accordion: ({ children }: { children: ReactNode }) => <div>{children}</div>,
+  AccordionContent: ({ children }: { children: ReactNode }) => (
     <div>{children}</div>
   ),
-  AccordionItem: ({ children }: { children: unknown }) => <div>{children}</div>,
-  AccordionTrigger: ({ children }: { children: unknown }) => (
+  AccordionItem: ({ children }: { children: ReactNode }) => (
+    <div>{children}</div>
+  ),
+  AccordionTrigger: ({ children }: { children: ReactNode }) => (
     <button type="button">{children}</button>
   ),
 }))

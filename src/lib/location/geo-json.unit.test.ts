@@ -1,3 +1,5 @@
+import { describe, expect, it } from "bun:test"
+
 import { usersToGeoJSON } from "./geo-json"
 
 // Mock user data type matching UsersWithLocationsData

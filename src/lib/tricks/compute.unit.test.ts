@@ -1,3 +1,5 @@
+import { describe, expect, it } from "bun:test"
+
 import {
   buildIndexes,
   buildTricksData,
@@ -24,9 +26,9 @@ function baseMods(overrides: Partial<TrickModifiers> = {}): TrickModifiers {
   }
 }
 
-function makeTrick(overrides: Partial<Trick> & { id: string }): Trick {
+function makeTrick(overrides: Partial<Trick> & { id: number }): Trick {
   return {
-    name: overrides.id,
+    name: `trick ${overrides.id}`,
     alternateNames: [],
     elements: [],
     description: "",
@@ -48,7 +50,7 @@ function makeTrick(overrides: Partial<Trick> & { id: string }): Trick {
 
 describe("computeDepthsAndDependents", () => {
   it("sets root tricks to depth 0", () => {
-    const tricks = [makeTrick({ id: "a" }), makeTrick({ id: "b" })]
+    const tricks = [makeTrick({ id: 1 }), makeTrick({ id: 2 })]
     computeDepthsAndDependents(tricks)
     expect(tricks[0]?.depth).toBe(0)
     expect(tricks[1]?.depth).toBe(0)
@@ -56,9 +58,9 @@ describe("computeDepthsAndDependents", () => {
 
   it("computes depth via prerequisite chain", () => {
     const tricks = [
-      makeTrick({ id: "a" }),
-      makeTrick({ id: "b", prerequisite: "a" }),
-      makeTrick({ id: "c", prerequisite: "b" }),
+      makeTrick({ id: 1 }),
+      makeTrick({ id: 2, prerequisite: 1 }),
+      makeTrick({ id: 3, prerequisite: 2 }),
     ]
     computeDepthsAndDependents(tricks)
     expect(tricks[0]?.depth).toBe(0)
@@ -68,28 +70,28 @@ describe("computeDepthsAndDependents", () => {
 
   it("builds dependents lists from prerequisites", () => {
     const tricks = [
-      makeTrick({ id: "a" }),
-      makeTrick({ id: "b", prerequisite: "a" }),
-      makeTrick({ id: "c", prerequisite: "a" }),
+      makeTrick({ id: 1 }),
+      makeTrick({ id: 2, prerequisite: 1 }),
+      makeTrick({ id: 3, prerequisite: 1 }),
     ]
     computeDepthsAndDependents(tricks)
-    expect(tricks[0]?.dependents).toContain("b")
-    expect(tricks[0]?.dependents).toContain("c")
+    expect(tricks[0]?.dependents).toContain(2)
+    expect(tricks[0]?.dependents).toContain(3)
   })
 
   it("builds dependents from optional prerequisites", () => {
     const tricks = [
-      makeTrick({ id: "a" }),
-      makeTrick({ id: "b", optionalPrerequisite: "a" }),
+      makeTrick({ id: 1 }),
+      makeTrick({ id: 2, optionalPrerequisite: 1 }),
     ]
     computeDepthsAndDependents(tricks)
-    expect(tricks[0]?.dependents).toContain("b")
+    expect(tricks[0]?.dependents).toContain(2)
   })
 
   it("handles disconnected tricks by setting depth 0", () => {
     const tricks = [
-      makeTrick({ id: "a" }),
-      makeTrick({ id: "b", prerequisite: "nonexistent" }),
+      makeTrick({ id: 1 }),
+      makeTrick({ id: 2, prerequisite: 999 }),
     ]
     computeDepthsAndDependents(tricks)
     expect(tricks[1]?.depth).toBe(0)
@@ -97,10 +99,10 @@ describe("computeDepthsAndDependents", () => {
 
   it("handles branching prerequisites", () => {
     const tricks = [
-      makeTrick({ id: "root" }),
-      makeTrick({ id: "left", prerequisite: "root" }),
-      makeTrick({ id: "right", prerequisite: "root" }),
-      makeTrick({ id: "deep", prerequisite: "left" }),
+      makeTrick({ id: 1 }),
+      makeTrick({ id: 2, prerequisite: 1 }),
+      makeTrick({ id: 3, prerequisite: 1 }),
+      makeTrick({ id: 4, prerequisite: 2 }),
     ]
     computeDepthsAndDependents(tricks)
     expect(tricks[0]?.depth).toBe(0)
@@ -111,13 +113,13 @@ describe("computeDepthsAndDependents", () => {
 
   it("resets depth and dependents before computing", () => {
     const tricks = [
-      makeTrick({ id: "a", depth: 99, dependents: ["old"] }),
-      makeTrick({ id: "b", prerequisite: "a", depth: 99 }),
+      makeTrick({ id: 1, depth: 99, dependents: [999] }),
+      makeTrick({ id: 2, prerequisite: 1, depth: 99 }),
     ]
     computeDepthsAndDependents(tricks)
     expect(tricks[0]?.depth).toBe(0)
     expect(tricks[1]?.depth).toBe(1)
-    expect(tricks[0]?.dependents).toEqual(["b"])
+    expect(tricks[0]?.dependents).toEqual([2])
   })
 
   it("handles empty array", () => {
@@ -319,42 +321,42 @@ describe("modifierDirection", () => {
 describe("computeAllNeighbors", () => {
   it("connects simple tricks that differ by one flip", () => {
     const tricks = [
-      makeTrick({ id: "a", modifiers: baseMods({ flips: 0 }) }),
-      makeTrick({ id: "b", modifiers: baseMods({ flips: 1 }) }),
+      makeTrick({ id: 1, modifiers: baseMods({ flips: 0 }) }),
+      makeTrick({ id: 2, modifiers: baseMods({ flips: 1 }) }),
     ]
     computeAllNeighbors(tricks)
-    expect(tricks[0]?.neighbors.some((n) => n.id === "b")).toBe(true)
-    expect(tricks[1]?.neighbors.some((n) => n.id === "a")).toBe(true)
+    expect(tricks[0]?.neighbors.some((n) => n.id === 2)).toBe(true)
+    expect(tricks[1]?.neighbors.some((n) => n.id === 1)).toBe(true)
   })
 
   it("does not connect tricks differing by two dimensions", () => {
     const tricks = [
-      makeTrick({ id: "a", modifiers: baseMods() }),
+      makeTrick({ id: 1, modifiers: baseMods() }),
       makeTrick({
-        id: "b",
+        id: 2,
         modifiers: baseMods({ flips: 1, spin: 180 }),
       }),
     ]
     computeAllNeighbors(tricks)
-    expect(tricks[0]?.neighbors.some((n) => n.id === "b")).toBe(false)
+    expect(tricks[0]?.neighbors.some((n) => n.id === 2)).toBe(false)
   })
 
   it("connects simple tricks that differ by spin", () => {
     const tricks = [
-      makeTrick({ id: "a", modifiers: baseMods({ spin: 0 }) }),
-      makeTrick({ id: "b", modifiers: baseMods({ spin: 90 }) }),
+      makeTrick({ id: 1, modifiers: baseMods({ spin: 0 }) }),
+      makeTrick({ id: 2, modifiers: baseMods({ spin: 90 }) }),
     ]
     computeAllNeighbors(tricks)
-    expect(tricks[0]?.neighbors.some((n) => n.id === "b")).toBe(true)
+    expect(tricks[0]?.neighbors.some((n) => n.id === 2)).toBe(true)
   })
 
   it("connects simple tricks that differ by fakie toggle", () => {
     const tricks = [
-      makeTrick({ id: "a", modifiers: baseMods() }),
-      makeTrick({ id: "b", modifiers: baseMods({ fakie: true }) }),
+      makeTrick({ id: 1, modifiers: baseMods() }),
+      makeTrick({ id: 2, modifiers: baseMods({ fakie: true }) }),
     ]
     computeAllNeighbors(tricks)
-    expect(tricks[0]?.neighbors.some((n) => n.id === "b")).toBe(true)
+    expect(tricks[0]?.neighbors.some((n) => n.id === 2)).toBe(true)
   })
 
   it("handles empty tricks array", () => {
@@ -369,19 +371,19 @@ describe("computeAllNeighbors", () => {
 describe("buildIndexes", () => {
   it("builds byId lookup", () => {
     const tricks = [
-      makeTrick({ id: "a", depth: 0 }),
-      makeTrick({ id: "b", depth: 0 }),
+      makeTrick({ id: 1, depth: 0 }),
+      makeTrick({ id: 2, depth: 0 }),
     ]
     const result = buildIndexes(tricks)
-    expect(result.byId.a).toBe(tricks[0])
-    expect(result.byId.b).toBe(tricks[1])
+    expect(result.byId[1]).toBe(tricks[0])
+    expect(result.byId[2]).toBe(tricks[1])
   })
 
   it("groups tricks by element", () => {
     const tricks = [
-      makeTrick({ id: "a", elements: ["spin"], depth: 0 }),
-      makeTrick({ id: "b", elements: ["spin", "flip"], depth: 0 }),
-      makeTrick({ id: "c", elements: ["flip"], depth: 0 }),
+      makeTrick({ id: 1, elements: ["spin"], depth: 0 }),
+      makeTrick({ id: 2, elements: ["spin", "flip"], depth: 0 }),
+      makeTrick({ id: 3, elements: ["flip"], depth: 0 }),
     ]
     const result = buildIndexes(tricks)
     expect(result.byElement.spin).toHaveLength(2)
@@ -390,9 +392,9 @@ describe("buildIndexes", () => {
 
   it("sorts elements by predefined order", () => {
     const tricks = [
-      makeTrick({ id: "a", elements: ["flip"], depth: 0 }),
-      makeTrick({ id: "b", elements: ["spin"], depth: 0 }),
-      makeTrick({ id: "c", elements: ["wrap"], depth: 0 }),
+      makeTrick({ id: 1, elements: ["flip"], depth: 0 }),
+      makeTrick({ id: 2, elements: ["spin"], depth: 0 }),
+      makeTrick({ id: 3, elements: ["wrap"], depth: 0 }),
     ]
     const result = buildIndexes(tricks)
     expect(result.elements).toEqual(["spin", "flip", "wrap"])
@@ -400,8 +402,8 @@ describe("buildIndexes", () => {
 
   it("puts unknown elements after predefined ones", () => {
     const tricks = [
-      makeTrick({ id: "a", elements: ["spin"], depth: 0 }),
-      makeTrick({ id: "b", elements: ["zebra"], depth: 0 }),
+      makeTrick({ id: 1, elements: ["spin"], depth: 0 }),
+      makeTrick({ id: 2, elements: ["zebra"], depth: 0 }),
     ]
     const result = buildIndexes(tricks)
     expect(result.elements.indexOf("spin")).toBeLessThan(
@@ -411,19 +413,19 @@ describe("buildIndexes", () => {
 
   it("sorts tricks within each element by depth then name", () => {
     const tricks = [
-      makeTrick({ id: "c", name: "crankflip", elements: ["flip"], depth: 1 }),
+      makeTrick({ id: 3, name: "crankflip", elements: ["flip"], depth: 1 }),
       makeTrick({
-        id: "a",
+        id: 1,
         name: "doubleflip",
         elements: ["flip"],
         depth: 0,
       }),
-      makeTrick({ id: "b", name: "backflip", elements: ["flip"], depth: 0 }),
+      makeTrick({ id: 2, name: "backflip", elements: ["flip"], depth: 0 }),
     ]
     const result = buildIndexes(tricks)
     const flipIds = result.byElement.flip?.map((t) => t.id)
     // depth 0 comes first (b, a sorted alphabetically), then depth 1 (c)
-    expect(flipIds).toEqual(["b", "a", "c"])
+    expect(flipIds).toEqual([2, 1, 3])
   })
 
   it("handles empty tricks array", () => {
@@ -440,25 +442,25 @@ describe("buildTricksData", () => {
   it("returns complete TricksData with depths, neighbors, and indexes", () => {
     const tricks = [
       makeTrick({
-        id: "a",
+        id: 1,
         elements: ["spin"],
         modifiers: baseMods({ spin: 0 }),
       }),
       makeTrick({
-        id: "b",
+        id: 2,
         elements: ["spin"],
-        prerequisite: "a",
+        prerequisite: 1,
         modifiers: baseMods({ spin: 90 }),
       }),
     ]
     const result = buildTricksData(tricks)
 
     // Depths computed
-    expect(result.byId.a?.depth).toBe(0)
-    expect(result.byId.b?.depth).toBe(1)
+    expect(result.byId[1]?.depth).toBe(0)
+    expect(result.byId[2]?.depth).toBe(1)
 
     // Neighbors computed
-    expect(result.byId.a?.neighbors.length).toBeGreaterThan(0)
+    expect(result.byId[1]?.neighbors.length).toBeGreaterThan(0)
 
     // Indexes built
     expect(result.elements).toContain("spin")
