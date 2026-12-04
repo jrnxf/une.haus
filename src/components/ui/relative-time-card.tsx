@@ -56,6 +56,7 @@ function TimezoneCard(props: TimezoneCardProps) {
   const { date, timezone, ...cardProps } = props
 
   const locale = React.useMemo(
+    // oxlint-disable-next-line react/capitalized-calls -- Intl.DateTimeFormat is a platform function, not a component
     () => Intl.DateTimeFormat().resolvedOptions().locale,
     [],
   )
@@ -166,6 +167,7 @@ function RelativeTimeCard(props: RelativeTimeCardProps) {
   )
 
   const locale = React.useMemo(
+    // oxlint-disable-next-line react/capitalized-calls -- Intl.DateTimeFormat is a platform function, not a component
     () => Intl.DateTimeFormat().resolvedOptions().locale,
     [],
   )

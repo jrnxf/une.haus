@@ -58,7 +58,28 @@
     ],
     "shadcn/require-static-classes": "error",
 
-    "no-unused-vars": "error",
+    "no-unused-vars": [
+      "error",
+      {
+        "ignoreRestSiblings": true,
+        "argsIgnorePattern": "^_",
+        "varsIgnorePattern": "^_",
+        "caughtErrorsIgnorePattern": "^_"
+      }
+    ],
+    "no-underscore-dangle": [
+      "error",
+      {
+        "allow": [
+          "__COMMIT_SHA__",
+          "__unehausRequestContext",
+          "__resetRateLimits",
+          "_contentTypesLock",
+          "_messageTypesLock",
+          "_messageParentTypesMatch"
+        ]
+      }
+    ],
     "no-implicit-coercion": [
       "error",
       { "boolean": true, "number": false, "string": false }
@@ -66,13 +87,13 @@
 
     "react/react-in-jsx-scope": "off",
     "react/exhaustive-deps": "off",
-    "react/memo-dependencies": "warn",
-    "react/exhaustive-effect-dependencies": "warn",
+    "react/memo-dependencies": "error",
+    "react/exhaustive-effect-dependencies": "error",
     "react/refs": "warn",
     "react/set-state-in-effect": "warn",
     "react/incompatible-library": "warn",
-    "react/purity": "warn",
-    "react/immutability": "warn",
+    "react/purity": "error",
+    "react/immutability": "error",
 
     "typescript/consistent-type-imports": [
       "error",
@@ -82,7 +103,11 @@
     ],
 
     "unicorn/no-empty-file": "off",
-    "unicorn/no-array-for-each": "warn",
+    "unicorn/no-array-for-each": "error",
+    "unicorn/no-array-sort": "error",
+    "unicorn/consistent-function-scoping": "error",
+    "react/capitalized-calls": "error",
+    "react/no-unstable-nested-components": "error",
     "unicorn/prefer-date-now": "error",
     "unicorn/prefer-array-flat-map": "error",
     "unicorn/prefer-at": "error",
@@ -134,7 +159,10 @@
     },
     {
       "files": ["**/*.test.ts", "**/*.test.tsx"],
-      "rules": { "typescript/no-non-null-assertion": "off" }
+      "rules": {
+        "typescript/no-non-null-assertion": "off",
+        "unicorn/consistent-function-scoping": "off"
+      }
     },
     {
       "files": ["emails/**"],

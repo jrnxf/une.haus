@@ -85,9 +85,11 @@ function ClapButton() {
     } finally {
       isMutatingRef.current = false
       if (pendingClicksRef.current > 0) {
+        // oxlint-disable-next-line react/immutability -- flushClicks retries itself by name until the pending clicks drain
         flushClicks()
       }
     }
+    // oxlint-disable-next-line react/memo-dependencies -- flushClicks references itself, so it cannot list itself as a dependency
   }, [qc])
 
   useEffect(() => {
