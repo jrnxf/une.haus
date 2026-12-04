@@ -159,7 +159,7 @@ Create `glossary.integration.test.ts`. Seed a submitter + an admin reviewer
 via `seedUser`. Create proposals via `createGlossaryProposal`. Cases:
 
 1. **Approve create/element**: proposal `{ action: "create", type:
-"element", name, description }` → review approved → a `trickElements` row
+   "element", name, description }` → review approved → a `trickElements` row
    with that name/description exists; proposal row has `status: "approved"`,
    `reviewedByUserId` = reviewer, `reviewedAt` set.
 2. **Approve create/modifier**: same for `type: "modifier"` →

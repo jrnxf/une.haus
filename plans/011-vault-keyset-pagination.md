@@ -156,7 +156,7 @@ list: {
 
 - Branch: `advisor/011-vault-keyset-pagination`
 - Commit style: short imperative summary, e.g. `Paginate vault list by keyset
-instead of offset`; no attribution trailers.
+  instead of offset`; no attribution trailers.
 - Do NOT push or open a PR unless the operator instructed it.
 
 ## Steps
