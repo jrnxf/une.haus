@@ -1,6 +1,6 @@
 {
   "include": ["**/*.ts", "**/*.tsx"],
-  "exclude": ["**/*.unit.test.ts", "**/*.unit.test.tsx", "src/scripts/**"],
+  "exclude": ["node_modules", "dist", "build"],
   "compilerOptions": {
     "target": "ES2022",
     "jsx": "react-jsx",
