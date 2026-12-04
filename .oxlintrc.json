@@ -127,8 +127,8 @@
     "typescript/ban-ts-comment": "error",
     "no-array-index-key": "off",
     "no-shadow-restricted-names": "off",
-    "no-empty": "off",
-    "no-unused-expressions": "off",
+    "no-empty": "error",
+    "no-unused-expressions": "error",
 
     "import/no-named-as-default": "off",
     "import/no-named-as-default-member": "off",
