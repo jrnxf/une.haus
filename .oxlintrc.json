@@ -123,6 +123,8 @@
     "no-negated-condition": "off",
     "no-nested-ternary": "off",
     "typescript/no-non-null-assertion": "error",
+    "typescript/no-explicit-any": "error",
+    "typescript/ban-ts-comment": "error",
     "no-array-index-key": "off",
     "no-shadow-restricted-names": "off",
     "no-empty": "off",

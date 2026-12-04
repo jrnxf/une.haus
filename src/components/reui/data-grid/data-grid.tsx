@@ -6,7 +6,6 @@ import { createContext, type ReactNode, useContext } from "react"
 import { cn } from "~/lib/utils"
 
 declare module "@tanstack/react-table" {
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   interface ColumnMeta<TData extends RowData, TValue> {
     className?: string
     headerTitle?: string
