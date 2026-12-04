@@ -20,7 +20,7 @@
     "typecheck": "tsc --noEmit",
     "preflight": "bun run scripts/preflight.ts",
     "doctor": "react-doctor",
-    "lint": "oxlint --max-warnings 258",
+    "lint": "oxlint --max-warnings 258 --report-unused-disable-directives-severity=error",
     "format": "oxfmt --write",
     "format:check": "oxfmt --check",
     "check": "oxlint --fix && oxfmt --write",
