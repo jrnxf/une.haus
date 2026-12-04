@@ -161,11 +161,13 @@ export function UnicycleGame({
         const tmp = document.createElement("canvas")
         tmp.width = 1
         tmp.height = 1
-        const tmpCtx = tmp.getContext("2d")!
-        tmpCtx.fillStyle = colors.fg
-        tmpCtx.fillRect(0, 0, 1, 1)
-        const [r, g, b] = tmpCtx.getImageData(0, 0, 1, 1).data
-        colors.muted = `rgba(${r},${g},${b},0.3)`
+        const tmpCtx = tmp.getContext("2d")
+        if (tmpCtx) {
+          tmpCtx.fillStyle = colors.fg
+          tmpCtx.fillRect(0, 0, 1, 1)
+          const [r, g, b] = tmpCtx.getImageData(0, 0, 1, 1).data
+          colors.muted = `rgba(${r},${g},${b},0.3)`
+        }
       }
       const { fg, bg, muted } = colors
 

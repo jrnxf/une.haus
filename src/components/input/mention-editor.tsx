@@ -283,9 +283,9 @@ function createSuggestionConfig(
         onUpdate: (props) => {
           component?.updateProps(props)
 
-          if (!props.clientRect) return
+          if (!props.clientRect || !component) return
 
-          updateFloatingPosition(props.editor, component!.element)
+          updateFloatingPosition(props.editor, component.element)
         },
         onKeyDown: (props) => {
           if (props.event.key === "Escape") {

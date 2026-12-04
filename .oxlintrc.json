@@ -97,7 +97,7 @@
     "no-shadow": "off",
     "no-negated-condition": "off",
     "no-nested-ternary": "off",
-    "typescript/no-non-null-assertion": "off",
+    "typescript/no-non-null-assertion": "error",
     "no-array-index-key": "off",
     "no-shadow-restricted-names": "off",
     "no-empty": "off",
@@ -131,6 +131,10 @@
     {
       "files": ["**/*.unit.test.ts"],
       "rules": { "shadcn/no-unknown-classes": "off" }
+    },
+    {
+      "files": ["**/*.test.ts", "**/*.test.tsx"],
+      "rules": { "typescript/no-non-null-assertion": "off" }
     },
     {
       "files": ["emails/**"],

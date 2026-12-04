@@ -328,7 +328,8 @@ export const tournamentMachine = setup({
             "prelim.markDone": {
               guard: "hasCurrentRider",
               actions: assign(({ context }) => {
-                const idx = context.currentRiderIndex!
+                const idx = context.currentRiderIndex
+                if (idx === null) return {}
                 const newStatuses = {
                   ...context.prelimStatuses,
                   [idx]: "done" as const,
@@ -349,7 +350,8 @@ export const tournamentMachine = setup({
             "prelim.markDQ": {
               guard: "hasCurrentRider",
               actions: assign(({ context }) => {
-                const idx = context.currentRiderIndex!
+                const idx = context.currentRiderIndex
+                if (idx === null) return {}
                 const newStatuses = {
                   ...context.prelimStatuses,
                   [idx]: "dq" as const,

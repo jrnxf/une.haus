@@ -133,17 +133,18 @@ function RouteComponent() {
     [state.riders, state.prelimStatuses],
   )
 
+  const currentIndex = state.currentRiderIndex
   const hasCurrent =
-    state.currentRiderIndex !== null &&
-    state.currentRiderIndex >= 0 &&
-    state.currentRiderIndex < state.riders.length
+    currentIndex !== null &&
+    currentIndex >= 0 &&
+    currentIndex < state.riders.length
 
   if (hasCurrent) {
     return (
       <TimerView
         code={code}
-        rider={state.riders[state.currentRiderIndex!]}
-        riderIndex={state.currentRiderIndex!}
+        rider={state.riders[currentIndex]}
+        riderIndex={currentIndex}
         resolveRider={resolveRider}
         nextRiderIndex={findNextPending(state)}
         state={state}
