@@ -42,7 +42,6 @@ export function BarList({
           config={chartConfig}
           className="aspect-auto w-full"
           // One 28px band per row, so short lists do not stretch.
-          // oxlint-disable-next-line shadcn/no-inline-styles -- the height follows the row count
           style={{ height: rows.length * 28 + 8 }}
         >
           <BarChart

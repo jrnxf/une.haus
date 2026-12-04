@@ -86,6 +86,7 @@ export function MessagesView({
   }, [
     scrollTargetId,
     lastChatMessageByUserId,
+    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- re-runs the scroll on each new message, even from the same sender
     chatMessageCount,
     sessionUser,
     highlightMessageId,

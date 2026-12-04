@@ -66,7 +66,7 @@ export function VirtualizedDataGridTable<TData>({
           <DataGridTableBody>
             {paddingTop > 0 && (
               <tr>
-                <td style={{ height: paddingTop }} />
+                <td aria-hidden style={{ height: paddingTop }} />
               </tr>
             )}
             {virtualRows.map((virtualRow) => {
@@ -87,7 +87,7 @@ export function VirtualizedDataGridTable<TData>({
             })}
             {paddingBottom > 0 && (
               <tr>
-                <td style={{ height: paddingBottom }} />
+                <td aria-hidden style={{ height: paddingBottom }} />
               </tr>
             )}
           </DataGridTableBody>

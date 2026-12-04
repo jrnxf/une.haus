@@ -25,49 +25,134 @@ const DATABASE_ID = "65de246d-e126-41e9-854c-f7a848c432c1"
 const MAX_DAYS = 31
 
 const QUERY = /* GraphQL */ `
-  query Traffic($account: string!, $from: Date!, $to: Date!, $host: string!, $worker: string!, $database: string!) {
+  query Traffic(
+    $account: string!
+    $from: Date!
+    $to: Date!
+    $host: string!
+    $worker: string!
+    $database: string!
+  ) {
     viewer {
       accounts(filter: { accountTag: $account }) {
-        total: rumPageloadEventsAdaptiveGroups(limit: 1, filter: { requestHost: $host, date_geq: $from, date_leq: $to, bot: 0 }) {
+        total: rumPageloadEventsAdaptiveGroups(
+          limit: 1
+          filter: { requestHost: $host, date_geq: $from, date_leq: $to, bot: 0 }
+        ) {
           count
-          sum { visits }
+          sum {
+            visits
+          }
         }
-        daily: rumPageloadEventsAdaptiveGroups(limit: 100, filter: { requestHost: $host, date_geq: $from, date_leq: $to, bot: 0 }, orderBy: [date_ASC]) {
+        daily: rumPageloadEventsAdaptiveGroups(
+          limit: 100
+          filter: { requestHost: $host, date_geq: $from, date_leq: $to, bot: 0 }
+          orderBy: [date_ASC]
+        ) {
           count
-          sum { visits }
-          dimensions { date }
+          sum {
+            visits
+          }
+          dimensions {
+            date
+          }
         }
-        referrers: rumPageloadEventsAdaptiveGroups(limit: 12, filter: { requestHost: $host, date_geq: $from, date_leq: $to, bot: 0 }, orderBy: [sum_visits_DESC]) {
-          sum { visits }
-          dimensions { refererHost }
+        referrers: rumPageloadEventsAdaptiveGroups(
+          limit: 12
+          filter: { requestHost: $host, date_geq: $from, date_leq: $to, bot: 0 }
+          orderBy: [sum_visits_DESC]
+        ) {
+          sum {
+            visits
+          }
+          dimensions {
+            refererHost
+          }
         }
-        countries: rumPageloadEventsAdaptiveGroups(limit: 6, filter: { requestHost: $host, date_geq: $from, date_leq: $to, bot: 0 }, orderBy: [sum_visits_DESC]) {
-          sum { visits }
-          dimensions { countryName }
+        countries: rumPageloadEventsAdaptiveGroups(
+          limit: 6
+          filter: { requestHost: $host, date_geq: $from, date_leq: $to, bot: 0 }
+          orderBy: [sum_visits_DESC]
+        ) {
+          sum {
+            visits
+          }
+          dimensions {
+            countryName
+          }
         }
-        devices: rumPageloadEventsAdaptiveGroups(limit: 4, filter: { requestHost: $host, date_geq: $from, date_leq: $to, bot: 0 }, orderBy: [sum_visits_DESC]) {
-          sum { visits }
-          dimensions { deviceType }
+        devices: rumPageloadEventsAdaptiveGroups(
+          limit: 4
+          filter: { requestHost: $host, date_geq: $from, date_leq: $to, bot: 0 }
+          orderBy: [sum_visits_DESC]
+        ) {
+          sum {
+            visits
+          }
+          dimensions {
+            deviceType
+          }
         }
-        browsers: rumPageloadEventsAdaptiveGroups(limit: 6, filter: { requestHost: $host, date_geq: $from, date_leq: $to, bot: 0 }, orderBy: [sum_visits_DESC]) {
-          sum { visits }
-          dimensions { userAgentBrowser }
+        browsers: rumPageloadEventsAdaptiveGroups(
+          limit: 6
+          filter: { requestHost: $host, date_geq: $from, date_leq: $to, bot: 0 }
+          orderBy: [sum_visits_DESC]
+        ) {
+          sum {
+            visits
+          }
+          dimensions {
+            userAgentBrowser
+          }
         }
-        vitals: rumWebVitalsEventsAdaptiveGroups(limit: 300, filter: { requestHost: $host, date_geq: $from, date_leq: $to }, orderBy: [count_DESC]) {
+        vitals: rumWebVitalsEventsAdaptiveGroups(
+          limit: 300
+          filter: { requestHost: $host, date_geq: $from, date_leq: $to }
+          orderBy: [count_DESC]
+        ) {
           count
-          quantiles { largestContentfulPaintP75 interactionToNextPaintP75 cumulativeLayoutShiftP75 }
-          dimensions { requestPath }
+          quantiles {
+            largestContentfulPaintP75
+            interactionToNextPaintP75
+            cumulativeLayoutShiftP75
+          }
+          dimensions {
+            requestPath
+          }
         }
-        worker: workersInvocationsAdaptive(limit: 1, filter: { scriptName: $worker, date_geq: $from, date_leq: $to }) {
-          sum { requests }
-          quantiles { cpuTimeP50 cpuTimeP99 }
+        worker: workersInvocationsAdaptive(
+          limit: 1
+          filter: { scriptName: $worker, date_geq: $from, date_leq: $to }
+        ) {
+          sum {
+            requests
+          }
+          quantiles {
+            cpuTimeP50
+            cpuTimeP99
+          }
         }
-        results: workersInvocationsAdaptive(limit: 20, filter: { scriptName: $worker, date_geq: $from, date_leq: $to }) {
-          sum { requests }
-          dimensions { status }
+        results: workersInvocationsAdaptive(
+          limit: 20
+          filter: { scriptName: $worker, date_geq: $from, date_leq: $to }
+        ) {
+          sum {
+            requests
+          }
+          dimensions {
+            status
+          }
         }
-        database: d1AnalyticsAdaptiveGroups(limit: 1, filter: { databaseId: $database, date_geq: $from, date_leq: $to }) {
-          sum { readQueries writeQueries rowsRead rowsWritten }
+        database: d1AnalyticsAdaptiveGroups(
+          limit: 1
+          filter: { databaseId: $database, date_geq: $from, date_leq: $to }
+        ) {
+          sum {
+            readQueries
+            writeQueries
+            rowsRead
+            rowsWritten
+          }
         }
       }
     }

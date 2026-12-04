@@ -260,17 +260,15 @@ export async function reviewSuggestion({
     // Handle relationship changes
     if (diff.relationships) {
       // Remove relationships
-      if (diff.relationships.removed.length > 0) {
-        for (const rel of diff.relationships.removed) {
-          await db
-            .delete(trickRelationships)
-            .where(
-              and(
-                eq(trickRelationships.sourceTrickId, suggestion.trickId),
-                eq(trickRelationships.targetTrickId, rel.targetId),
-              ),
-            )
-        }
+      for (const rel of diff.relationships.removed) {
+        await db
+          .delete(trickRelationships)
+          .where(
+            and(
+              eq(trickRelationships.sourceTrickId, suggestion.trickId),
+              eq(trickRelationships.targetTrickId, rel.targetId),
+            ),
+          )
       }
 
       // Add relationships

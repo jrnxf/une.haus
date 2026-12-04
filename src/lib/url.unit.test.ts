@@ -1,3 +1,5 @@
+import { describe, expect, it } from "bun:test"
+
 import { stringifySearch } from "./url"
 
 // The invariant that prevents SSR redirect loops: TanStack Start normalizes

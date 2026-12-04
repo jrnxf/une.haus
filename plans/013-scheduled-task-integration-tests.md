@@ -91,10 +91,10 @@ Key logic (line refs against `9653040`):
   `emailDigestDayOfMonth = <current UTC date>`).
 - Per user: window = now − 7 days (weekly) or now − 1 month (monthly);
   fetches notifications `WHERE userId = .. AND emailedAt IS NULL AND
-createdAt >= windowStart`; **skips the user if zero notifications**; groups
+  createdAt >= windowStart`; **skips the user if zero notifications**; groups
   by like/comment/follow types; sends one email via
   `resendClient.emails.send`; on success `UPDATE notifications SET
-emailedAt = now()` (lines ~204-205) for the included ids.
+  emailedAt = now()` (lines ~204-205) for the included ids.
 
 ### Task 3: `apps/web/server/tasks/notifications/game-start-reminders.ts` (195 lines)
 
@@ -254,7 +254,7 @@ function) and compute `hoursUntilStart` once per test. Cases:
    `sendMock` not called.
 2. **Matching window sends + records**: seed an `upcoming` RIU + a user with
    `gameStartReminderEnabled: true`, `gameStartReminderHoursBefore:
-<computed hoursUntilStart>` → `run()` → `sendMock` called once; an
+   <computed hoursUntilStart>` → `run()` → `sendMock` called once; an
    `emailRemindersSent` row exists with `(userId, 'game_start', riuId)`;
    result `sent: 1`.
 3. **Dedup**: `run()` again → `sendMock` not called again; result counts the

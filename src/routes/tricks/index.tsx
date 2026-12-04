@@ -380,16 +380,17 @@ function TricksListPage() {
       }
     }
 
-    if (searchParams.elements && searchParams.elements.length > 0) {
+    const elements = searchParams.elements
+    if (elements && elements.length > 0) {
       const op = normalizeMultiOperator(searchParams.elements_op)
       if (op === "contain") {
         result = result.filter((t: Trick) =>
-          searchParams.elements!.some((v) => t.elements.includes(v)),
+          elements.some((v) => t.elements.includes(v)),
         )
       } else if (op === "equal") {
         result = result.filter((t: Trick) => {
           const trickSet = new Set(t.elements)
-          const filterSet = new Set(searchParams.elements!)
+          const filterSet = new Set(elements)
           if (trickSet.size !== filterSet.size) return false
           for (const v of filterSet) {
             if (!trickSet.has(v)) return false
@@ -426,11 +427,13 @@ function TricksListPage() {
     if (!sessionUser) return baseColumns
     const glyphColumn = columnHelper.display({
       id: "landed",
+      // oxlint-disable-next-line react/no-unstable-nested-components -- tanstack-table header renderer inside a memoized column def, not a React component
       header: () => <span className="sr-only">landed</span>,
       meta: {
         headerClassName: "w-8 min-w-8 max-w-8",
         cellClassName: "w-8 min-w-8 max-w-8",
       },
+      // oxlint-disable-next-line react/no-unstable-nested-components -- tanstack-table cell renderer inside a memoized column def, not a React component
       cell: (info) => {
         const trick = info.row.original
         if (landedSet.has(trick.id)) {

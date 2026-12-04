@@ -76,6 +76,7 @@ export function AddSetForm({ roundId }: { roundId: number }) {
       onSubmit={(data) => {
         addSet.mutate({ data })
       }}
+      // oxlint-disable-next-line react/no-unstable-nested-components -- render-prop callback, not a component; it holds no state of its own
       bottomContent={(rhf) =>
         line && line.length > 0 ? (
           <Alert className="block space-y-3">

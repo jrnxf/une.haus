@@ -95,7 +95,7 @@ export async function getStats() {
 
 - Branch: `advisor/012-cache-metrics-stats`
 - Commit style: short imperative summary, e.g. `Cache stats aggregates for 5
-minutes`; no attribution trailers.
+  minutes`; no attribution trailers.
 - Do NOT push or open a PR unless the operator instructed it.
 
 ## Steps

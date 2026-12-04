@@ -311,7 +311,7 @@ export const listRiuWinnersTool = defineTool({
           ? [{ roundId, winner: first.rider, points: first.points }]
           : []
       })
-      .sort((a, b) => b.roundId - a.roundId)
+      .toSorted((a, b) => b.roundId - a.roundId)
 
     const tally = new Map<
       number,
@@ -331,7 +331,9 @@ export const listRiuWinnersTool = defineTool({
     return {
       archivedRounds: rounds.length,
       mostWins: [...tally.values()]
-        .sort((a, b) => b.wins - a.wins || b.lastWinRoundId - a.lastWinRoundId)
+        .toSorted(
+          (a, b) => b.wins - a.wins || b.lastWinRoundId - a.lastWinRoundId,
+        )
         .slice(0, limit),
       recentWinners: rounds.slice(0, limit),
     }

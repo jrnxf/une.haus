@@ -148,7 +148,8 @@ export function computeDepthsAndDependents(tricks: Trick[]): void {
   const queue = [...roots]
 
   while (queue.length > 0) {
-    const current = queue.shift()!
+    const current = queue.shift()
+    if (!current) break
 
     for (const depId of current.dependents) {
       const dep = byId.get(depId)
