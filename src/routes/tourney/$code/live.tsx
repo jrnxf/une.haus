@@ -157,9 +157,10 @@ function PrelimsView({
     timeRemaining !== null && timeRemaining <= 0 && !isTimerRunning
   const isLow = (timeRemaining ?? 0) <= 10_000 && isTimerRunning
 
-  const currentRider = timerActive
-    ? state.riders[state.currentRiderIndex!]
-    : null
+  const currentRider =
+    timerActive && state.currentRiderIndex !== null
+      ? state.riders[state.currentRiderIndex]
+      : null
   const currentResolved = currentRider ? resolveRider(currentRider) : null
   const currentName = currentResolved?.name ?? "Unknown"
 

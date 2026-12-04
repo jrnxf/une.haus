@@ -380,16 +380,17 @@ function TricksListPage() {
       }
     }
 
-    if (searchParams.elements && searchParams.elements.length > 0) {
+    const elements = searchParams.elements
+    if (elements && elements.length > 0) {
       const op = normalizeMultiOperator(searchParams.elements_op)
       if (op === "contain") {
         result = result.filter((t: Trick) =>
-          searchParams.elements!.some((v) => t.elements.includes(v)),
+          elements.some((v) => t.elements.includes(v)),
         )
       } else if (op === "equal") {
         result = result.filter((t: Trick) => {
           const trickSet = new Set(t.elements)
-          const filterSet = new Set(searchParams.elements!)
+          const filterSet = new Set(elements)
           if (trickSet.size !== filterSet.size) return false
           for (const v of filterSet) {
             if (!trickSet.has(v)) return false

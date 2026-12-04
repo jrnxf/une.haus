@@ -116,7 +116,7 @@ export async function seedUser(
       avatarId: null,
       disciplines: [],
       email,
-      name: overrides.name ?? email.split("@")[0]!,
+      name: overrides.name ?? email.split("@")[0] ?? email,
       type: overrides.type ?? "user",
       ...overrides,
     })

@@ -143,7 +143,7 @@ function ChartTooltipContent({
     if (labelFormatter) {
       return (
         <div className={cn("font-medium", labelClassName)}>
-          {labelFormatter(value, payload!)}
+          {labelFormatter(value, payload ?? [])}
         </div>
       )
     }
@@ -163,11 +163,11 @@ function ChartTooltipContent({
     labelKey,
   ])
 
-  if (!active || payload?.length === 0) {
+  if (!active || !payload?.length) {
     return null
   }
 
-  const nestLabel = payload!.length === 1 && indicator !== "dot"
+  const nestLabel = payload.length === 1 && indicator !== "dot"
 
   return (
     <div
@@ -178,7 +178,7 @@ function ChartTooltipContent({
     >
       {nestLabel ? null : tooltipLabel}
       <div className="grid gap-1.5">
-        {payload!
+        {payload
           .filter((item) => item.type !== "none")
           .map((item, index) => {
             const key = `${nameKey || item.name || item.dataKey || "value"}`
