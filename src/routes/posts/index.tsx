@@ -9,6 +9,7 @@ import { Filters, type FilterField } from "~/components/filters/filters"
 import { InfiniteScrollTrigger } from "~/components/infinite-scroll-trigger"
 import { NoResultsEmpty } from "~/components/no-results-empty"
 import { PageHeader } from "~/components/page-header"
+import { PostsListView } from "~/components/posts/posts-list-view"
 import { RichText } from "~/components/rich-text"
 import { SuspenseLoader } from "~/components/suspense-loader"
 import { Button } from "~/components/ui/button"
@@ -17,19 +18,31 @@ import { RelativeTimeCard } from "~/components/ui/relative-time-card"
 import { StatBadge } from "~/components/ui/stat-badge"
 import { POST_TAGS } from "~/db/schema"
 import { useFilteredList } from "~/hooks/use-filtered-list"
+import { useLab } from "~/lib/labs/hooks"
+import { listViewSearchSchema } from "~/lib/list-view/engine"
 import { getMuxPoster } from "~/lib/mux/poster"
 import { posts } from "~/lib/posts"
 import { seo } from "~/lib/seo"
 import { setsEqual } from "~/lib/utils"
 
+const postsSearchSchema = posts.list.schema.extend({
+  // The linear-style list view (labs) keeps its own params.
+  ...listViewSearchSchema.shape,
+})
+
 export const Route = createFileRoute("/posts/")({
-  validateSearch: posts.list.schema,
-  loaderDeps: ({ search }) => search,
+  validateSearch: postsSearchSchema,
+  // Only the params of the infinite list, so its query key stays the same.
+  loaderDeps: ({ search: { cursor, q, tags } }) => ({ cursor, q, tags }),
   loader: async ({ context, deps, cause }) => {
     // Skip on "stay" (filter changed on same page) — awaiting here blocks
     // rendering and causes a blank page. useDeferredValue + Suspense in
     // the component handle client-side transitions instead.
     if (cause === "stay") return
+    if (context.session.labs.includes("linear-filters")) {
+      await context.queryClient.ensureQueryData(posts.all.queryOptions())
+      return
+    }
     await context.queryClient.ensureInfiniteQueryData(
       posts.list.infiniteQueryOptions(deps),
     )
@@ -40,8 +53,13 @@ export const Route = createFileRoute("/posts/")({
       description: "community posts on une.haus",
       path: "/posts",
     }),
-  component: RouteComponent,
+  component: PostsPage,
 })
+
+function PostsPage() {
+  const linear = useLab("linear-filters")
+  return linear ? <PostsListView /> : <RouteComponent />
+}
 
 const filterFields: FilterField[] = [
   {
