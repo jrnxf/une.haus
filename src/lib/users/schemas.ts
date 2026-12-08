@@ -99,6 +99,8 @@ export const getUserActivitySchema = z.object({
   all: z.boolean().optional(),
   /** Filter to a specific activity type */
   type: z.enum(ACTIVITY_TYPES).optional(),
+  /** Filter to several activity types. It wins over `type`. */
+  types: z.array(z.enum(ACTIVITY_TYPES)).optional(),
 })
 
 export const USER_VIDEO_TYPES = [

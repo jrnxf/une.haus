@@ -1,9 +1,14 @@
-import { useSuspenseInfiniteQuery } from "@tanstack/react-query"
+import {
+  useSuspenseInfiniteQuery,
+  useSuspenseQuery,
+} from "@tanstack/react-query"
 import { Link } from "@tanstack/react-router"
 import { ChevronDownIcon, ChevronRightIcon, GhostIcon } from "lucide-react"
 import { useDeferredValue, useMemo, useState } from "react"
 
 import { getActivityDisplay } from "~/components/activity-display"
+import { ListFilterButton } from "~/components/list-view/list-filter-menu"
+import { ListFilterTokens } from "~/components/list-view/list-filter-tokens"
 import {
   Timeline,
   TimelineContent,
@@ -32,22 +37,18 @@ import {
   SelectTrigger,
   SelectValue,
 } from "~/components/ui/select"
+import { useFilterHotkey, useListView } from "~/hooks/use-list-view"
+import { type ListViewSearch } from "~/lib/list-view/engine"
 import { type ActivityItem, users } from "~/lib/users"
+import {
+  ACTIVITY_TYPE_LABELS,
+  activityListConfig,
+  activityTypesFromFilters,
+} from "~/lib/users/activity-list-view"
 import { ACTIVITY_TYPES, type ActivityTypeFilter } from "~/lib/users/schemas"
 import { cn } from "~/lib/utils"
 
-const TYPE_LABELS: Record<ActivityTypeFilter, string> = {
-  post: "posts",
-  comment: "comments",
-  riuSet: "riu sets",
-  riuSubmission: "riu submissions",
-  biuSet: "bius sets",
-  trickSubmission: "trick submissions",
-  trickSuggestion: "trick suggestions",
-  trickVideo: "trick videos",
-  utvVideoSuggestion: "vault suggestions",
-  siuSet: "siu sets",
-}
+const TYPE_LABELS = ACTIVITY_TYPE_LABELS
 
 type ActivityGroup = {
   key: string
@@ -291,6 +292,126 @@ export function ActivityFeed({ userId }: ActivityFeedProps) {
           </TimelineItem>
         )}
       </Timeline>
+    </div>
+  )
+}
+
+// The activity page with the linear-style filters lab on: a filter button
+// and a type token in the section header, and a timeline grouped by month.
+export function ActivityListView({
+  userId,
+  search,
+  onSearchChange,
+}: {
+  userId: number
+  search: ListViewSearch
+  onSearchChange: (search: ListViewSearch) => void
+}) {
+  useFilterHotkey()
+  const { data: counts } = useSuspenseQuery(
+    users.activityCounts.queryOptions({ userId }),
+  )
+  const config = useMemo(() => activityListConfig(counts), [counts])
+
+  // The server loads the picked types. The deferred value keeps the current
+  // timeline on screen while the next one loads.
+  const deferredFilters = useDeferredValue(search.filters)
+  const types = activityTypesFromFilters(deferredFilters)
+  const { data, fetchNextPage, hasNextPage, isFetchingNextPage } =
+    useSuspenseInfiniteQuery(
+      users.activity.infiniteQueryOptions({ userId, types }),
+    )
+  const items = useMemo(() => data.pages.flatMap((p) => p.items), [data])
+
+  const api = useListView({ config, items, search, onSearchChange })
+  const filtered = api.state.filters.length > 0
+
+  if (api.visible.length === 0 && !filtered) {
+    return (
+      <Empty>
+        <EmptyHeader>
+          <EmptyMedia variant="icon">
+            <GhostIcon />
+          </EmptyMedia>
+          <EmptyTitle>no activity</EmptyTitle>
+          <EmptyDescription>no activity yet</EmptyDescription>
+        </EmptyHeader>
+      </Empty>
+    )
+  }
+
+  return (
+    <div className="flex flex-col gap-2">
+      <div className="flex items-center gap-2">
+        <h2 className="flex-1 text-sm font-medium">activity</h2>
+        <ListFilterButton api={api} />
+      </div>
+      <ListFilterTokens api={api} className="border-b-0 bg-transparent p-0" />
+      {api.visible.length === 0 ? (
+        <Empty>
+          <EmptyHeader>
+            <EmptyTitle>no activity of this type</EmptyTitle>
+            <EmptyDescription>remove the filter to see more</EmptyDescription>
+          </EmptyHeader>
+          <Button variant="secondary" size="sm" onClick={api.clearFilters}>
+            clear
+          </Button>
+        </Empty>
+      ) : (
+        <div className="flex flex-col gap-1">
+          {(api.groups ?? []).map((month) => {
+            const folded = api.isFolded(month.key)
+            const groups = groupConsecutiveItems(month.items)
+            return (
+              <section key={month.key} className="flex flex-col gap-1">
+                <button
+                  type="button"
+                  aria-expanded={!folded}
+                  onClick={() => api.toggleFold(month.key)}
+                  className="hover:bg-secondary flex h-8 w-full items-center gap-2 rounded-md px-2 text-left text-xs font-medium"
+                >
+                  <ChevronDownIcon
+                    className={cn(
+                      "text-muted-foreground size-3 transition-transform",
+                      folded && "-rotate-90",
+                    )}
+                  />
+                  <span>{month.label}</span>
+                  <span className="text-muted-foreground font-normal tabular-nums">
+                    {month.items.length}
+                  </span>
+                </button>
+                {!folded && (
+                  <Timeline
+                    defaultValue={groups.length}
+                    className="pb-2 pl-2 group-data-[orientation=vertical]/timeline:gap-0"
+                  >
+                    {groups.map((group, index) => (
+                      <ActivityGroupRow
+                        key={group.key}
+                        group={group}
+                        step={index + 1}
+                        isLast={index === groups.length - 1}
+                      />
+                    ))}
+                  </Timeline>
+                )}
+              </section>
+            )
+          })}
+          {hasNextPage && (
+            <Button
+              variant="ghost"
+              size="sm"
+              className="self-start"
+              onClick={() => fetchNextPage()}
+              disabled={isFetchingNextPage}
+            >
+              more
+            </Button>
+          )}
+        </div>
+      )}
     </div>
   )
 }
