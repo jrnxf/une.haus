@@ -227,3 +227,17 @@ is, with the same query keys and search params.
   `listViewSearchSchema.shape` into its search schema and branches on
   `useLab("linear-filters")`. A loader reads the flag from
   `context.session.labs`.
+- **Month groups** — `monthOf` in `src/lib/list-view/month.ts` gives a key
+  such as "december 2026". It reads the UTC month, so the server and the
+  browser render the same group.
+- **Data** — a list view filters in memory, so it loads every row once. A
+  screen adds a light "all" server function next to its paged one, and the
+  route's `loaderDeps` keeps only the old fields, so the flag-off query keys
+  do not change.
+
+| Screen                  | Config                              | Data              |
+| ----------------------- | ----------------------------------- | ----------------- |
+| `/tricks`               | `src/lib/tricks/list-view.ts`       | `tricks.graph`    |
+| `/posts`                | `src/lib/posts/list-view.ts`        | `posts.all`       |
+| `/vault`                | `src/lib/utv/list-view.ts`          | `utv.all`         |
+| `/users/$userId/videos` | `src/lib/users/videos-list-view.ts` | `users.allVideos` |
