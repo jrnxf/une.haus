@@ -124,6 +124,10 @@ export const getUserVideosSchema = userVideosFiltersSchema.extend({
   limit: z.number().min(1).max(50).default(12),
 })
 
+export const allUserVideosSchema = z.object({
+  userId: z.coerce.number(),
+})
+
 export const setShopNotifySchema = z.object({
   notify: z.boolean(),
 })

@@ -8,6 +8,7 @@ import {
 } from "~/lib/middleware"
 import { useServerSession } from "~/lib/session/hooks"
 import {
+  allUserVideosSchema,
   followUserSchema,
   getUserActivitySchema,
   getUserFollowsSchema,
@@ -203,6 +204,15 @@ export const getUserVideosServerFn = createServerFn({
   .handler(async (ctx) => {
     const { getUserVideos } = await loadUserOps()
     return getUserVideos(ctx)
+  })
+
+export const allUserVideosServerFn = createServerFn({
+  method: "GET",
+})
+  .inputValidator(zodValidator(allUserVideosSchema))
+  .handler(async (ctx) => {
+    const { allUserVideos } = await loadUserOps()
+    return allUserVideos(ctx)
   })
 
 export const setShopNotifyServerFn = createServerFn({
