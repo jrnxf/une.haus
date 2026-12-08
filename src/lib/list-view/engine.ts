@@ -67,6 +67,9 @@ export type ListConfig<T> = {
   layouts?: readonly ListLayout[]
   // Rows shown per group before a "show more" row.
   cap?: number
+  // Show how many items each view holds next to its name, for a queue
+  // where the counts are the point (such as the admin review queue).
+  viewCounts?: boolean
   // Extra text at the right of a group header, such as "3 / 12 landed".
   groupExtra?: (
     items: readonly T[],
