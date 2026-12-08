@@ -2,6 +2,7 @@ import { useSuspenseQuery } from "@tanstack/react-query"
 import { createFileRoute } from "@tanstack/react-router"
 import { useState } from "react"
 
+import { QueueListView } from "~/components/admin/queue-list-view"
 import {
   FlagCard,
   GlossaryCard,
@@ -24,10 +25,14 @@ import {
   sortQueue,
 } from "~/lib/admin/review"
 import { flagsDomain } from "~/lib/flags"
+import { useLab } from "~/lib/labs/hooks"
+import { listViewSearchSchema } from "~/lib/list-view/engine"
 import { tricks } from "~/lib/tricks"
 import { utv } from "~/lib/utv/core"
 
 export const Route = createFileRoute("/_authed/admin/_shell/queue")({
+  // The linear-style list view (labs) keeps its state in the URL.
+  validateSearch: listViewSearchSchema,
   loader: async ({ context }) => {
     await Promise.all([
       context.queryClient.ensureQueryData(
@@ -54,6 +59,8 @@ export const Route = createFileRoute("/_authed/admin/_shell/queue")({
 })
 
 function RouteComponent() {
+  const linear = useLab("linear-filters")
+  if (linear) return <QueueListView />
   return (
     <div className="mx-auto w-full max-w-4xl space-y-4 p-4 md:p-6">
       <Queue />

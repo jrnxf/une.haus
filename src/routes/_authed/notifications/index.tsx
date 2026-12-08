@@ -8,6 +8,7 @@ import {
   NotificationTimeline,
   NotificationTimelineItem,
 } from "~/components/notifications/notification-timeline"
+import { NotificationsListView } from "~/components/notifications/notifications-list-view"
 import { PageHeader } from "~/components/page-header"
 import { Avatar, AvatarFallback, AvatarImage } from "~/components/ui/avatar"
 import { Button } from "~/components/ui/button"
@@ -20,6 +21,8 @@ import {
 } from "~/components/ui/empty"
 import { RelativeTimeCard } from "~/components/ui/relative-time-card"
 import { Tabs, TabsList, TabsTrigger } from "~/components/ui/tabs"
+import { useLab } from "~/lib/labs/hooks"
+import { listViewSearchSchema } from "~/lib/list-view/engine"
 import { notifications } from "~/lib/notifications"
 import { formatActorNames } from "~/lib/notifications/format"
 import {
@@ -32,18 +35,30 @@ import {
 } from "~/lib/notifications/utils"
 
 export const Route = createFileRoute("/_authed/notifications/")({
+  // The linear-style list view (labs) keeps its state in the URL.
+  validateSearch: listViewSearchSchema,
   loader: async ({ context }) => {
+    // The list view loads read and unread notifications in one list.
+    const linear = context.session.labs.includes("linear-filters")
     await Promise.all([
       context.queryClient.ensureQueryData(
-        notifications.grouped.queryOptions({ limit: 50, unreadOnly: true }),
+        notifications.grouped.queryOptions({
+          limit: 50,
+          unreadOnly: !linear,
+        }),
       ),
       context.queryClient.ensureQueryData(
         notifications.unreadCount.queryOptions(),
       ),
     ])
   },
-  component: RouteComponent,
+  component: NotificationsPage,
 })
+
+function NotificationsPage() {
+  const linear = useLab("linear-filters")
+  return linear ? <NotificationsListView /> : <RouteComponent />
+}
 
 function RouteComponent() {
   const [filter, setFilter] = useState<"all" | "unread">("unread")

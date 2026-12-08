@@ -227,3 +227,18 @@ is, with the same query keys and search params.
   `listViewSearchSchema.shape` into its search schema and branches on
   `useLab("linear-filters")`. A loader reads the flag from
   `context.session.labs`.
+- **Toolbar** — `ListViewToolbar` is the same controls as an in-page row, for
+  a page whose layout already renders the `PageHeader`, such as
+  `/admin/queue` inside the admin shell. A second `PageHeader` would take
+  over the mobile breadcrumbs.
+- **View counts** — set `viewCounts: true` in the config to show the number
+  of items next to each view tab, as `/admin/queue` does. `api.viewCount(id)`
+  returns the number.
+- **Day groups** — group by day in the visitor's time zone with
+  `useTimeZone()` (`src/hooks/use-time-zone.ts`). It returns "UTC" during SSR
+  and hydration, so server and client render the same groups.
+
+Screens with the lab: `/tricks`, `/users` (`src/lib/users/list-view.ts`,
+which loads every rider once through `users.directory`), `/notifications`
+(`src/lib/notifications/list-view.ts`) and `/admin/queue`
+(`src/lib/admin/queue-list-view.ts`).
