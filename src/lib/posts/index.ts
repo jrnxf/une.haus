@@ -2,6 +2,7 @@ import { infiniteQueryOptions, queryOptions } from "@tanstack/react-query"
 
 import { PAGE_SIZE } from "~/lib/constants"
 import {
+  allPostsServerFn,
   createPostServerFn,
   deletePostServerFn,
   getPostServerFn,
@@ -18,6 +19,16 @@ import {
 import { type ServerFnData } from "~/lib/types"
 
 export const posts = {
+  // Every post in light rows, for the linear-style list view (labs).
+  all: {
+    fn: allPostsServerFn,
+    queryOptions: () => {
+      return queryOptions({
+        queryKey: ["posts.all"],
+        queryFn: allPostsServerFn,
+      })
+    },
+  },
   list: {
     fn: listPostsServerFn,
     schema: listPostsSchema,

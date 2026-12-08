@@ -1,5 +1,15 @@
 import "@tanstack/react-start/server-only"
-import { and, countDistinct, desc, eq, like, lt, or, sql } from "drizzle-orm"
+import {
+  and,
+  count,
+  countDistinct,
+  desc,
+  eq,
+  like,
+  lt,
+  or,
+  sql,
+} from "drizzle-orm"
 
 import { db } from "~/db"
 import { muxVideos, postLikes, postMessages, posts, users } from "~/db/schema"
@@ -147,6 +157,60 @@ export async function listPosts({
     )
     .orderBy(desc(posts.id))
     .limit(PAGE_SIZE)
+}
+
+// Every post, with only the fields the linear-style list view (labs) needs
+// to filter, group and show rows. The list filters in memory.
+export async function allPosts() {
+  const likes = db
+    .select({ postId: postLikes.postId, count: count().as("likes_count") })
+    .from(postLikes)
+    .groupBy(postLikes.postId)
+    .as("likes_sq")
+
+  const messages = db
+    .select({
+      postId: postMessages.postId,
+      count: count().as("messages_count"),
+    })
+    .from(postMessages)
+    .groupBy(postMessages.postId)
+    .as("messages_sq")
+
+  const rows = await db
+    .select({
+      id: posts.id,
+      title: posts.title,
+      content: posts.content,
+      tags: posts.tags,
+      createdAt: posts.createdAt,
+      user: { id: users.id, name: users.name },
+      imageId: posts.imageId,
+      playbackId: muxVideos.playbackId,
+      youtubeVideoId: posts.youtubeVideoId,
+      likes: sql<number>`COALESCE(${likes.count}, 0)`,
+      messages: sql<number>`COALESCE(${messages.count}, 0)`,
+    })
+    .from(posts)
+    .innerJoin(users, eq(posts.userId, users.id))
+    .leftJoin(muxVideos, eq(posts.muxAssetId, muxVideos.assetId))
+    .leftJoin(likes, eq(posts.id, likes.postId))
+    .leftJoin(messages, eq(posts.id, messages.postId))
+    .orderBy(desc(posts.id))
+
+  return rows.map(({ imageId, playbackId, youtubeVideoId, ...row }) => ({
+    ...row,
+    tags: row.tags ?? [],
+    // The same media the post page shows. A video still processing at Mux
+    // has no playback id yet, so it counts as none.
+    media: playbackId
+      ? ("video" as const)
+      : youtubeVideoId
+        ? ("youtube" as const)
+        : imageId
+          ? ("image" as const)
+          : null,
+  }))
 }
 
 export async function getPost({
