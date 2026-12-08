@@ -80,7 +80,11 @@ function FilterToken<T>({
             onValueChange={(op) => api.setOp(field.key, op)}
           >
             {opChoices(field.kind, count).map((choice) => (
-              <DropdownMenuRadioItem key={choice.op} value={choice.op}>
+              <DropdownMenuRadioItem
+                key={choice.op}
+                value={choice.op}
+                closeOnClick
+              >
                 {choice.label}
               </DropdownMenuRadioItem>
             ))}
