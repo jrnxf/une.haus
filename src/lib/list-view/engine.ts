@@ -20,6 +20,9 @@ export type ListField<T> = {
   label?: (value: string) => string
   // Shown in a token with three or more values: "3 riders".
   plural?: string
+  // Counts for the filter menu from outside the loaded items, such as server
+  // totals for a list that loads in pages.
+  counts?: ReadonlyMap<string, number>
 }
 
 type ListViewDef<T> = {
@@ -332,11 +335,17 @@ export function sortItems<T>(config: ListConfig<T>, order: string, items: T[]) {
 export function valueCounts<T>(field: ListField<T>, items: readonly T[]) {
   const counts = new Map<string, number>()
   for (const value of field.values ?? []) counts.set(value, 0)
-  for (const item of items) {
-    for (const value of asList(field.get(item))) {
-      if (!value) continue
-      if (!field.values && !counts.has(value)) counts.set(value, 0)
-      if (counts.has(value)) counts.set(value, (counts.get(value) ?? 0) + 1)
+  if (field.counts) {
+    for (const [value, count] of field.counts) {
+      if (!field.values || counts.has(value)) counts.set(value, count)
+    }
+  } else {
+    for (const item of items) {
+      for (const value of asList(field.get(item))) {
+        if (!value) continue
+        if (!field.values && !counts.has(value)) counts.set(value, 0)
+        if (counts.has(value)) counts.set(value, (counts.get(value) ?? 0) + 1)
+      }
     }
   }
   const list = [...counts].map(([value, count]) => ({

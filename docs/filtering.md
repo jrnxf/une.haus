@@ -234,6 +234,22 @@ is, with the same query keys and search params.
   screen adds a light "all" server function next to its paged one, and the
   route's `loaderDeps` keeps only the old fields, so the flag-off query keys
   do not change.
+- **A paged list** — profile activity is too large to load at once, so it
+  keeps its pages and filters on the server. The route puts the filters in
+  `loaderDeps`, and the component turns them into server params
+  (`activityTypesFromFilters` in `src/lib/users/activity-list-view.ts`). A
+  field's `counts` gives the filter menu server totals, because the loaded
+  pages hold only part of the list.
+- **Smaller screens** — a screen may use only some of the pieces. Profile
+  activity uses `ListFilterButton` and `ListFilterTokens` without
+  `ListViewHeader`. A list with one non-text field opens the filter menu
+  straight on its values. `ListFilterTokens` takes a `className` for an
+  inline place.
+- **Games** — the browse layouts (`src/routes/games/*/_browse.tsx`) show
+  `PageHeader.Tabs` in their content row, so set and submission pages get no
+  tabs. `PageHeader.Tab` takes `active` when the path alone cannot tell, such
+  as the sius hub, which is the "active" tab. `RoundArchiveList` in
+  `src/components/games/round-archive-list.tsx` lists archived rounds by year.
 - **Toolbar** — `ListViewToolbar` is the same controls as an in-page row, for
   a page whose layout already renders the `PageHeader`, such as
   `/admin/queue` inside the admin shell. A second `PageHeader` would take
@@ -245,12 +261,14 @@ is, with the same query keys and search params.
   `useTimeZone()` (`src/hooks/use-time-zone.ts`). It returns "UTC" during SSR
   and hydration, so server and client render the same groups.
 
-| Screen                  | Config                               | Data                         |
-| ----------------------- | ------------------------------------ | ---------------------------- |
-| `/tricks`               | `src/lib/tricks/list-view.ts`        | `tricks.graph`               |
-| `/posts`                | `src/lib/posts/list-view.ts`         | `posts.all`                  |
-| `/vault`                | `src/lib/utv/list-view.ts`           | `utv.all`                    |
-| `/users/$userId/videos` | `src/lib/users/videos-list-view.ts`  | `users.allVideos`            |
-| `/users`                | `src/lib/users/list-view.ts`         | `users.directory`            |
-| `/notifications`        | `src/lib/notifications/list-view.ts` | `notifications.grouped`      |
-| `/admin/queue`          | `src/lib/admin/queue-list-view.ts`   | the six review queue queries |
+| Screen                       | Config                                        | Data                                                               |
+| ---------------------------- | --------------------------------------------- | ------------------------------------------------------------------ |
+| `/tricks`                    | `src/lib/tricks/list-view.ts`                 | `tricks.graph`                                                     |
+| `/posts`                     | `src/lib/posts/list-view.ts`                  | `posts.all`                                                        |
+| `/vault`                     | `src/lib/utv/list-view.ts`                    | `utv.all`                                                          |
+| `/users/$userId/videos`      | `src/lib/users/videos-list-view.ts`           | `users.allVideos`                                                  |
+| `/users`                     | `src/lib/users/list-view.ts`                  | `users.directory`                                                  |
+| `/notifications`             | `src/lib/notifications/list-view.ts`          | `notifications.grouped`                                            |
+| `/admin/queue`               | `src/lib/admin/queue-list-view.ts`            | the six review queue queries                                       |
+| `/games/rius`, `/games/sius` | `src/components/games/round-archive-list.tsx` | `games.rius.archived.summaries`, `games.sius.rounds.archived.list` |
+| `/users/$userId/activity`    | `src/lib/users/activity-list-view.ts`         | `users.activity` (paged), `users.activityCounts`                   |

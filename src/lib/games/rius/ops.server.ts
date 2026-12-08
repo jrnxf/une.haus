@@ -5,6 +5,11 @@ import { db } from "~/db"
 import { riuSets, riuSubmissions, rius } from "~/db/schema"
 import { background } from "~/lib/execution-context"
 import { assertCanEditSet, assertCanSubmit } from "~/lib/games/rius/lifecycle"
+import {
+  calculatePoints,
+  compareRiders,
+  type RiderScore,
+} from "~/lib/games/rius/ranking"
 import { ARCHIVED_ROUNDS_PAGE_SIZE } from "~/lib/games/rius/schemas"
 import { invariant } from "~/lib/invariant"
 import {
@@ -278,6 +283,87 @@ export async function listArchivedRius() {
     setsCount: Number(riu.setsCount),
     submissionsCount: Number(riu.submissionsCount),
   }))
+}
+
+// Every archived round with its counts and its winner, for the archive list
+// of the linear-style games view (a labs feature). One row per rider per
+// round comes back from the database, and the ranking rules pick the winner.
+export async function listArchivedRiuSummaries() {
+  const [rounds, riders] = await Promise.all([
+    db
+      .select({ id: rius.id, createdAt: rius.createdAt })
+      .from(rius)
+      .where(eq(rius.status, "archived"))
+      .orderBy(desc(rius.id)),
+    db.all(sql`
+      SELECT
+        a.riu_id                                        AS riuId,
+        a.user_id                                       AS userId,
+        u.name                                          AS name,
+        u.avatar_id                                     AS avatarId,
+        SUM(a.is_set)                                   AS setsCount,
+        SUM(1 - a.is_set)                               AS submissionsCount,
+        MAX(CASE WHEN a.is_set = 1 THEN a.created_at END) AS lastSetAt,
+        MAX(CASE WHEN a.is_set = 0 THEN a.created_at END) AS lastSubmissionAt
+      FROM (
+        SELECT s.riu_id, s.user_id, 1 AS is_set, s.created_at
+        FROM riu_sets s
+        JOIN rius r ON r.id = s.riu_id
+        WHERE r.status = 'archived'
+        UNION ALL
+        SELECT s.riu_id, sub.user_id, 0 AS is_set, sub.created_at
+        FROM riu_submissions sub
+        JOIN riu_sets s ON s.id = sub.riu_set_id
+        JOIN rius r ON r.id = s.riu_id
+        WHERE r.status = 'archived'
+      ) a
+      JOIN users u ON u.id = a.user_id
+      GROUP BY a.riu_id, a.user_id
+    `) as Promise<
+      {
+        riuId: number
+        userId: number
+        name: string
+        avatarId: string | null
+        setsCount: number
+        submissionsCount: number
+        lastSetAt: number | null
+        lastSubmissionAt: number | null
+      }[]
+    >,
+  ])
+
+  const byRound = new Map<number, RiderScore[]>()
+  for (const row of riders) {
+    const setsCount = Number(row.setsCount)
+    const submissionsCount = Number(row.submissionsCount)
+    const score: RiderScore = {
+      user: { id: row.userId, name: row.name, avatarId: row.avatarId },
+      setsCount,
+      submissionsCount,
+      points: calculatePoints(setsCount, submissionsCount),
+      lastSetAt: row.lastSetAt === null ? null : new Date(row.lastSetAt),
+      lastSubmissionAt:
+        row.lastSubmissionAt === null ? null : new Date(row.lastSubmissionAt),
+      rank: 0,
+    }
+    const list = byRound.get(row.riuId)
+    if (list) list.push(score)
+    else byRound.set(row.riuId, [score])
+  }
+
+  return rounds.map((round) => {
+    const scores = (byRound.get(round.id) ?? []).toSorted(compareRiders)
+    const winner = scores[0]?.user
+    return {
+      id: round.id,
+      createdAt: round.createdAt,
+      ridersCount: scores.length,
+      setsCount: scores.reduce((sum, s) => sum + s.setsCount, 0),
+      submissionsCount: scores.reduce((sum, s) => sum + s.submissionsCount, 0),
+      winner: winner ? { id: winner.id, name: winner.name } : null,
+    }
+  })
 }
 
 export async function listArchivedRiuRounds({

@@ -9,6 +9,7 @@ import {
   followUserServerFn,
   getShopWaitlistCountServerFn,
   getShopWaitlistUsersServerFn,
+  getUserActivityCountsServerFn,
   getUserActivityServerFn,
   getUserFollowsServerFn,
   getUserVideosServerFn,
@@ -140,6 +141,15 @@ export const users = {
         },
         initialPageParam: undefined as string | undefined,
         getNextPageParam: (lastPage) => lastPage.nextCursor,
+      })
+    },
+  },
+  /** Items per activity type, for the linear-style activity filter (labs) */
+  activityCounts: {
+    queryOptions: (data: { userId: number }) => {
+      return queryOptions({
+        queryKey: ["users.activity.counts", data],
+        queryFn: () => getUserActivityCountsServerFn({ data }),
       })
     },
   },

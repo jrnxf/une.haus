@@ -576,6 +576,13 @@ export const listArchivedRiuRoundsServerFn = createServerFn({
     return listArchivedRiuRounds(data)
   })
 
+export const listArchivedRiuSummariesServerFn = createServerFn({
+  method: "GET",
+}).handler(async () => {
+  const { listArchivedRiuSummaries } = await loadRiuOps()
+  return listArchivedRiuSummaries()
+})
+
 export const adminOnlyRotateRiusServerFn = createServerFn({
   method: "POST",
 })

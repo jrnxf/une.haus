@@ -175,6 +175,15 @@ export const getUserActivityServerFn = createServerFn({
     return getUserActivity(ctx)
   })
 
+export const getUserActivityCountsServerFn = createServerFn({
+  method: "GET",
+})
+  .inputValidator(zodValidator(getUserSchema))
+  .handler(async ({ data }) => {
+    const { getUserActivityCounts } = await loadUserOps()
+    return getUserActivityCounts(data.userId)
+  })
+
 export type UserVideoType = (typeof USER_VIDEO_TYPES)[number]
 
 export type UserVideoItem = {
