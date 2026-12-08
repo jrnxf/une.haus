@@ -15,6 +15,13 @@
       "when": 1795380387364,
       "tag": "0001_admin_insights",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1796689598877,
+      "tag": "0002_user_labs",
+      "breakpoints": true
     }
   ]
 }
