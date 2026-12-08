@@ -2,6 +2,7 @@
 // feature): one type filter and a timeline grouped by month.
 
 import { type ListConfig, type ListFilter } from "~/lib/list-view/engine"
+import { monthOf } from "~/lib/list-view/month"
 import { type ActivityItem } from "~/lib/users/fns"
 import { ACTIVITY_TYPES, type ActivityTypeFilter } from "~/lib/users/schemas"
 
@@ -17,16 +18,6 @@ export const ACTIVITY_TYPE_LABELS: Record<ActivityTypeFilter, string> = {
   utvVideoSuggestion: "vault suggestions",
   siuSet: "siu sets",
 }
-
-// UTC, so the server and the browser put an item in the same month.
-const monthFormat = new Intl.DateTimeFormat("en-US", {
-  month: "long",
-  year: "numeric",
-  timeZone: "UTC",
-})
-
-const monthKey = (item: ActivityItem) =>
-  new Date(item.createdAt).toISOString().slice(0, 7)
 
 export function activityListConfig(
   counts: Record<ActivityTypeFilter, number>,
@@ -58,9 +49,7 @@ export function activityListConfig(
       {
         id: "month",
         name: "month",
-        keys: (item) => [monthKey(item)],
-        label: (key) =>
-          monthFormat.format(new Date(`${key}-01T00:00:00Z`)).toLowerCase(),
+        keys: (item) => [monthOf(new Date(item.createdAt))],
       },
     ],
     defaultGroup: "month",
