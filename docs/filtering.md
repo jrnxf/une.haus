@@ -204,3 +204,26 @@ The hook returns:
 | `/posts`  | Server-side infinite query | `src/routes/posts/index.tsx`  |
 | `/vault`  | Server-side infinite query | `src/routes/vault/index.tsx`  |
 | `/tricks` | Client-side filtering      | `src/routes/tricks/index.tsx` |
+
+## Linear-style list views (labs)
+
+With the `linear-filters` lab on (the labs section of `/settings`), a list can render a
+linear-style view instead of the pattern above. The flag-off page stays as it
+is, with the same query keys and search params.
+
+- **Engine** — `src/lib/list-view/engine.ts`. Pure functions: views, filter
+  fields (text, enum and set) with operators, value counts, grouping, orders,
+  property toggles, and the URL state (only what differs from the defaults).
+- **Hook** — `useListView` in `src/hooks/use-list-view.ts`. Local state for
+  instant feedback, and a URL write debounced by 200 ms. `useFilterHotkey`
+  opens the visible filter menu on <kbd>F</kbd>.
+- **Components** — `src/components/list-view/`. `ListViewHeader` (view tabs,
+  filter button, display menu, actions, a phone toolbar and the filter
+  tokens), `ListBody` (sticky group headers that fold, "show N more", grid
+  layout, empty states) and `ListRow`.
+- **A screen** — a config such as `tricksListConfig` in
+  `src/lib/tricks/list-view.ts`, and a component such as
+  `src/components/tricks/tricks-list-view.tsx`. The route spreads
+  `listViewSearchSchema.shape` into its search schema and branches on
+  `useLab("linear-filters")`. A loader reads the flag from
+  `context.session.labs`.
