@@ -21,6 +21,13 @@ export const listPostsServerFn = createServerFn({
     return listPosts(ctx)
   })
 
+export const allPostsServerFn = createServerFn({
+  method: "GET",
+}).handler(async () => {
+  const { allPosts } = await loadPostOps()
+  return allPosts()
+})
+
 export const getPostServerFn = createServerFn({
   method: "GET",
 })
