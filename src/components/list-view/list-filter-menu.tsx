@@ -39,17 +39,25 @@ export function ListFilterButton<T>({
   api: ListViewApi<T>
   size?: "icon-sm" | "icon"
 }) {
+  // A list with one field that has values opens straight on its values.
+  const [only, ...rest] = api.config.fields
+  const first: Step =
+    only && rest.length === 0 && only.kind !== "text"
+      ? { kind: "values", field: only.key }
+      : { kind: "fields" }
   const [open, setOpen] = useState(false)
-  const [step, setStep] = useState<Step>({ kind: "fields" })
+  const [step, setStep] = useState<Step>(first)
   const [query, setQuery] = useState("")
 
   const onOpenChange = (next: boolean) => {
     setOpen(next)
     if (!next) {
-      setStep({ kind: "fields" })
+      setStep(first)
       setQuery("")
     }
   }
+  const back =
+    first.kind === "fields" ? () => setStep({ kind: "fields" }) : undefined
   const close = () => onOpenChange(false)
   const field =
     step.kind === "fields"
@@ -77,11 +85,7 @@ export function ListFilterButton<T>({
       </PopoverTrigger>
       <PopoverContent align="end" menu>
         {field && step.kind === "values" ? (
-          <ValuesStep
-            api={api}
-            field={field}
-            onBack={() => setStep({ kind: "fields" })}
-          />
+          <ValuesStep api={api} field={field} onBack={back} />
         ) : field && step.kind === "text" ? (
           <TextStep
             api={api}

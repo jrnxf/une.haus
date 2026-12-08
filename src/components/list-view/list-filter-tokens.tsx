@@ -22,10 +22,18 @@ import {
   opChoices,
   opLabel,
 } from "~/lib/list-view/engine"
+import { cn } from "~/lib/utils"
 
 // One token per active filter, under the header: field, operator menu,
 // values popover and a remove button.
-export function ListFilterTokens<T>({ api }: { api: ListViewApi<T> }) {
+export function ListFilterTokens<T>({
+  api,
+  className,
+}: {
+  api: ListViewApi<T>
+  // Placement only, such as a section without the row's border and padding.
+  className?: string
+}) {
   const tokens = api.state.filters.flatMap((filter) => {
     const field = api.config.fields.find((f) => f.key === filter.field)
     return field ? [{ field, filter }] : []
@@ -33,7 +41,12 @@ export function ListFilterTokens<T>({ api }: { api: ListViewApi<T> }) {
   if (tokens.length === 0) return null
 
   return (
-    <div className="bg-background flex flex-wrap items-center gap-2 border-b px-4 py-2">
+    <div
+      className={cn(
+        "bg-background flex flex-wrap items-center gap-2 border-b px-4 py-2",
+        className,
+      )}
+    >
       {tokens.map(({ field, filter }) => (
         <FilterToken key={field.key} api={api} field={field} filter={filter} />
       ))}

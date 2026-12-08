@@ -227,3 +227,18 @@ is, with the same query keys and search params.
   `listViewSearchSchema.shape` into its search schema and branches on
   `useLab("linear-filters")`. A loader reads the flag from
   `context.session.labs`.
+- **A paged list** — a list that loads in pages, such as profile activity,
+  filters on the server. The route puts the filters in `loaderDeps`, and the
+  component turns them into server params (`activityTypesFromFilters` in
+  `src/lib/users/activity-list-view.ts`). A field's `counts` gives the filter
+  menu server totals, because the loaded pages hold only part of the list.
+- **Smaller screens** — a screen may use only some of the pieces. Profile
+  activity uses `ListFilterButton` and `ListFilterTokens` without
+  `ListViewHeader`. A list with one non-text field opens the filter menu
+  straight on its values. `ListFilterTokens` takes a `className` for an
+  inline place.
+- **Games** — the browse layouts (`src/routes/games/*/_browse.tsx`) show
+  `PageHeader.Tabs` in their content row, so set and submission pages get no
+  tabs. `PageHeader.Tab` takes `active` when the path alone cannot tell, such
+  as the sius hub, which is the "active" tab. `RoundArchiveList` in
+  `src/components/games/round-archive-list.tsx` lists archived rounds by year.

@@ -1,22 +1,49 @@
 import { createFileRoute, redirect } from "@tanstack/react-router"
 
-import { ActivityFeed } from "~/components/activity-feed"
+import { ActivityFeed, ActivityListView } from "~/components/activity-feed"
 import { PageHeader } from "~/components/page-header"
+import { useLab } from "~/lib/labs/hooks"
+import { listViewSearchSchema } from "~/lib/list-view/engine"
 import { seo } from "~/lib/seo"
 import { session } from "~/lib/session/index"
 import { users } from "~/lib/users"
+import { activityTypesFromFilters } from "~/lib/users/activity-list-view"
 import { errorFmt } from "~/lib/utils"
 
 export const Route = createFileRoute("/users/$userId/activity")({
   component: RouteComponent,
   params: users.get.schema,
-  loader: async ({ context, params: { userId } }) => {
+  // The linear-style activity view (labs) keeps its filter in the URL.
+  validateSearch: listViewSearchSchema,
+  loaderDeps: ({ search }) => ({ filters: search.filters }),
+  loader: async ({ context, params: { userId }, deps, cause }) => {
+    const linear = context.session.labs.includes("linear-filters")
+    // "stay" = the filter changed on this page. The deferred value in the
+    // view keeps the timeline on screen while the next one loads.
+    if (linear && cause === "stay") {
+      const user = await context.queryClient.ensureQueryData(
+        users.get.queryOptions({ userId }),
+      )
+      return { user }
+    }
     try {
       const [user] = await Promise.all([
         context.queryClient.ensureQueryData(users.get.queryOptions({ userId })),
-        context.queryClient.ensureInfiniteQueryData(
-          users.activity.infiniteQueryOptions({ userId }),
-        ),
+        linear
+          ? context.queryClient.ensureInfiniteQueryData(
+              users.activity.infiniteQueryOptions({
+                userId,
+                types: activityTypesFromFilters(deps.filters),
+              }),
+            )
+          : context.queryClient.ensureInfiniteQueryData(
+              users.activity.infiniteQueryOptions({ userId }),
+            ),
+        linear
+          ? context.queryClient.ensureQueryData(
+              users.activityCounts.queryOptions({ userId }),
+            )
+          : undefined,
       ])
       return { user }
     } catch (error) {
@@ -40,6 +67,9 @@ export const Route = createFileRoute("/users/$userId/activity")({
 
 function RouteComponent() {
   const { userId } = Route.useParams()
+  const linear = useLab("linear-filters")
+  const search = Route.useSearch()
+  const navigate = Route.useNavigate()
 
   return (
     <>
@@ -52,7 +82,20 @@ function RouteComponent() {
       </PageHeader>
       <div className="h-full overflow-y-auto">
         <div className="mx-auto w-full max-w-2xl px-4 py-6">
-          <ActivityFeed userId={userId} />
+          {linear ? (
+            <ActivityListView
+              userId={userId}
+              search={search}
+              onSearchChange={(next) =>
+                navigate({
+                  search: (prev) => ({ ...prev, ...next }),
+                  replace: true,
+                })
+              }
+            />
+          ) : (
+            <ActivityFeed userId={userId} />
+          )}
         </div>
       </div>
     </>
