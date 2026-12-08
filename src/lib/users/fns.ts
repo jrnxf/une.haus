@@ -29,6 +29,13 @@ export const allUsersServerFn = createServerFn({
   return allUsers()
 })
 
+export const directoryUsersServerFn = createServerFn({
+  method: "GET",
+}).handler(async () => {
+  const { directoryUsers } = await loadUserOps()
+  return directoryUsers()
+})
+
 export const usersWithLocationsServerFn = createServerFn({
   method: "GET",
 }).handler(async () => {
