@@ -3,6 +3,7 @@ import { infiniteQueryOptions, queryOptions } from "@tanstack/react-query"
 import { PAGE_SIZE } from "~/lib/constants"
 import { type ServerFnData, type ServerFnReturn } from "~/lib/types"
 import {
+  allUserVideosServerFn,
   allUsersServerFn,
   followUserServerFn,
   getShopWaitlistCountServerFn,
@@ -18,6 +19,7 @@ import {
   usersWithLocationsServerFn,
 } from "~/lib/users/fns"
 import {
+  allUserVideosSchema,
   followUserSchema,
   getUserActivitySchema,
   getUserFollowsSchema,
@@ -169,6 +171,17 @@ export const users = {
         },
         initialPageParam: undefined as string | undefined,
         getNextPageParam: (lastPage) => lastPage.nextCursor,
+      })
+    },
+  },
+  // Every video of a user, for the linear-style list view (labs).
+  allVideos: {
+    fn: allUserVideosServerFn,
+    schema: allUserVideosSchema,
+    queryOptions: (data: ServerFnData<typeof allUserVideosServerFn>) => {
+      return queryOptions({
+        queryKey: ["users.videos.all", data],
+        queryFn: () => allUserVideosServerFn({ data }),
       })
     },
   },

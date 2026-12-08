@@ -1188,6 +1188,15 @@ export async function getUserVideos({
   return { items, nextCursor }
 }
 
+// Every ready video of a user, newest first, for the linear-style list view
+// (labs), which filters in memory. The limit is far above any rider's count.
+export async function allUserVideos({ data }: { data: { userId: number } }) {
+  const { items } = await getUserVideos({
+    data: { userId: data.userId, limit: 100_000 },
+  })
+  return items
+}
+
 export async function setShopNotify({
   data,
   context,
