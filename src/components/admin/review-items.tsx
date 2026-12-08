@@ -13,9 +13,9 @@ import { Button } from "~/components/ui/button"
 import { CodeViewer } from "~/components/ui/code-viewer"
 import { DiffViewer } from "~/components/ui/diff-viewer"
 import { VideoPlayer } from "~/components/video-player"
-import { type FlagEntityType } from "~/db/schema"
 import { useQueueMutation } from "~/lib/admin/hooks"
 import {
+  FLAG_ENTITY_LABELS,
   glossaryEditReview,
   submissionReview,
   trickSuggestionReview,
@@ -337,21 +337,6 @@ export function VaultCard({ suggestion: s }: { suggestion: VaultSuggestion }) {
 
 // ==================== Flags ====================
 
-const ENTITY_TYPE_LABELS: Record<FlagEntityType, string> = {
-  post: "post",
-  biuSet: "BIU set",
-  siuSet: "SIU set",
-  riuSet: "RIU set",
-  riuSubmission: "RIU submission",
-  postMessage: "post message",
-  biuSetMessage: "BIU message",
-  siuSetMessage: "SIU message",
-  riuSetMessage: "RIU message",
-  riuSubmissionMessage: "RIU message",
-  utvVideoMessage: "vault message",
-  chatMessage: "chat message",
-}
-
 export function FlagCard({ flag }: { flag: Flag }) {
   const resolve = useQueueMutation({
     queryKey: flagsDomain.list.queryOptions().queryKey,
@@ -367,7 +352,7 @@ export function FlagCard({ flag }: { flag: Flag }) {
   return (
     <ReviewCard
       kind="flag"
-      title={ENTITY_TYPE_LABELS[flag.entityType]}
+      title={FLAG_ENTITY_LABELS[flag.entityType]}
       submitter={flag.user}
       createdAt={flag.createdAt}
       actions={

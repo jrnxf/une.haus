@@ -1,4 +1,5 @@
 import {
+  type FlagEntityType,
   type GlossaryProposalDiff,
   type TrickSuggestionDiff,
   type UtvVideoSuggestionDiff,
@@ -359,7 +360,7 @@ export function vaultSuggestionReview(
 
 // ==================== Queue ====================
 
-const REVIEW_KINDS = [
+export const REVIEW_KINDS = [
   "submission",
   "suggestion",
   "video",
@@ -394,4 +395,22 @@ export function countKinds(items: { kind: ReviewKind }[]) {
     kind,
     count: items.filter((item) => item.kind === kind).length,
   })).filter((entry) => entry.count > 0)
+}
+
+// ==================== Flags ====================
+
+/** What a flag points at, as a card title. */
+export const FLAG_ENTITY_LABELS: Record<FlagEntityType, string> = {
+  post: "post",
+  biuSet: "BIU set",
+  siuSet: "SIU set",
+  riuSet: "RIU set",
+  riuSubmission: "RIU submission",
+  postMessage: "post message",
+  biuSetMessage: "BIU message",
+  siuSetMessage: "SIU message",
+  riuSetMessage: "RIU message",
+  riuSubmissionMessage: "RIU message",
+  utvVideoMessage: "vault message",
+  chatMessage: "chat message",
 }
