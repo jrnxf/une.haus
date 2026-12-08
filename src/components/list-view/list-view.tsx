@@ -47,6 +47,11 @@ function ListViewTabs<T>({ api }: { api: ListViewApi<T> }) {
             }
           >
             {view.name}
+            {api.config.viewCounts && (
+              <span className="text-muted-foreground ml-1 font-normal tabular-nums">
+                {api.viewCount(view.id)}
+              </span>
+            )}
           </button>
         )
       })}
@@ -76,6 +81,11 @@ function ListViewMenu<T>({ api }: { api: ListViewApi<T> }) {
           {views.map((view) => (
             <DropdownMenuRadioItem key={view.id} value={view.id}>
               {view.name}
+              {api.config.viewCounts && (
+                <span className="text-muted-foreground tabular-nums">
+                  {api.viewCount(view.id)}
+                </span>
+              )}
             </DropdownMenuRadioItem>
           ))}
         </DropdownMenuRadioGroup>
@@ -116,6 +126,40 @@ export function ListViewHeader<T>({
         </div>
         <ListFilterButton api={api} />
         <ListDisplayButton api={api} compact />
+        {actions}
+      </div>
+      <ListFilterTokens api={api} />
+    </>
+  )
+}
+
+// The list controls as a row at the top of the page, for a page whose
+// layout already renders the page header (such as the admin area): views,
+// filter, display and the page actions, then the filter tokens.
+export function ListViewToolbar<T>({
+  api,
+  actions,
+}: {
+  api: ListViewApi<T>
+  actions?: ReactNode
+}) {
+  useFilterHotkey()
+  return (
+    <>
+      <div className="flex items-center gap-2 border-b px-4 py-2">
+        <div className="hidden min-w-0 flex-1 md:block">
+          <ListViewTabs api={api} />
+        </div>
+        <div className="min-w-0 flex-1 md:hidden">
+          <ListViewMenu api={api} />
+        </div>
+        <ListFilterButton api={api} />
+        <span className="hidden md:contents">
+          <ListDisplayButton api={api} />
+        </span>
+        <span className="contents md:hidden">
+          <ListDisplayButton api={api} compact />
+        </span>
         {actions}
       </div>
       <ListFilterTokens api={api} />

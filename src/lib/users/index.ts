@@ -5,6 +5,7 @@ import { type ServerFnData, type ServerFnReturn } from "~/lib/types"
 import {
   allUserVideosServerFn,
   allUsersServerFn,
+  directoryUsersServerFn,
   followUserServerFn,
   getShopWaitlistCountServerFn,
   getShopWaitlistUsersServerFn,
@@ -38,6 +39,16 @@ export const users = {
       return queryOptions({
         queryKey: ["users.all"],
         queryFn: allUsersServerFn,
+      })
+    },
+  },
+  // Every rider with the fields the linear-style list view needs (labs).
+  directory: {
+    fn: directoryUsersServerFn,
+    queryOptions: () => {
+      return queryOptions({
+        queryKey: ["users.directory"],
+        queryFn: directoryUsersServerFn,
       })
     },
   },
@@ -212,6 +223,9 @@ export const users = {
 export type UsersWithFollowsData = ServerFnReturn<
   typeof getUserWithFollowsServerFn
 >
+export type DirectoryUser = ServerFnReturn<
+  typeof directoryUsersServerFn
+>[number]
 export type UsersWithLocationsData = ServerFnReturn<
   typeof usersWithLocationsServerFn
 >

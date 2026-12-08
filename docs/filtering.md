@@ -234,10 +234,23 @@ is, with the same query keys and search params.
   screen adds a light "all" server function next to its paged one, and the
   route's `loaderDeps` keeps only the old fields, so the flag-off query keys
   do not change.
+- **Toolbar** — `ListViewToolbar` is the same controls as an in-page row, for
+  a page whose layout already renders the `PageHeader`, such as
+  `/admin/queue` inside the admin shell. A second `PageHeader` would take
+  over the mobile breadcrumbs.
+- **View counts** — set `viewCounts: true` in the config to show the number
+  of items next to each view tab, as `/admin/queue` does. `api.viewCount(id)`
+  returns the number.
+- **Day groups** — group by day in the visitor's time zone with
+  `useTimeZone()` (`src/hooks/use-time-zone.ts`). It returns "UTC" during SSR
+  and hydration, so server and client render the same groups.
 
-| Screen                  | Config                              | Data              |
-| ----------------------- | ----------------------------------- | ----------------- |
-| `/tricks`               | `src/lib/tricks/list-view.ts`       | `tricks.graph`    |
-| `/posts`                | `src/lib/posts/list-view.ts`        | `posts.all`       |
-| `/vault`                | `src/lib/utv/list-view.ts`          | `utv.all`         |
-| `/users/$userId/videos` | `src/lib/users/videos-list-view.ts` | `users.allVideos` |
+| Screen                  | Config                               | Data                         |
+| ----------------------- | ------------------------------------ | ---------------------------- |
+| `/tricks`               | `src/lib/tricks/list-view.ts`        | `tricks.graph`               |
+| `/posts`                | `src/lib/posts/list-view.ts`         | `posts.all`                  |
+| `/vault`                | `src/lib/utv/list-view.ts`           | `utv.all`                    |
+| `/users/$userId/videos` | `src/lib/users/videos-list-view.ts`  | `users.allVideos`            |
+| `/users`                | `src/lib/users/list-view.ts`         | `users.directory`            |
+| `/notifications`        | `src/lib/notifications/list-view.ts` | `notifications.grouped`      |
+| `/admin/queue`          | `src/lib/admin/queue-list-view.ts`   | the six review queue queries |
