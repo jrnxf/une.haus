@@ -238,7 +238,7 @@ export function ListBody<T>({
     return (
       <>
         {grid ? (
-          <div className="grid grid-cols-2 gap-2 p-4 sm:grid-cols-3 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 p-4 sm:grid-cols-3 lg:grid-cols-4">
             {shown.map((item) => (
               <div key={itemKey(item)} className="min-w-0">
                 {renderCard(item)}
