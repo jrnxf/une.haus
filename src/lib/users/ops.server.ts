@@ -74,6 +74,27 @@ export async function allUsers() {
     .orderBy(asc(users.id))
 }
 
+// Every rider with the public fields the linear-style list view of /users
+// filters and groups by. No private data such as emails.
+export async function directoryUsers() {
+  return db
+    .select({
+      avatarId: users.avatarId,
+      createdAt: users.createdAt,
+      disciplines: users.disciplines,
+      id: users.id,
+      name: users.name,
+      location: {
+        countryCode: userLocations.countryCode,
+        countryName: userLocations.countryName,
+        label: userLocations.label,
+      },
+    })
+    .from(users)
+    .leftJoin(userLocations, eq(userLocations.userId, users.id))
+    .orderBy(asc(users.id))
+}
+
 export async function usersWithLocations() {
   return db
     .select({
