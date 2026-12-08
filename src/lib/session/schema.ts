@@ -1,5 +1,7 @@
 import { z } from "zod"
 
+import { labListSchema } from "~/lib/labs/schemas"
+
 const flashTypeEnum = z.enum(["info", "error", "warning", "success"])
 
 const flashSchema = z.object({
@@ -13,6 +15,9 @@ export const hausSessionSchema = z.object({
   pendingEmail: z.string().email().optional(),
   theme: z.enum(["light", "dark", "system"]).default("system"),
   sidebarOpen: z.boolean().default(true),
+  // The labs this visitor turned on at /settings. A signed-in member also has
+  // them in user_labs, and sign-in merges the two.
+  labs: labListSchema,
   user: z
     .object({
       avatarId: z.string().nullable(),
