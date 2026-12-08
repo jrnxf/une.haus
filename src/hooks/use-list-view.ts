@@ -31,6 +31,9 @@ export type ListViewApi<T> = {
   // null when the list has no grouping.
   groups: ListGroup<T>[] | null
   shows: (toggleId: string) => boolean
+  // How many items a view holds, before filters. Zero unless the config
+  // asks for view counts.
+  viewCount: (viewId: string) => number
   isFolded: (groupKey: string) => boolean
   isExpanded: (groupKey: string) => boolean
   setView: (view: string) => void
@@ -79,6 +82,15 @@ export function useListView<T>({
     () => inView(config, state.view, items),
     [config, state.view, items],
   )
+  const viewCounts = useMemo(
+    () =>
+      new Map(
+        config.viewCounts
+          ? config.views.map((v) => [v.id, items.filter(v.test).length])
+          : [],
+      ),
+    [config, items],
+  )
   const visible = useMemo(
     () =>
       sortItems(config, state.order, applyFilters(config, state.filters, base)),
@@ -100,6 +112,7 @@ export function useListView<T>({
     visible,
     groups,
     shows: (id) => !state.hidden.has(id),
+    viewCount: (id) => viewCounts.get(id) ?? 0,
     isFolded: (key) => folded.has(groupKey(key)),
     isExpanded: (key) => expanded.has(groupKey(key)),
     setView: (view) => update({ ...state, view }),
