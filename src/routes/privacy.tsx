@@ -121,6 +121,53 @@ function RouteComponent() {
             them.
           </p>
 
+          <h2>Ask</h2>
+          <p>
+            When you use the ask page, your question and the answers of the
+            tools it uses (public site content such as riders, posts, tricks,
+            videos and games) are sent to{" "}
+            <a
+              href="https://www.anthropic.com/legal/privacy"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Anthropic
+            </a>{" "}
+            to write the answer. Your name and user ID are included so "me" and
+            "my" work; your email is never sent. We do not save the text of
+            questions or answers, so do not put sensitive information in a
+            question.
+          </p>
+
+          <h2>Connected Apps</h2>
+          <p>
+            You can let an outside AI app read une.haus as you. You approve each
+            connection on a consent screen, and it gets read-only access to
+            posts, riders, games and videos. That app handles what it reads
+            under its own privacy policy, not ours.
+          </p>
+
+          <h2>Public Content &amp; Chat</h2>
+          <p>
+            Your profile, posts, comments, chat messages, game entries and
+            location on the community map are visible to other visitors and
+            members. Do not post anything you want to keep private.
+          </p>
+
+          <h2>Shop Waitlist</h2>
+          <p>
+            If you join the shop waitlist, we store that you did so, and other
+            members can see who is on the list. Nothing is sold yet. If orders
+            open, we will update this policy before we collect shipping or
+            payment details.
+          </p>
+
+          <h2>Security</h2>
+          <p>
+            To limit abuse of sign-in, we use your IP address to rate-limit
+            verification code requests.
+          </p>
+
           <h2>Online Presence</h2>
           <p>
             We display a count of who's currently active on the site using a
@@ -181,7 +228,8 @@ function RouteComponent() {
               <strong>Mux</strong> — video processing and streaming
             </li>
             <li>
-              <strong>Cloudflare</strong> — image hosting
+              <strong>Cloudflare</strong> — hosting, image hosting and traffic
+              numbers
             </li>
             <li>
               <strong>Resend</strong> — email delivery
@@ -193,6 +241,9 @@ function RouteComponent() {
             <li>
               <strong>Sentry</strong> — error monitoring and performance
               tracking
+            </li>
+            <li>
+              <strong>Anthropic</strong> — answers on the ask page
             </li>
           </ul>
           <p>
