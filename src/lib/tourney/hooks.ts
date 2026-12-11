@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react"
 import { toast } from "sonner"
 
 import { tourney } from "~/lib/tourney"
-import { type TournamentTimer } from "~/lib/tourney/types"
+
+import type { TournamentTimer } from "~/lib/tourney/types"
 
 export function useCreateTournament() {
   const navigate = useNavigate()

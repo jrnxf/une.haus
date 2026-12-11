@@ -1,8 +1,8 @@
-import { type FlagEntityType } from "~/db/enums"
-import {
-  type GlossaryProposalDiff,
-  type TrickSuggestionDiff,
-  type UtvVideoSuggestionDiff,
+import type { FlagEntityType } from "~/db/enums"
+import type {
+  GlossaryProposalDiff,
+  TrickSuggestionDiff,
+  UtvVideoSuggestionDiff,
 } from "~/db/schema"
 
 /**

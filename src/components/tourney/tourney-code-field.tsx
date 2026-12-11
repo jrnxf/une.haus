@@ -1,5 +1,4 @@
 import { REGEXP_ONLY_DIGITS_AND_CHARS } from "input-otp"
-import { type Ref } from "react"
 
 import { Field, FieldDescription, FieldLabel } from "~/components/ui/field"
 import {
@@ -7,6 +6,8 @@ import {
   InputOTPGroup,
   InputOTPSlot,
 } from "~/components/ui/input-otp"
+
+import type { Ref } from "react"
 
 export function TourneyCodeField({
   value,

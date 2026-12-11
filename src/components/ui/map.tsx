@@ -431,7 +431,7 @@ function MapPopup({
       .setLngLat([longitude, latitude])
 
     return popupInstance
-    // oxlint-disable-next-line react/exhaustive-deps -- popup created once on mount
+    // oxlint-disable-next-line react/memo-dependencies -- popup created once on mount
   }, [])
 
   useEffect(() => {
@@ -449,7 +449,7 @@ function MapPopup({
         popup.remove()
       }
     }
-    // oxlint-disable-next-line react/exhaustive-deps -- popup attach/detach depends only on map
+    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- popup attach/detach depends only on map
   }, [map])
 
   if (popup.isOpen()) {

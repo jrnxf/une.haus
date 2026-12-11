@@ -19,7 +19,6 @@ export type RequestContext = {
 const storage = new AsyncLocalStorage<RequestContext>()
 
 declare global {
-  // eslint-disable-next-line no-var
   var __unehausRequestContext: (() => RequestContext | undefined) | undefined
 }
 

@@ -6,9 +6,10 @@ import { useHotkeys } from "react-hotkeys-hook"
 import { CountdownDisplay } from "~/components/tourney/countdown-display"
 import { Avatar, AvatarFallback, AvatarImage } from "~/components/ui/avatar"
 import { Button } from "~/components/ui/button"
-import { type ResolvedRiderEntry } from "~/lib/tourney/bracket"
 import { users as usersApi } from "~/lib/users"
 import { cn } from "~/lib/utils"
+
+import type { ResolvedRiderEntry } from "~/lib/tourney/bracket"
 
 type TimerState = "idle" | "running" | "paused" | "finished"
 

@@ -1,6 +1,6 @@
-import { type CSSProperties, type ReactNode } from "react"
-
 import { cn } from "~/lib/utils"
+
+import type { CSSProperties, ReactNode } from "react"
 
 /** The textarea chrome around the mention editor, shared with its loading shell. */
 export function MentionTextareaFrame({

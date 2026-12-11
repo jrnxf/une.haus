@@ -8,7 +8,8 @@ import {
   HoverCardContent,
   HoverCardTrigger,
 } from "~/components/ui/hover-card"
-import { type AskCard } from "~/lib/ask/schemas"
+
+import type { AskCard } from "~/lib/ask/schemas"
 
 // The prompt asks for links, bold and lists only. Anything else is unwrapped
 // to its text, and raw HTML never renders.

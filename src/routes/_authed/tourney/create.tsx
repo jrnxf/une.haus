@@ -3,7 +3,6 @@ import { createFileRoute } from "@tanstack/react-router"
 import { ShieldIcon } from "lucide-react"
 import { Suspense, useState } from "react"
 import { useForm } from "react-hook-form"
-import { type z } from "zod"
 
 import { RiderSelector } from "~/components/input/rider-selector"
 import { PageHeader } from "~/components/page-header"
@@ -36,6 +35,8 @@ import { generateOrderId, type OrderedRiderEntry } from "~/lib/tourney/bracket"
 import { useCreateTournament } from "~/lib/tourney/hooks"
 import { createTournamentSchema } from "~/lib/tourney/schemas"
 import { users } from "~/lib/users"
+
+import type { z } from "zod"
 
 const seedPresets = [4, 8, 16, 32]
 

@@ -16,7 +16,8 @@ import {
   listPostsSchema,
   updatePostSchema,
 } from "~/lib/posts/schemas"
-import { type ServerFnData } from "~/lib/types"
+
+import type { ServerFnData } from "~/lib/types"
 
 export const posts = {
   // Every post in light rows, for the linear-style list view (labs).

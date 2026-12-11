@@ -1,9 +1,4 @@
-import {
-  type NeighborLink,
-  type Trick,
-  type TrickModifiers,
-  type TricksData,
-} from "./types"
+import type { NeighborLink, Trick, TrickModifiers, TricksData } from "./types"
 
 // Element display order (most common/important first)
 const ELEMENT_ORDER = [
@@ -148,7 +143,8 @@ export function computeDepthsAndDependents(tricks: Trick[]): void {
   const queue = [...roots]
 
   while (queue.length > 0) {
-    const current = queue.shift()!
+    const current = queue.shift()
+    if (!current) break
 
     for (const depId of current.dependents) {
       const dep = byId.get(depId)

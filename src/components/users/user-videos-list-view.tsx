@@ -77,6 +77,7 @@ export function UserVideosListView() {
         renderRow={(v) => (
           <ListRow
             render={
+              // oxlint-disable-next-line jsx-a11y/control-has-associated-label -- ListRow renders the video title inside it
               <button
                 type="button"
                 className="w-full text-left"

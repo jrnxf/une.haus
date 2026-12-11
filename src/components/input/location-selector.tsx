@@ -18,9 +18,10 @@ import {
   PopoverTrigger,
 } from "~/components/ui/popover"
 import { Separator } from "~/components/ui/separator"
-import { type SelectLocation } from "~/db/schema"
 import { location } from "~/lib/location"
 import { cn } from "~/lib/utils"
+
+import type { SelectLocation } from "~/db/schema"
 
 type LocationSelectorLocation = Omit<SelectLocation, "userId">
 

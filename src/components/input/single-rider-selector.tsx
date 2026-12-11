@@ -11,10 +11,11 @@ import {
   CommandItem,
   CommandList,
 } from "~/components/ui/command"
-import { type ResolvedRiderEntry } from "~/lib/tourney/bracket"
 import { users as usersApi } from "~/lib/users"
 import { cn } from "~/lib/utils"
 import { useFzf } from "~/lib/ux/hooks/use-fzf"
+
+import type { ResolvedRiderEntry } from "~/lib/tourney/bracket"
 
 type RiderEntry = ResolvedRiderEntry
 

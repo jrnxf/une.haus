@@ -2,8 +2,9 @@ import { useQueryClient } from "@tanstack/react-query"
 import { useEffect, useRef, useState } from "react"
 
 import { ask as askApi } from "~/lib/ask/index"
-import { type AskCard, type AskEvent, type AskSource } from "~/lib/ask/schemas"
 import { useSessionUser } from "~/lib/session/hooks"
+
+import type { AskCard, AskEvent, AskSource } from "~/lib/ask/schemas"
 
 // at is when the step arrived, in Date.now() milliseconds.
 export type AskStep = { label: string; tool: string; args: string; at: number }

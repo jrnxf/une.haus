@@ -16,13 +16,14 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "~/components/ui/popover"
-import { type ListViewApi } from "~/hooks/use-list-view"
 import {
   type ListField,
   opLabel,
   searchValues,
   valueCounts,
 } from "~/lib/list-view/engine"
+
+import type { ListViewApi } from "~/hooks/use-list-view"
 
 type Step = { kind: "fields" } | { kind: "values" | "text"; field: string }
 

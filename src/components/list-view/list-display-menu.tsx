@@ -12,8 +12,9 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "~/components/ui/dropdown-menu"
-import { type ListViewApi } from "~/hooks/use-list-view"
 import { type ListLayout, NO_GROUPING } from "~/lib/list-view/engine"
+
+import type { ListViewApi } from "~/hooks/use-list-view"
 
 // The display menu: layout, grouping, order and which properties rows show.
 export function ListDisplayButton<T>({

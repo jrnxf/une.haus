@@ -1,10 +1,11 @@
 import { lazy, Suspense } from "react"
 
-import { type MentionTextareaProps } from "~/components/input/mention-editor"
 import {
   MentionTextareaFrame,
   MentionTextareaPlaceholder,
 } from "~/components/input/mention-textarea-frame"
+
+import type { MentionTextareaProps } from "~/components/input/mention-editor"
 
 // tiptap is about 400 KB of JS. Loading it on render, not on import, keeps
 // it out of route chunks, so a viewport preload of a page with a message

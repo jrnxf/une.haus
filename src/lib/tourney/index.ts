@@ -22,7 +22,8 @@ import {
   rankingActionSchema,
   updateTournamentSchema,
 } from "~/lib/tourney/schemas"
-import { type ServerFnData } from "~/lib/types"
+
+import type { ServerFnData } from "~/lib/types"
 
 export const tourney = {
   create: {

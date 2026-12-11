@@ -3,7 +3,8 @@ import { z } from "zod"
 
 import { riuSets, riuSubmissions, rius, users } from "~/db/schema"
 import { calculateRiderRankings } from "~/lib/games/rius/ranking"
-import { type ToolDb } from "~/mcp/tools/define"
+
+import type { ToolDb } from "~/mcp/tools/define"
 
 // RIU scoring, the same as the round pages on the site (rius/ranking.ts):
 // each set and each submission is 1 point. A tie goes to the rider with sets,
@@ -20,6 +21,12 @@ export const standingOutput = z.object({
 })
 
 export type Standing = z.infer<typeof standingOutput>
+
+const toUser = (row: { userId: number; userName: string }) => ({
+  id: row.userId,
+  name: row.userName,
+  avatarId: null,
+})
 
 // Which rounds to rank: some round ids, or every archived round.
 type Scope = { roundIds: number[] } | { status: "archived" }
@@ -63,19 +70,13 @@ export async function riuStandings(db: ToolDb, scope: Scope) {
       .where(where),
   ])
 
-  const user = (row: { userId: number; userName: string }) => ({
-    id: row.userId,
-    name: row.userName,
-    avatarId: null,
-  })
-
   const subsBySet = new Map<
     number,
-    { id: number; createdAt: Date; user: ReturnType<typeof user> }[]
+    { id: number; createdAt: Date; user: ReturnType<typeof toUser> }[]
   >()
   for (const sub of submissions) {
     const list = subsBySet.get(sub.setId) ?? []
-    list.push({ id: sub.id, createdAt: sub.createdAt, user: user(sub) })
+    list.push({ id: sub.id, createdAt: sub.createdAt, user: toUser(sub) })
     subsBySet.set(sub.setId, list)
   }
 
@@ -88,7 +89,7 @@ export async function riuStandings(db: ToolDb, scope: Scope) {
     list.push({
       id: set.id,
       createdAt: set.createdAt,
-      user: user(set),
+      user: toUser(set),
       submissions: subsBySet.get(set.id) ?? [],
     })
     setsByRound.set(set.roundId, list)

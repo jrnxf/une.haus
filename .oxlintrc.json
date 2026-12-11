@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["import", "typescript", "unicorn", "react"],
+  "plugins": ["import", "typescript", "unicorn", "react", "jsx-a11y"],
   "jsPlugins": ["@shadcn/lint"],
   "categories": {
     "correctness": "error",
@@ -58,29 +58,60 @@
     ],
     "shadcn/require-static-classes": "error",
 
-    "no-unused-vars": "error",
+    "no-unused-vars": [
+      "error",
+      {
+        "ignoreRestSiblings": true,
+        "argsIgnorePattern": "^_",
+        "varsIgnorePattern": "^_",
+        "caughtErrorsIgnorePattern": "^_"
+      }
+    ],
+    "no-underscore-dangle": [
+      "error",
+      {
+        "allow": [
+          "__COMMIT_SHA__",
+          "__unehausRequestContext",
+          "__resetRateLimits",
+          "_contentTypesLock",
+          "_messageTypesLock",
+          "_messageParentTypesMatch"
+        ]
+      }
+    ],
     "no-implicit-coercion": [
       "error",
       { "boolean": true, "number": false, "string": false }
     ],
 
     "react/react-in-jsx-scope": "off",
-    "react/exhaustive-deps": "warn",
+    "react/exhaustive-deps": "off",
+    "react/memo-dependencies": "error",
+    "react/exhaustive-effect-dependencies": "error",
     "react/refs": "warn",
     "react/set-state-in-effect": "warn",
     "react/incompatible-library": "warn",
-    "react/purity": "warn",
-    "react/immutability": "warn",
+    "react/purity": "error",
+    "react/immutability": "error",
 
+    // verbatimModuleSyntax keeps `import { type X }` as `import {} from`, which
+    // still loads the module. Use `import type` so a type import from a
+    // server module (such as ~/db/schema) never reaches the browser bundle.
+    "typescript/no-import-type-side-effects": "error",
     "typescript/consistent-type-imports": [
       "error",
       {
-        "fixStyle": "inline-type-imports"
+        "fixStyle": "separate-type-imports"
       }
     ],
 
     "unicorn/no-empty-file": "off",
-    "unicorn/no-array-for-each": "warn",
+    "unicorn/no-array-for-each": "error",
+    "unicorn/no-array-sort": "error",
+    "unicorn/consistent-function-scoping": "error",
+    "react/capitalized-calls": "error",
+    "react/no-unstable-nested-components": "error",
     "unicorn/prefer-date-now": "error",
     "unicorn/prefer-array-flat-map": "error",
     "unicorn/prefer-at": "error",
@@ -95,11 +126,13 @@
     "no-shadow": "off",
     "no-negated-condition": "off",
     "no-nested-ternary": "off",
-    "typescript/no-non-null-assertion": "off",
+    "typescript/no-non-null-assertion": "error",
+    "typescript/no-explicit-any": "error",
+    "typescript/ban-ts-comment": "error",
     "no-array-index-key": "off",
     "no-shadow-restricted-names": "off",
-    "no-empty": "off",
-    "no-unused-expressions": "off",
+    "no-empty": "error",
+    "no-unused-expressions": "error",
 
     "import/no-named-as-default": "off",
     "import/no-named-as-default-member": "off",
@@ -129,6 +162,13 @@
     {
       "files": ["**/*.unit.test.ts"],
       "rules": { "shadcn/no-unknown-classes": "off" }
+    },
+    {
+      "files": ["**/*.test.ts", "**/*.test.tsx"],
+      "rules": {
+        "typescript/no-non-null-assertion": "off",
+        "unicorn/consistent-function-scoping": "off"
+      }
     },
     {
       "files": ["emails/**"],

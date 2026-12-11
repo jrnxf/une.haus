@@ -1,4 +1,4 @@
-import { type UsersWithLocationsData } from "~/lib/users"
+import type { UsersWithLocationsData } from "~/lib/users"
 
 type UserWithLocation = UsersWithLocationsData[number]
 

@@ -1,10 +1,11 @@
 import { MessageAuthor } from "~/components/messages/message-author"
 import { MessageBubble } from "~/components/messages/message-bubble"
-import { type messages } from "~/lib/messages"
-import { type MessageParent } from "~/lib/messages/schemas"
 import { useSessionUser } from "~/lib/session/hooks"
-import { type ServerFnReturn } from "~/lib/types"
 import { cn } from "~/lib/utils"
+
+import type { messages } from "~/lib/messages"
+import type { MessageParent } from "~/lib/messages/schemas"
+import type { ServerFnReturn } from "~/lib/types"
 
 type Message = ServerFnReturn<typeof messages.list.fn>["messages"][number]
 

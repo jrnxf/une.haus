@@ -1,8 +1,9 @@
 // The linear-style list view of /users (a labs feature, see /settings).
 
 import { USER_DISCIPLINES } from "~/db/enums"
-import { type ListConfig } from "~/lib/list-view/engine"
-import { type DirectoryUser } from "~/lib/users"
+
+import type { ListConfig } from "~/lib/list-view/engine"
+import type { DirectoryUser } from "~/lib/users"
 
 const NO_LOCATION = "none"
 const NO_DISCIPLINES = "no disciplines"

@@ -1,10 +1,7 @@
 import { useDebouncedCallback } from "@tanstack/react-pacer"
 import { useCallback, useDeferredValue, useMemo, useState } from "react"
 
-import {
-  type ActiveFilter,
-  type FilterField,
-} from "~/components/filters/filters"
+import type { ActiveFilter, FilterField } from "~/components/filters/filters"
 
 /**
  * Normalizes multiselect operator values from the Filters component

@@ -1,11 +1,12 @@
 import "@tanstack/react-start/server-only"
 import { gelatoRequest } from "~/lib/clients/gelato"
-import {
-  type CreateOrderInput,
-  type GetPricesInput,
-  type SearchProductsInput,
-} from "~/lib/gelato/schemas"
 import { logger } from "~/lib/logger"
+
+import type {
+  CreateOrderInput,
+  GetPricesInput,
+  SearchProductsInput,
+} from "~/lib/gelato/schemas"
 
 /**
  * Server-only Gelato operations. Each function maps to one Gelato endpoint and

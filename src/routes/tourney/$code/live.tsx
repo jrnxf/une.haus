@@ -16,11 +16,12 @@ import {
 } from "~/lib/tourney/bracket-logic"
 import { useSyncedTimer } from "~/lib/tourney/hooks"
 import { findNextPending } from "~/lib/tourney/machine"
-import { type TournamentState } from "~/lib/tourney/types"
 import { useChampionCelebration } from "~/lib/tourney/use-champion-celebration"
 import { useTourneySSE } from "~/lib/tourney/use-tourney-sse"
 import { users as usersApi } from "~/lib/users"
 import { cn } from "~/lib/utils"
+
+import type { TournamentState } from "~/lib/tourney/types"
 
 export const Route = createFileRoute("/tourney/$code/live")({
   component: RouteComponent,
@@ -157,9 +158,10 @@ function PrelimsView({
     timeRemaining !== null && timeRemaining <= 0 && !isTimerRunning
   const isLow = (timeRemaining ?? 0) <= 10_000 && isTimerRunning
 
-  const currentRider = timerActive
-    ? state.riders[state.currentRiderIndex!]
-    : null
+  const currentRider =
+    timerActive && state.currentRiderIndex !== null
+      ? state.riders[state.currentRiderIndex]
+      : null
   const currentResolved = currentRider ? resolveRider(currentRider) : null
   const currentName = currentResolved?.name ?? "Unknown"
 

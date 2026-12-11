@@ -61,7 +61,7 @@ function OptionItems({
   return (
     <>
       {branchItems.map((option) => {
-        const count = countSelected(option.children!, values)
+        const count = countSelected(option.children ?? [], values)
         return (
           <DropdownMenuSub key={option.value}>
             <DropdownMenuSubTrigger>
@@ -74,7 +74,7 @@ function OptionItems({
             </DropdownMenuSubTrigger>
             <DropdownMenuSubContent className="w-[200px]">
               <OptionItems
-                options={option.children!}
+                options={option.children ?? []}
                 values={values}
                 onToggle={onToggle}
                 isSelect={isSelect}

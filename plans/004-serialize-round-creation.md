@@ -40,7 +40,7 @@ key per game (the cap is global per game, not per round).
   - `topUpActiveRounds` (lines ~27-42): counts `where status="active"`, computes
     deficit, inserts — no lock.
   - `startSiuRound` (lines ~44-58): counts `where status="active"`, `invariant(
-count < MAX_ACTIVE_ROUNDS)`, inserts — no lock.
+    count < MAX_ACTIVE_ROUNDS)`, inserts — no lock.
   - Exemplar lock already in this file — `createFirstSiuSet` (~82):
     ```ts
     return db.transaction(async (tx) => {

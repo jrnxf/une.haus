@@ -4,7 +4,6 @@ import { createFileRoute, useRouter } from "@tanstack/react-router"
 import { useState } from "react"
 import { useForm } from "react-hook-form"
 import { toast } from "sonner"
-import { type z } from "zod"
 
 import { BadgeInput } from "~/components/input/badge-input"
 import { ImageInput } from "~/components/input/image-input"
@@ -26,6 +25,8 @@ import { Label } from "~/components/ui/label"
 import { RadioGroup, RadioGroupItem } from "~/components/ui/radio-group"
 import { POST_TAGS } from "~/db/enums"
 import { posts } from "~/lib/posts"
+
+import type { z } from "zod"
 
 const MEDIA_OPTIONS = {
   none: "none",

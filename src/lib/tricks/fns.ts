@@ -23,7 +23,8 @@ import { db } from "~/db"
 import { trickElements, trickModifiers, tricks, trickVideos } from "~/db/schema"
 import { invariant } from "~/lib/invariant"
 import { adminOnlyMiddleware } from "~/lib/middleware"
-import { type DbTrickWithRelations } from "~/lib/tricks/compute"
+
+import type { DbTrickWithRelations } from "~/lib/tricks/compute"
 
 const loadTrickOps = createServerOnlyFn(() => import("./ops.server"))
 

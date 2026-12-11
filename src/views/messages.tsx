@@ -1,12 +1,13 @@
 import { useLayoutEffect, useRef } from "react"
 
 import { BaseMessageForm } from "~/components/forms/message"
-import { type messages } from "~/lib/messages"
-import { type MessageParent } from "~/lib/messages/schemas"
 import { useSessionUser } from "~/lib/session/hooks"
-import { type ServerFnReturn } from "~/lib/types"
 import { useScroll } from "~/lib/ux/hooks/use-scroll"
 import { MessageGroupList } from "~/views/message-group-list"
+
+import type { messages } from "~/lib/messages"
+import type { MessageParent } from "~/lib/messages/schemas"
+import type { ServerFnReturn } from "~/lib/types"
 
 type Message = ServerFnReturn<typeof messages.list.fn>["messages"][number]
 
@@ -86,6 +87,7 @@ export function MessagesView({
   }, [
     scrollTargetId,
     lastChatMessageByUserId,
+    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- re-runs the scroll on each new message, even from the same sender
     chatMessageCount,
     sessionUser,
     highlightMessageId,

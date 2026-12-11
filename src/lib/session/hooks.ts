@@ -9,7 +9,8 @@ import { useSession } from "@tanstack/react-start/server"
 
 import { env } from "~/lib/env"
 import { HAUS_SESSION_KEY, session } from "~/lib/session/index"
-import { type HausSession } from "~/lib/session/schema"
+
+import type { HausSession } from "~/lib/session/schema"
 
 export const useServerSession = createServerOnlyFn(() => {
   return useSession<HausSession>({

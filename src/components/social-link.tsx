@@ -1,6 +1,6 @@
-import { type IconType } from "@icons-pack/react-simple-icons"
-
 import { Button } from "~/components/ui/button"
+
+import type { IconType } from "@icons-pack/react-simple-icons"
 
 export function SocialLink({
   href,

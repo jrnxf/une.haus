@@ -1,4 +1,4 @@
-import { type GelatoOrderItem } from "~/lib/gelato/schemas"
+import type { GelatoOrderItem } from "~/lib/gelato/schemas"
 
 /**
  * une.haus-specific Gelato merch config: the wordmark print files and helpers

@@ -3,7 +3,6 @@ import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { Link, useNavigate } from "@tanstack/react-router"
 import { type Resolver, useForm } from "react-hook-form"
 import { toast } from "sonner"
-import { type z } from "zod"
 
 import { BadgeInput } from "~/components/input/badge-input"
 import { ImageInput } from "~/components/input/image-input"
@@ -26,6 +25,8 @@ import { auth } from "~/lib/auth"
 import { isServerRedirect } from "~/lib/auth/redirect"
 import { session } from "~/lib/session"
 import { users } from "~/lib/users"
+
+import type { z } from "zod"
 
 type FormValues = z.infer<typeof users.update.schema>
 

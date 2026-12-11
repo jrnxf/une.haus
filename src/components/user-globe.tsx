@@ -10,10 +10,11 @@ import {
 import { UserPinPopup } from "~/components/user-pin-popup"
 import { usersToGeoJSON } from "~/lib/location/geo-json"
 import { useTheme } from "~/lib/theme/context"
-import { type UsersWithLocationsData } from "~/lib/users"
 import { cn } from "~/lib/utils"
 
 import type * as MapLibreGL from "maplibre-gl"
+
+import type { UsersWithLocationsData } from "~/lib/users"
 
 type UserGlobeProps = {
   users: UsersWithLocationsData

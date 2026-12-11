@@ -1,7 +1,8 @@
 import { createContext, useContext } from "react"
 
-import { type useAskThreadState } from "~/lib/ask/hooks"
 import { invariant } from "~/lib/invariant"
+
+import type { useAskThreadState } from "~/lib/ask/hooks"
 
 export const AskThreadContext = createContext<ReturnType<
   typeof useAskThreadState

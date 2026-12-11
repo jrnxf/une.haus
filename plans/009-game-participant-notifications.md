@@ -95,10 +95,9 @@ export const userNotificationSettings = pgTable("user_notification_settings", {
 - `src/lib/notifications/utils.ts` — `getNotificationText(type, ...)` and
   `getNotificationAction(type, ...)` switch over the type to build the
   human-readable string (e.g. `case "comment": return \`${actorText} commented
-  on your ...\``). Both have a `default` fallback.
-  `getNotificationUrl(entityType, entityId, data)` already maps the entity
-  types we need: `riuSubmission` → `/games/rius/submissions/${entityId}`,
-`biuSet`→`/games/bius/sets/${entityId}`, `siuSet` → `/games/sius/sets/${entityId}`.
+  on your ...\``). Both have a `default`fallback.`getNotificationUrl(entityType, entityId, data)`already maps the entity
+  types we need:`riuSubmission`→`/games/rius/submissions/${entityId}`,
+  `biuSet`→`/games/bius/sets/${entityId}`, `siuSet`→`/games/sius/sets/${entityId}`.
 
 - `src/components/notifications/notification-item.tsx` — `NotificationIcon`
   switches on type with a `default` branch that renders
@@ -176,7 +175,7 @@ notifyFollowers({
   `~/lib/logger`). Match it.
 - Migrations: edit `src/db/schema.ts`, then `bun run --filter web db:generate`
   produces a numbered migration under `apps/web/drizzle/`; `bun run --filter
-web db:check` (also part of preflight) fails if schema and migrations drift.
+  web db:check` (also part of preflight) fails if schema and migrations drift.
 - All user-facing static text lowercase. `type` not `interface`.
 
 ## Commands you will need
@@ -223,7 +222,7 @@ web db:check` (also part of preflight) fails if schema and migrations drift.
 
 - Branch: `advisor/009-game-participant-notifications`
 - Commit per step; style: short imperative summary (e.g. `Add game_activity
-notification type`), no attribution trailers.
+  notification type`), no attribution trailers.
 - Do NOT push or open a PR unless the operator instructed it.
 
 ## Steps
@@ -398,7 +397,7 @@ Notes:
   3. `sius.integration.test.ts` — same as BIU for stacking; plus: continuing
      your own set creates NO `game_activity` row.
 - Verification: `bun test:integration` → all pass; `cd apps/web && bun test
-unit.test` → all pass.
+  unit.test` → all pass.
 
 ## Done criteria
 

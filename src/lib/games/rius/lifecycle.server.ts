@@ -37,9 +37,9 @@ export async function rotate(): Promise<RotateResult> {
   ])
 
   const counts: Record<string, number> = {}
-  ROTATION.forEach(({ from }, i) => {
+  for (const [i, { from }] of ROTATION.entries()) {
     counts[from] = (results[i] as unknown[]).length
-  })
+  }
 
   const inserted = results.at(-1) as (typeof rius.$inferSelect)[]
   const newRound = inserted[0]

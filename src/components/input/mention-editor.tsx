@@ -11,7 +11,6 @@ import {
 } from "@tiptap/react"
 import { BubbleMenu } from "@tiptap/react/menus"
 import { StarterKit } from "@tiptap/starter-kit"
-import { type SuggestionOptions } from "@tiptap/suggestion"
 import {
   BoldIcon,
   ItalicIcon,
@@ -36,6 +35,8 @@ import {
 } from "~/lib/mentions/parse"
 import { useUserMap } from "~/lib/users/use-user-map"
 import { cn } from "~/lib/utils"
+
+import type { SuggestionOptions } from "@tiptap/suggestion"
 
 export type MentionTextareaProps = {
   value: string
@@ -283,9 +284,9 @@ function createSuggestionConfig(
         onUpdate: (props) => {
           component?.updateProps(props)
 
-          if (!props.clientRect) return
+          if (!props.clientRect || !component) return
 
-          updateFloatingPosition(props.editor, component!.element)
+          updateFloatingPosition(props.editor, component.element)
         },
         onKeyDown: (props) => {
           if (props.event.key === "Escape") {

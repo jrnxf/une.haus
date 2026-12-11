@@ -1,5 +1,3 @@
-import { type ReactNode } from "react"
-
 import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/card"
 import {
   Tooltip,
@@ -7,6 +5,8 @@ import {
   TooltipTrigger,
 } from "~/components/ui/tooltip"
 import { cn } from "~/lib/utils"
+
+import type { ReactNode } from "react"
 
 // A card with a small title, the frame for every chart and table on
 // the admin overview. `flush` drops the content padding for tables.

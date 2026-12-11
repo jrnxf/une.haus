@@ -5,16 +5,17 @@ import { db } from "~/db"
 import { tournaments } from "~/db/schema"
 import { invariant } from "~/lib/invariant"
 import { applyMachineEvent, type TournamentEvent } from "~/lib/tourney/machine"
-import {
-  type AdvancePhaseInput,
-  type BracketActionInput,
-  type CreateTournamentInput,
-  type DeleteTournamentInput,
-  type PrelimActionInput,
-  type RankingActionInput,
-  type UpdateTournamentInput,
+
+import type {
+  AdvancePhaseInput,
+  BracketActionInput,
+  CreateTournamentInput,
+  DeleteTournamentInput,
+  PrelimActionInput,
+  RankingActionInput,
+  UpdateTournamentInput,
 } from "~/lib/tourney/schemas"
-import { type TournamentPhase, type TournamentState } from "~/lib/tourney/types"
+import type { TournamentPhase, TournamentState } from "~/lib/tourney/types"
 
 type AuthenticatedContext = {
   user: {
@@ -266,25 +267,12 @@ export async function adminHeartbeat({
 // Action → Event adapters
 // ---------------------------------------------------------------------------
 
-type PrelimAction = {
-  type:
-    | "setCurrent"
-    | "markDone"
-    | "markDQ"
-    | "resetRider"
-    | "disqualifyRider"
-    | "startTimer"
-    | "pauseTimer"
-    | "resetTimer"
-    | "reorderRiders"
-  riderIndex?: number
-  order?: number[]
-}
+type PrelimAction = PrelimActionInput["action"]
 
 function mapPrelimActionToEvent(action: PrelimAction): TournamentEvent {
   switch (action.type) {
     case "setCurrent": {
-      return { type: "prelim.setCurrent", riderIndex: action.riderIndex! }
+      return { type: "prelim.setCurrent", riderIndex: action.riderIndex }
     }
     case "markDone": {
       return { type: "prelim.markDone" }
@@ -293,10 +281,10 @@ function mapPrelimActionToEvent(action: PrelimAction): TournamentEvent {
       return { type: "prelim.markDQ" }
     }
     case "resetRider": {
-      return { type: "prelim.resetRider", riderIndex: action.riderIndex! }
+      return { type: "prelim.resetRider", riderIndex: action.riderIndex }
     }
     case "disqualifyRider": {
-      return { type: "prelim.disqualifyRider", riderIndex: action.riderIndex! }
+      return { type: "prelim.disqualifyRider", riderIndex: action.riderIndex }
     }
     case "startTimer": {
       return { type: "prelim.startTimer" }
@@ -308,37 +296,20 @@ function mapPrelimActionToEvent(action: PrelimAction): TournamentEvent {
       return { type: "prelim.resetTimer" }
     }
     case "reorderRiders": {
-      return { type: "prelim.reorderRiders", order: action.order! }
+      return { type: "prelim.reorderRiders", order: action.order }
     }
   }
 }
 
-type BracketAction = {
-  type:
-    | "selectWinner"
-    | "resetBracket"
-    | "openTimer"
-    | "startTimer"
-    | "pauseTimer"
-    | "resetTimer"
-    | "softResetTimer"
-    | "swapSides"
-    | "showCelebration"
-    | "dismissCelebration"
-  matchId?: string
-  winner?: 1 | 2
-  duration?: number
-  side?: 1 | 2
-  otherRemaining?: number
-}
+type BracketAction = BracketActionInput["action"]
 
 function mapBracketActionToEvent(action: BracketAction): TournamentEvent {
   switch (action.type) {
     case "selectWinner": {
       return {
         type: "bracket.selectWinner",
-        matchId: action.matchId!,
-        winner: action.winner!,
+        matchId: action.matchId,
+        winner: action.winner,
       }
     }
     case "resetBracket": {
@@ -347,15 +318,15 @@ function mapBracketActionToEvent(action: BracketAction): TournamentEvent {
     case "openTimer": {
       return {
         type: "bracket.openTimer",
-        matchId: action.matchId!,
-        duration: action.duration!,
+        matchId: action.matchId,
+        duration: action.duration,
       }
     }
     case "startTimer": {
       return {
         type: "bracket.startTimer",
-        matchId: action.matchId!,
-        side: action.side!,
+        matchId: action.matchId,
+        side: action.side,
         duration: action.duration,
         otherRemaining: action.otherRemaining,
       }

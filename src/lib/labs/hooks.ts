@@ -2,7 +2,8 @@ import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { rootRouteId, useRouteContext, useRouter } from "@tanstack/react-router"
 
 import { labs } from "~/lib/labs"
-import { type Lab } from "~/lib/labs/schemas"
+
+import type { Lab } from "~/lib/labs/schemas"
 
 // True when the visitor turned this lab on at /settings.
 export function useLab(lab: Lab) {

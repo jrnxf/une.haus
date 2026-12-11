@@ -2,7 +2,8 @@
 
 import { USER_DISCIPLINES } from "~/db/enums"
 import { type ListConfig, NO_GROUPING } from "~/lib/list-view/engine"
-import { type allUtvVideosServerFn } from "~/lib/utv/fns"
+
+import type { allUtvVideosServerFn } from "~/lib/utv/fns"
 
 export type VaultVideo = Awaited<
   ReturnType<typeof allUtvVideosServerFn>

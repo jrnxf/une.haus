@@ -1,5 +1,4 @@
 import { zodResolver } from "@hookform/resolvers/zod"
-import { type ReactNode } from "react"
 import {
   type DefaultValues,
   type Path,
@@ -7,7 +6,6 @@ import {
   useForm,
   type UseFormReturn,
 } from "react-hook-form"
-import { type z } from "zod"
 
 import { MentionTextarea } from "~/components/input/mention-textarea"
 import { VideoInput } from "~/components/input/video-input"
@@ -23,6 +21,9 @@ import {
   FormSubmitButton,
 } from "~/components/ui/form"
 import { Input } from "~/components/ui/input"
+
+import type { ReactNode } from "react"
+import type { z } from "zod"
 
 type UploadFormValues = {
   name: string

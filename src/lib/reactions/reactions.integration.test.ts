@@ -1,9 +1,7 @@
 import { beforeEach, describe, expect, it } from "bun:test"
 import { and, eq, getTableName } from "drizzle-orm"
-import { type AnySQLiteColumn, type SQLiteTable } from "drizzle-orm/sqlite-core"
 
 import { db } from "~/db"
-import { type NotificationEntityType } from "~/db/enums"
 import {
   biuSetMessages,
   biuSets,
@@ -33,6 +31,10 @@ import {
   truncatePublicTables,
   waitFor,
 } from "~/testing/integration"
+
+import type { AnySQLiteColumn, SQLiteTable } from "drizzle-orm/sqlite-core"
+
+import type { NotificationEntityType } from "~/db/enums"
 
 type ReactableType = (typeof recordTypeWithLikes)[number]
 type SeededUser = Awaited<ReturnType<typeof seedUser>>
