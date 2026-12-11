@@ -3,10 +3,13 @@ import { infiniteQueryOptions, queryOptions } from "@tanstack/react-query"
 import { PAGE_SIZE } from "~/lib/constants"
 import { type ServerFnData, type ServerFnReturn } from "~/lib/types"
 import {
+  allUserVideosServerFn,
   allUsersServerFn,
+  directoryUsersServerFn,
   followUserServerFn,
   getShopWaitlistCountServerFn,
   getShopWaitlistUsersServerFn,
+  getUserActivityCountsServerFn,
   getUserActivityServerFn,
   getUserFollowsServerFn,
   getUserVideosServerFn,
@@ -18,6 +21,7 @@ import {
   usersWithLocationsServerFn,
 } from "~/lib/users/fns"
 import {
+  allUserVideosSchema,
   followUserSchema,
   getUserActivitySchema,
   getUserFollowsSchema,
@@ -36,6 +40,16 @@ export const users = {
       return queryOptions({
         queryKey: ["users.all"],
         queryFn: allUsersServerFn,
+      })
+    },
+  },
+  // Every rider with the fields the linear-style list view needs (labs).
+  directory: {
+    fn: directoryUsersServerFn,
+    queryOptions: () => {
+      return queryOptions({
+        queryKey: ["users.directory"],
+        queryFn: directoryUsersServerFn,
       })
     },
   },
@@ -130,6 +144,15 @@ export const users = {
       })
     },
   },
+  /** Items per activity type, for the linear-style activity filter (labs) */
+  activityCounts: {
+    queryOptions: (data: { userId: number }) => {
+      return queryOptions({
+        queryKey: ["users.activity.counts", data],
+        queryFn: () => getUserActivityCountsServerFn({ data }),
+      })
+    },
+  },
   /** First few activity items for the profile page preview section */
   activityPreview: {
     queryOptions: (data: { userId: number }) => {
@@ -172,6 +195,17 @@ export const users = {
       })
     },
   },
+  // Every video of a user, for the linear-style list view (labs).
+  allVideos: {
+    fn: allUserVideosServerFn,
+    schema: allUserVideosSchema,
+    queryOptions: (data: ServerFnData<typeof allUserVideosServerFn>) => {
+      return queryOptions({
+        queryKey: ["users.videos.all", data],
+        queryFn: () => allUserVideosServerFn({ data }),
+      })
+    },
+  },
   setShopNotify: {
     fn: setShopNotifyServerFn,
     schema: setShopNotifySchema,
@@ -199,6 +233,9 @@ export const users = {
 export type UsersWithFollowsData = ServerFnReturn<
   typeof getUserWithFollowsServerFn
 >
+export type DirectoryUser = ServerFnReturn<
+  typeof directoryUsersServerFn
+>[number]
 export type UsersWithLocationsData = ServerFnReturn<
   typeof usersWithLocationsServerFn
 >

@@ -8,6 +8,7 @@ import {
 } from "~/lib/middleware"
 import { useServerSession } from "~/lib/session/hooks"
 import {
+  allUserVideosSchema,
   followUserSchema,
   getUserActivitySchema,
   getUserFollowsSchema,
@@ -27,6 +28,13 @@ export const allUsersServerFn = createServerFn({
 }).handler(async () => {
   const { allUsers } = await loadUserOps()
   return allUsers()
+})
+
+export const directoryUsersServerFn = createServerFn({
+  method: "GET",
+}).handler(async () => {
+  const { directoryUsers } = await loadUserOps()
+  return directoryUsers()
 })
 
 export const usersWithLocationsServerFn = createServerFn({
@@ -167,6 +175,15 @@ export const getUserActivityServerFn = createServerFn({
     return getUserActivity(ctx)
   })
 
+export const getUserActivityCountsServerFn = createServerFn({
+  method: "GET",
+})
+  .inputValidator(zodValidator(getUserSchema))
+  .handler(async ({ data }) => {
+    const { getUserActivityCounts } = await loadUserOps()
+    return getUserActivityCounts(data.userId)
+  })
+
 export type UserVideoType = (typeof USER_VIDEO_TYPES)[number]
 
 export type UserVideoItem = {
@@ -187,6 +204,15 @@ export const getUserVideosServerFn = createServerFn({
   .handler(async (ctx) => {
     const { getUserVideos } = await loadUserOps()
     return getUserVideos(ctx)
+  })
+
+export const allUserVideosServerFn = createServerFn({
+  method: "GET",
+})
+  .inputValidator(zodValidator(allUserVideosSchema))
+  .handler(async (ctx) => {
+    const { allUserVideos } = await loadUserOps()
+    return allUserVideos(ctx)
   })
 
 export const setShopNotifyServerFn = createServerFn({
