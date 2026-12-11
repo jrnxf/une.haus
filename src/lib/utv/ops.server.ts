@@ -2,9 +2,9 @@ import "@tanstack/react-start/server-only"
 import { and, asc, count, desc, eq, gt, like, lt, sql } from "drizzle-orm"
 
 import { db } from "~/db"
+import { type UserDiscipline } from "~/db/enums"
 import {
   muxVideos,
-  type UserDiscipline,
   type UtvVideoSuggestionDiff,
   users,
   utvVideoLikes,

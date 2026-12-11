@@ -1,7 +1,7 @@
 // The linear-style list view of /notifications (a labs feature, see
 // /settings).
 
-import { NOTIFICATION_TYPES, type NotificationType } from "~/db/schema"
+import { NOTIFICATION_TYPES, type NotificationType } from "~/db/enums"
 import { type ListConfig } from "~/lib/list-view/engine"
 import { type listGroupedNotificationsServerFn } from "~/lib/notifications/fns"
 import { formatEntityType } from "~/lib/notifications/utils"

@@ -11,87 +11,26 @@ import {
   uniqueIndex,
 } from "drizzle-orm/sqlite-core"
 
+import {
+  TRICK_SUBMISSION_STATUSES,
+  SIU_STATUSES,
+  USER_TYPES,
+  NOTIFICATION_TYPES,
+  NOTIFICATION_ENTITY_TYPES,
+  FLAG_ENTITY_TYPES,
+  TRICK_RELATIONSHIP_TYPES,
+  TRICK_VIDEO_STATUSES,
+  GLOSSARY_PROPOSAL_ACTIONS,
+  GLOSSARY_PROPOSAL_TYPES,
+  TOURNEY_PHASES,
+  type UserDiscipline,
+  type PostTag,
+  type EmailDigestFrequency,
+  type EmailReminderType,
+} from "~/db/enums"
 import { ASK_ERRORS, ASK_SOURCES } from "~/lib/ask/schemas"
 import { RIU_STATUSES } from "~/lib/games/rius/lifecycle"
 import { type TournamentState } from "~/lib/tourney/types"
-
-export const TRICK_SUBMISSION_STATUSES = [
-  "pending",
-  "approved",
-  "rejected",
-] as const
-
-// enums
-
-export const SIU_STATUSES = ["active", "archived"] as const
-
-export const USER_TYPES = ["user", "admin", "test"] as const
-
-export const USER_DISCIPLINES = [
-  "street",
-  "flatland",
-  "trials",
-  "freestyle",
-  "mountain",
-  "distance",
-  "other",
-] as const
-
-export type UserDiscipline = (typeof USER_DISCIPLINES)[number]
-
-export const POST_TAGS = [
-  "flatland",
-  "street",
-  "trials",
-  "freestyle",
-  "mountain",
-  "distance",
-  "random",
-  "memes",
-  "buy",
-  "sell",
-  "nbds",
-  "til",
-  "bails",
-] as const
-
-type PostTag = (typeof POST_TAGS)[number]
-
-// Notification enums
-export const NOTIFICATION_TYPES = [
-  "like",
-  "message_like",
-  "comment",
-  "follow",
-  "new_content",
-  "archive_request",
-  "chain_archived",
-  "review",
-  "flag",
-  "mention",
-  "game_activity",
-] as const
-
-export type NotificationType = (typeof NOTIFICATION_TYPES)[number]
-
-export const NOTIFICATION_ENTITY_TYPES = [
-  "chat",
-  "post",
-  "riuSet",
-  "riuSubmission",
-  "biuSet",
-  "siuSet",
-  "siu",
-  "utvVideo",
-  "utvVideoSuggestion",
-  "user",
-  "trickSubmission",
-  "trickSuggestion",
-  "trickVideo",
-  "glossaryProposal",
-] as const
-
-export type NotificationEntityType = (typeof NOTIFICATION_ENTITY_TYPES)[number]
 
 export const users = sqliteTable("users", {
   avatarId: text("avatar_id"),
@@ -838,12 +777,6 @@ export const notifications = sqliteTable(
   ],
 )
 
-export const EMAIL_DIGEST_FREQUENCIES = ["off", "weekly", "monthly"] as const
-export type EmailDigestFrequency = (typeof EMAIL_DIGEST_FREQUENCIES)[number]
-
-export const EMAIL_REMINDER_TYPES = ["digest", "game_start"] as const
-export type EmailReminderType = (typeof EMAIL_REMINDER_TYPES)[number]
-
 // labs: the features a member opted in to on /settings. A row means on. The
 // session cookie holds a copy, so the server renders the right page with no
 // flash. LABS in ~/lib/labs/schemas lists the labs that exist.
@@ -937,22 +870,6 @@ export const emailRemindersSent = sqliteTable(
 )
 
 // Flags
-export const FLAG_ENTITY_TYPES = [
-  "post",
-  "biuSet",
-  "siuSet",
-  "riuSet",
-  "riuSubmission",
-  "postMessage",
-  "biuSetMessage",
-  "siuSetMessage",
-  "riuSetMessage",
-  "riuSubmissionMessage",
-  "utvVideoMessage",
-  "chatMessage",
-] as const
-
-export type FlagEntityType = (typeof FLAG_ENTITY_TYPES)[number]
 
 export const flags = sqliteTable("flags", {
   id: integer("id").primaryKey({ autoIncrement: true }),
@@ -1484,17 +1401,6 @@ export type SelectLocation = typeof userLocations.$inferSelect
 export type SelectPost = typeof posts.$inferSelect
 export type SelectUser = typeof users.$inferSelect
 
-// Trick Enums
-export const CATCH_TYPES = ["one-foot", "two-foot"] as const
-
-export const TRICK_RELATIONSHIP_TYPES = [
-  "prerequisite",
-  "optional_prerequisite",
-  "related",
-] as const
-
-export const TRICK_VIDEO_STATUSES = ["active", "pending", "rejected"] as const
-
 // Trick Modifiers (global, apply to any trick)
 export const trickModifiers = sqliteTable("trick_modifiers", {
   id: integer("id").primaryKey({ autoIncrement: true }),
@@ -1720,8 +1626,6 @@ export const trickSuggestions = sqliteTable("trick_suggestions", {
 })
 
 // Glossary Proposals (community-submitted element/modifier create or edit proposals)
-export const GLOSSARY_PROPOSAL_ACTIONS = ["create", "edit"] as const
-export const GLOSSARY_PROPOSAL_TYPES = ["element", "modifier"] as const
 
 export type GlossaryProposalDiff = {
   name?: string
@@ -1984,14 +1888,6 @@ export const glossaryProposalsRelations = relations(
 )
 
 // Tournaments
-
-export const TOURNEY_PHASES = [
-  "setup",
-  "prelims",
-  "ranking",
-  "bracket",
-  "complete",
-] as const
 
 export const tournaments = sqliteTable("tournaments", {
   id: integer("id").primaryKey({ autoIncrement: true }),
