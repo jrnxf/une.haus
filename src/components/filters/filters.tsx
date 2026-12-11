@@ -104,6 +104,7 @@ function OptionItems({
               <DropdownMenuCheckboxItem
                 key={option.value}
                 checked
+                indicator={false}
                 onCheckedChange={() => onToggle(option.value)}
               >
                 <CheckIcon className="text-primary size-4" />

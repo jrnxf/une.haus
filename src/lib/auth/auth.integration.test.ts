@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, mock } from "bun:test"
+import { eq } from "drizzle-orm"
 import { nanoid } from "nanoid"
 
 // Stub the Resend client before importing ops.server (which constructs a real
@@ -18,7 +19,7 @@ mock.module("resend", () => ({
 const { enterCode, register, sendAuthCode } = await import("./ops.server")
 
 import { db } from "~/db"
-import { authCodes } from "~/db/schema"
+import { authCodes, userLabs } from "~/db/schema"
 import { __resetRateLimits } from "~/lib/auth/rate-limit"
 import { clearSession, getSession } from "~/lib/session/ops"
 import { type HausSession } from "~/lib/session/schema"
@@ -91,6 +92,43 @@ describe("auth integration", () => {
       }),
     )
     expect(await db.query.authCodes.findMany()).toHaveLength(0)
+  })
+
+  it("sign-in keeps a lab turned on from either the device or the account", async () => {
+    const deviceOn = await seedUser({ email: "device@example.com" })
+    const accountOn = await seedUser({ email: "account@example.com" })
+    await db
+      .insert(userLabs)
+      .values({ userId: accountOn.id, lab: "linear-filters" })
+    await db.insert(authCodes).values([
+      {
+        code: "2221",
+        email: deviceOn.email,
+        expiresAt: new Date(Date.now() + 60_000),
+        id: "code-device",
+      },
+      {
+        code: "2222",
+        email: accountOn.email,
+        expiresAt: new Date(Date.now() + 60_000),
+        id: "code-account",
+      },
+    ])
+
+    // turned on while signed out: the account gets it
+    const deviceSession = createFakeSession({ labs: ["linear-filters"] })
+    await enterCode({ data: { code: "2221" }, session: deviceSession.session })
+    expect(deviceSession.data.labs).toEqual(["linear-filters"])
+    expect(
+      await db.query.userLabs.findMany({
+        where: eq(userLabs.userId, deviceOn.id),
+      }),
+    ).toEqual([expect.objectContaining({ lab: "linear-filters" })])
+
+    // turned on for the account: a new device gets it
+    const freshSession = createFakeSession()
+    await enterCode({ data: { code: "2222" }, session: freshSession.session })
+    expect(freshSession.data.labs).toEqual(["linear-filters"])
   })
 
   it("enterCode returns expired status and deletes the code", async () => {
@@ -340,6 +378,7 @@ describe("auth integration", () => {
         message: "saved",
         type: "success",
       },
+      labs: [],
       sidebarOpen: false,
       theme: "dark",
     })

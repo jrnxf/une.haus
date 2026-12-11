@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as ShopRouteImport } from './routes/shop'
+import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as AskRouteImport } from './routes/ask'
 import { Route as ArcadeRouteImport } from './routes/arcade'
@@ -125,6 +126,11 @@ const TermsRoute = TermsRouteImport.update({
 const ShopRoute = ShopRouteImport.update({
   id: '/shop',
   path: '/shop',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -685,6 +691,7 @@ export interface FileRoutesByFullPath {
   '/arcade': typeof ArcadeRoute
   '/ask': typeof AskRoute
   '/privacy': typeof PrivacyRoute
+  '/settings': typeof SettingsRoute
   '/shop': typeof ShopRoute
   '/terms': typeof TermsRoute
   '/games/bius': typeof GamesBiusBrowseRouteWithChildren
@@ -789,6 +796,7 @@ export interface FileRoutesByTo {
   '/arcade': typeof ArcadeRoute
   '/ask': typeof AskRoute
   '/privacy': typeof PrivacyRoute
+  '/settings': typeof SettingsRoute
   '/shop': typeof ShopRoute
   '/terms': typeof TermsRoute
   '/admin': typeof AuthedAdminShellIndexRoute
@@ -890,6 +898,7 @@ export interface FileRoutesById {
   '/arcade': typeof ArcadeRoute
   '/ask': typeof AskRoute
   '/privacy': typeof PrivacyRoute
+  '/settings': typeof SettingsRoute
   '/shop': typeof ShopRoute
   '/terms': typeof TermsRoute
   '/games/bius': typeof GamesBiusRouteRouteWithChildren
@@ -1000,6 +1009,7 @@ export interface FileRouteTypes {
     | '/arcade'
     | '/ask'
     | '/privacy'
+    | '/settings'
     | '/shop'
     | '/terms'
     | '/games/bius'
@@ -1104,6 +1114,7 @@ export interface FileRouteTypes {
     | '/arcade'
     | '/ask'
     | '/privacy'
+    | '/settings'
     | '/shop'
     | '/terms'
     | '/admin'
@@ -1204,6 +1215,7 @@ export interface FileRouteTypes {
     | '/arcade'
     | '/ask'
     | '/privacy'
+    | '/settings'
     | '/shop'
     | '/terms'
     | '/games/bius'
@@ -1314,6 +1326,7 @@ export interface RootRouteChildren {
   ArcadeRoute: typeof ArcadeRoute
   AskRoute: typeof AskRoute
   PrivacyRoute: typeof PrivacyRoute
+  SettingsRoute: typeof SettingsRoute
   ShopRoute: typeof ShopRoute
   TermsRoute: typeof TermsRoute
   GamesBiusRouteRoute: typeof GamesBiusRouteRouteWithChildren
@@ -1370,6 +1383,13 @@ declare module '@tanstack/react-router' {
       path: '/shop'
       fullPath: '/shop'
       preLoaderRoute: typeof ShopRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -2342,6 +2362,7 @@ const rootRouteChildren: RootRouteChildren = {
   ArcadeRoute: ArcadeRoute,
   AskRoute: AskRoute,
   PrivacyRoute: PrivacyRoute,
+  SettingsRoute: SettingsRoute,
   ShopRoute: ShopRoute,
   TermsRoute: TermsRoute,
   GamesBiusRouteRoute: GamesBiusRouteRouteWithChildren,

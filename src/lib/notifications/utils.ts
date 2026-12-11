@@ -216,7 +216,7 @@ const entityTypeLabels = {
   glossaryProposal: "glossary proposal",
 } satisfies Record<NotificationEntityType, string>
 
-function formatEntityType(entityType: NotificationEntityType): string {
+export function formatEntityType(entityType: NotificationEntityType): string {
   return entityTypeLabels[entityType]
 }
 

@@ -99,6 +99,8 @@ export const getUserActivitySchema = z.object({
   all: z.boolean().optional(),
   /** Filter to a specific activity type */
   type: z.enum(ACTIVITY_TYPES).optional(),
+  /** Filter to several activity types. It wins over `type`. */
+  types: z.array(z.enum(ACTIVITY_TYPES)).optional(),
 })
 
 export const USER_VIDEO_TYPES = [
@@ -120,6 +122,10 @@ export const getUserVideosSchema = userVideosFiltersSchema.extend({
   userId: z.coerce.number(),
   cursor: z.string().nullish(),
   limit: z.number().min(1).max(50).default(12),
+})
+
+export const allUserVideosSchema = z.object({
+  userId: z.coerce.number(),
 })
 
 export const setShopNotifySchema = z.object({

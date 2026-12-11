@@ -50,7 +50,10 @@ import {
   type UserVideoItem,
   type UserVideoType,
 } from "~/lib/users/fns"
-import { type UpdateUserArgs } from "~/lib/users/schemas"
+import {
+  type ActivityTypeFilter,
+  type UpdateUserArgs,
+} from "~/lib/users/schemas"
 
 type AuthenticatedContext = {
   user: {
@@ -68,6 +71,27 @@ export async function allUsers() {
       name: users.name,
     })
     .from(users)
+    .orderBy(asc(users.id))
+}
+
+// Every rider with the public fields the linear-style list view of /users
+// filters and groups by. No private data such as emails.
+export async function directoryUsers() {
+  return db
+    .select({
+      avatarId: users.avatarId,
+      createdAt: users.createdAt,
+      disciplines: users.disciplines,
+      id: users.id,
+      name: users.name,
+      location: {
+        countryCode: userLocations.countryCode,
+        countryName: userLocations.countryName,
+        label: userLocations.label,
+      },
+    })
+    .from(users)
+    .leftJoin(userLocations, eq(userLocations.userId, users.id))
     .orderBy(asc(users.id))
 }
 
@@ -364,10 +388,12 @@ export async function getUserActivity({
     cursor?: string | null
     limit?: number
     type?: ActivityType
+    // Several types at once. It wins over `type`.
+    types?: ActivityType[]
     userId: number
   }
 }) {
-  const { userId, cursor, limit = 50, type: typeFilter } = data
+  const { userId, cursor, limit = 50, type: typeFilter, types } = data
 
   // Parse cursor timestamp for pagination
   // Cursor format: "timestamp|type|id" (using | since ISO timestamps contain colons)
@@ -378,7 +404,8 @@ export async function getUserActivity({
   }
 
   // Helper to check if we should fetch a specific type
-  const shouldFetch = (type: string) => !typeFilter || typeFilter === type
+  const shouldFetch = (type: ActivityType) =>
+    types ? types.includes(type) : !typeFilter || typeFilter === type
 
   // Fetch activity from each source in parallel using drizzle query builder
   // When a type filter is set, only fetch that specific source
@@ -728,6 +755,58 @@ export async function getUserActivity({
   }
 
   return { items, nextCursor }
+}
+
+// How many items of each type a rider's activity holds, for the counts in
+// the type filter of the linear-style activity view (labs). The conditions
+// match getUserActivity, in one round trip.
+export async function getUserActivityCounts(
+  userId: number,
+): Promise<Record<ActivityTypeFilter, number>> {
+  const [row] = (await db.all(sql`
+    SELECT
+      (SELECT COUNT(*) FROM ${posts} WHERE ${posts.userId} = ${userId}) AS post,
+      (SELECT COUNT(*) FROM ${postMessages}
+        INNER JOIN ${posts} ON ${posts.id} = ${postMessages.postId}
+        WHERE ${postMessages.userId} = ${userId}) AS comment,
+      (SELECT COUNT(*) FROM ${riuSets}
+        INNER JOIN ${rius} ON ${rius.id} = ${riuSets.riuId}
+        WHERE ${riuSets.userId} = ${userId}
+          AND ${rius.status} <> 'upcoming') AS riuSet,
+      (SELECT COUNT(*) FROM ${riuSubmissions}
+        INNER JOIN ${riuSets} ON ${riuSets.id} = ${riuSubmissions.riuSetId}
+        WHERE ${riuSubmissions.userId} = ${userId}) AS riuSubmission,
+      (SELECT COUNT(*) FROM ${biuSets}
+        WHERE ${biuSets.userId} = ${userId}
+          AND ${biuSets.deletedAt} IS NULL) AS biuSet,
+      (SELECT COUNT(*) FROM ${trickSubmissions}
+        WHERE ${trickSubmissions.submittedByUserId} = ${userId}) AS trickSubmission,
+      (SELECT COUNT(*) FROM ${trickSuggestions}
+        INNER JOIN ${tricks} ON ${tricks.id} = ${trickSuggestions.trickId}
+        WHERE ${trickSuggestions.submittedByUserId} = ${userId}) AS trickSuggestion,
+      (SELECT COUNT(*) FROM ${trickVideos}
+        INNER JOIN ${tricks} ON ${tricks.id} = ${trickVideos.trickId}
+        WHERE ${trickVideos.submittedByUserId} = ${userId}) AS trickVideo,
+      (SELECT COUNT(*) FROM ${utvVideoSuggestions}
+        INNER JOIN ${utvVideos} ON ${utvVideos.id} = ${utvVideoSuggestions.utvVideoId}
+        WHERE ${utvVideoSuggestions.submittedByUserId} = ${userId}) AS utvVideoSuggestion,
+      (SELECT COUNT(*) FROM ${siuSets}
+        WHERE ${siuSets.userId} = ${userId}
+          AND ${siuSets.deletedAt} IS NULL) AS siuSet
+  `)) as Record<ActivityTypeFilter, number>[]
+
+  return {
+    post: Number(row?.post ?? 0),
+    comment: Number(row?.comment ?? 0),
+    riuSet: Number(row?.riuSet ?? 0),
+    riuSubmission: Number(row?.riuSubmission ?? 0),
+    biuSet: Number(row?.biuSet ?? 0),
+    trickSubmission: Number(row?.trickSubmission ?? 0),
+    trickSuggestion: Number(row?.trickSuggestion ?? 0),
+    trickVideo: Number(row?.trickVideo ?? 0),
+    utvVideoSuggestion: Number(row?.utvVideoSuggestion ?? 0),
+    siuSet: Number(row?.siuSet ?? 0),
+  }
 }
 
 /**
@@ -1186,6 +1265,15 @@ export async function getUserVideos({
   }
 
   return { items, nextCursor }
+}
+
+// Every ready video of a user, newest first, for the linear-style list view
+// (labs), which filters in memory. The limit is far above any rider's count.
+export async function allUserVideos({ data }: { data: { userId: number } }) {
+  const { items } = await getUserVideos({
+    data: { userId: data.userId, limit: 100_000 },
+  })
+  return items
 }
 
 export async function setShopNotify({

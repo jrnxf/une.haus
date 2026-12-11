@@ -13,16 +13,43 @@ import { SuspenseLoader } from "~/components/suspense-loader"
 import { Avatar, AvatarFallback, AvatarImage } from "~/components/ui/avatar"
 import { Button } from "~/components/ui/button"
 import { UserOnlineStatus } from "~/components/user-online-status"
+import { UsersListView } from "~/components/users/users-list-view"
 import { USER_DISCIPLINES } from "~/db/schema"
 import { useFilteredList } from "~/hooks/use-filtered-list"
+import { useLab } from "~/lib/labs/hooks"
+import { listViewSearchSchema } from "~/lib/list-view/engine"
 import { seo } from "~/lib/seo"
 import { users } from "~/lib/users"
 import { getCloudflareImageUrl, setsEqual } from "~/lib/utils"
 
+const usersSearchSchema = users.list.schema.extend({
+  // The linear-style list view (labs) keeps its own params.
+  ...listViewSearchSchema.shape,
+})
+
 export const Route = createFileRoute("/users/")({
-  validateSearch: users.list.schema,
-  loaderDeps: ({ search }) => search,
+  validateSearch: usersSearchSchema,
+  loaderDeps: ({ search }) => ({
+    cursor: search.cursor,
+    disciplines: search.disciplines,
+    name: search.name,
+    id: search.id,
+  }),
   loader: async ({ context, deps, cause }) => {
+    if (context.session.labs.includes("linear-filters")) {
+      // The list view filters in memory, so it loads every rider once, and
+      // the visitor's follows for the "following" view.
+      const user = context.session.user
+      await Promise.all([
+        context.queryClient.ensureQueryData(users.directory.queryOptions()),
+        user
+          ? context.queryClient.ensureQueryData(
+              users.follows.queryOptions({ userId: user.id }),
+            )
+          : undefined,
+      ])
+      return
+    }
     // Skip on "stay" (filter changed on same page) — awaiting here blocks
     // rendering and causes a blank page. useDeferredValue + Suspense in
     // the component handle client-side transitions instead.
@@ -37,8 +64,13 @@ export const Route = createFileRoute("/users/")({
       description: "unicyclists on une.haus",
       path: "/users",
     }),
-  component: RouteComponent,
+  component: UsersPage,
 })
+
+function UsersPage() {
+  const linear = useLab("linear-filters")
+  return linear ? <UsersListView /> : <RouteComponent />
+}
 
 const filterFields: FilterField[] = [
   {
