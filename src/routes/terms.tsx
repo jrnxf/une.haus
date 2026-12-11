@@ -45,6 +45,35 @@ function RouteComponent() {
             distribute that content within the platform.
           </p>
 
+          <h2>Eligibility</h2>
+          <p>
+            You must be at least 13 years old to use une.haus. Your use is also
+            governed by our <a href="/privacy">privacy policy</a>.
+          </p>
+
+          <h2>Public Content</h2>
+          <p>
+            Profiles, posts, comments, chat messages, videos, game entries and
+            trick submissions are visible to others. Trick and glossary
+            submissions may be reviewed, edited, or rejected. Only post content
+            you have the right to share, including videos of other riders.
+          </p>
+
+          <h2>Riding Is Risky</h2>
+          <p>
+            Unicycling and the tricks, games and challenges on une.haus carry a
+            risk of injury. You take part at your own risk and are responsible
+            for your own safety.
+          </p>
+
+          <h2>Ask &amp; AI Answers</h2>
+          <p>
+            Answers on the ask page are written by an AI model and may be wrong.
+            Check anything that matters. Use of ask may be limited per day.
+            Outside apps you connect to une.haus can only read content, and you
+            are responsible for the apps you approve.
+          </p>
+
           <h2>Acceptable Use</h2>
           <p>You agree not to:</p>
           <ul>
@@ -54,6 +83,8 @@ function RouteComponent() {
             <li>
               Attempt to gain unauthorized access to any part of the service
             </li>
+            <li>Spam, scrape the service, or abuse its rate limits</li>
+            <li>Post content that infringes someone else's rights</li>
           </ul>
 
           <h2>Termination</h2>
