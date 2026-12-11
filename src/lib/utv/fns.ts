@@ -4,9 +4,9 @@ import { asc, count, eq, sql } from "drizzle-orm"
 import { z } from "zod"
 
 import { db } from "~/db"
+import { USER_DISCIPLINES } from "~/db/enums"
 import {
   muxVideos,
-  USER_DISCIPLINES,
   users,
   utvClaps,
   utvVideoLikes,

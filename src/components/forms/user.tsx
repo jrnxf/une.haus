@@ -21,7 +21,7 @@ import {
   FormSubmitButton,
 } from "~/components/ui/form"
 import { Input } from "~/components/ui/input"
-import { USER_DISCIPLINES } from "~/db/schema"
+import { USER_DISCIPLINES } from "~/db/enums"
 import { auth } from "~/lib/auth"
 import { isServerRedirect } from "~/lib/auth/redirect"
 import { session } from "~/lib/session"

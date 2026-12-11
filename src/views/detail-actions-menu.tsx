@@ -18,7 +18,7 @@ import {
   DropdownMenuTrigger,
 } from "~/components/ui/dropdown-menu"
 
-import type { FlagEntityType } from "~/db/schema"
+import type { FlagEntityType } from "~/db/enums"
 
 type DetailActionsMenuProps = {
   // The flag item + tray. Rendered only when provided — callers compute the

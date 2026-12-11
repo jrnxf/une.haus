@@ -1,6 +1,6 @@
 import "@tanstack/react-start/server-only"
 import { db } from "~/db"
-import { type NotificationEntityType } from "~/db/schema"
+import { type NotificationEntityType } from "~/db/enums"
 import { background } from "~/lib/execution-context"
 import { invariant } from "~/lib/invariant"
 import {

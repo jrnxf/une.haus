@@ -6,7 +6,7 @@ import { db } from "~/db"
 import {
   NOTIFICATION_ENTITY_TYPES,
   type NotificationEntityType,
-} from "~/db/schema"
+} from "~/db/enums"
 import { columnKey } from "~/lib/engagement/column-key.server"
 import { ENTITY_REGISTRY } from "~/lib/engagement/registry.server"
 import { background } from "~/lib/execution-context"

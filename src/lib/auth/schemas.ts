@@ -1,6 +1,6 @@
 import { z } from "zod"
 
-import { USER_DISCIPLINES } from "~/db/schema"
+import { USER_DISCIPLINES } from "~/db/enums"
 import { userLocationSchema, userSocialsSchema } from "~/lib/users/schemas"
 
 export const sendCodeSchema = z.object({

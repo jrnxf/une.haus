@@ -1,6 +1,6 @@
 // The linear-style list view of /vault (a labs feature, see /settings).
 
-import { USER_DISCIPLINES } from "~/db/schema"
+import { USER_DISCIPLINES } from "~/db/enums"
 import { type ListConfig, NO_GROUPING } from "~/lib/list-view/engine"
 import { type allUtvVideosServerFn } from "~/lib/utv/fns"
 

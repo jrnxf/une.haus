@@ -39,7 +39,7 @@ import {
 import { RelativeTimeCard } from "~/components/ui/relative-time-card"
 import { ScrollArea } from "~/components/ui/scroll-area"
 import { UserOnlineStatus } from "~/components/user-online-status"
-import { type FlagEntityType, FLAG_ENTITY_TYPES } from "~/db/schema"
+import { type FlagEntityType, FLAG_ENTITY_TYPES } from "~/db/enums"
 import { useAuthGate } from "~/hooks/use-auth-gate"
 import { messageTypeFor } from "~/lib/engagement/manifest"
 import { stripMentionTokens } from "~/lib/mentions/parse"

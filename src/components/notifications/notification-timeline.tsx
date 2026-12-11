@@ -4,7 +4,7 @@ import { type ReactNode } from "react"
 
 import { NotificationIcon } from "./notification-item"
 import { Button } from "~/components/ui/button"
-import { type NotificationEntityType, type NotificationType } from "~/db/schema"
+import { type NotificationEntityType, type NotificationType } from "~/db/enums"
 import { cn } from "~/lib/utils"
 
 type NotificationTimelineItemProps = {
