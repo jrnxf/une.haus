@@ -1,6 +1,6 @@
-import { type ReactNode } from "react"
-
 import { Metaline } from "~/components/ui/metaline"
+
+import type { ReactNode } from "react"
 
 function DetailHeaderRoot({ children }: { children: ReactNode }) {
   return (

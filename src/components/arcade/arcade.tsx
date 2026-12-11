@@ -15,8 +15,9 @@ import {
   resetGameState,
   spawnDoubleJumpPuff,
 } from "./helpers"
-import { type GameState } from "./types"
 import { updateGameState } from "./update"
+
+import type { GameState } from "./types"
 
 // Fixed distance from the bottom of the canvas to the ground line.
 // Height changes add/remove sky above; the ground stays anchored.

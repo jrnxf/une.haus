@@ -1,9 +1,7 @@
 import "@tanstack/react-start/server-only"
 import { and, asc, desc, eq, getTableName } from "drizzle-orm"
-import { type AnySQLiteColumn, type SQLiteTable } from "drizzle-orm/sqlite-core"
 
 import { db } from "~/db"
-import { type NotificationEntityType } from "~/db/enums"
 import { columnKey } from "~/lib/engagement/column-key.server"
 import {
   type EngagementContentType,
@@ -16,11 +14,15 @@ import { background } from "~/lib/execution-context"
 import { invariant } from "~/lib/invariant"
 import { extractMentionedUserIds } from "~/lib/mentions/parse"
 import { resolvePreview } from "~/lib/mentions/resolve.server"
-import { type MessageParentType as SchemaMessageParentType } from "~/lib/messages/schemas"
 import {
   createNotification,
   deleteNotificationsForMessage,
 } from "~/lib/notifications/helpers.server"
+
+import type { AnySQLiteColumn, SQLiteTable } from "drizzle-orm/sqlite-core"
+
+import type { NotificationEntityType } from "~/db/enums"
+import type { MessageParentType as SchemaMessageParentType } from "~/lib/messages/schemas"
 
 /**
  * Every `{entity}_messages` table shares these columns. The registry owns the

@@ -1,7 +1,7 @@
 import pluralize from "pluralize"
 
-import { type NotificationEntityType, type NotificationType } from "~/db/enums"
-import { type NotificationData } from "~/db/schema"
+import type { NotificationEntityType, NotificationType } from "~/db/enums"
+import type { NotificationData } from "~/db/schema"
 
 /**
  * Get the URL to navigate to when clicking a notification

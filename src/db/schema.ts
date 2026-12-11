@@ -30,7 +30,8 @@ import {
 } from "~/db/enums"
 import { ASK_ERRORS, ASK_SOURCES } from "~/lib/ask/schemas"
 import { RIU_STATUSES } from "~/lib/games/rius/lifecycle"
-import { type TournamentState } from "~/lib/tourney/types"
+
+import type { TournamentState } from "~/lib/tourney/types"
 
 export const users = sqliteTable("users", {
   avatarId: text("avatar_id"),

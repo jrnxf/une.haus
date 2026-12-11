@@ -1,7 +1,6 @@
 import { infiniteQueryOptions, queryOptions } from "@tanstack/react-query"
 
 import { PAGE_SIZE } from "~/lib/constants"
-import { type ServerFnData, type ServerFnReturn } from "~/lib/types"
 import {
   allUserVideosServerFn,
   allUsersServerFn,
@@ -32,6 +31,8 @@ import {
   unfollowUserSchema,
   updateUserSchema,
 } from "~/lib/users/schemas"
+
+import type { ServerFnData, ServerFnReturn } from "~/lib/types"
 
 export const users = {
   all: {

@@ -1,6 +1,5 @@
 import { describe, expect, it } from "bun:test"
 
-import { type ResolvedRiderEntry } from "./bracket"
 import {
   applyWinners,
   BYE_ENTRY,
@@ -11,6 +10,8 @@ import {
   isBye,
   type Match,
 } from "./bracket-logic"
+
+import type { ResolvedRiderEntry } from "./bracket"
 
 // ---------------------------------------------------------------------------
 // Helpers

@@ -22,8 +22,9 @@ import { db } from "~/db"
 import { authCodes, userLabs } from "~/db/schema"
 import { __resetRateLimits } from "~/lib/auth/rate-limit"
 import { clearSession, getSession } from "~/lib/session/ops"
-import { type HausSession } from "~/lib/session/schema"
 import { seedUser, truncatePublicTables } from "~/testing/integration"
+
+import type { HausSession } from "~/lib/session/schema"
 
 beforeEach(async () => {
   await truncatePublicTables()

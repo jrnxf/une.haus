@@ -1,8 +1,8 @@
-import { type ReactNode } from "react"
-
 import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/card"
 import { SectionDivider } from "~/components/ui/section-divider"
 import { cn } from "~/lib/utils"
+
+import type { ReactNode } from "react"
 
 // One group of samples on /admin/sandbox. The id is the target of the
 // jump links at the top of the page.

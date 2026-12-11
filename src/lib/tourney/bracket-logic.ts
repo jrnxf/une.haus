@@ -1,4 +1,4 @@
-import { type ResolvedRiderEntry } from "~/lib/tourney/bracket"
+import type { ResolvedRiderEntry } from "~/lib/tourney/bracket"
 
 export type Match = {
   id: string

@@ -12,7 +12,8 @@ import {
   listMessagesSchema,
   updateMessageSchema,
 } from "~/lib/messages/schemas"
-import { type ServerFnData } from "~/lib/types"
+
+import type { ServerFnData } from "~/lib/types"
 
 export const messages = {
   list: {

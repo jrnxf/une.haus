@@ -15,7 +15,8 @@ import {
   getProductSchema,
   searchProductsSchema,
 } from "~/lib/gelato/schemas"
-import { type ServerFnData } from "~/lib/types"
+
+import type { ServerFnData } from "~/lib/types"
 
 export const gelato = {
   catalogs: {

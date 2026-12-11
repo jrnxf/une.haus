@@ -5,13 +5,14 @@ import { Resend } from "resend"
 
 import AuthCodeTemplate from "../../../emails/auth-code"
 import { db } from "~/db"
-import { type USER_DISCIPLINES } from "~/db/enums"
 import { authCodes, userLocations, userSocials, users } from "~/db/schema"
 import { rateLimit } from "~/lib/auth/rate-limit"
 import { env } from "~/lib/env"
 import { mergeLabsAtSignIn } from "~/lib/labs/ops.server"
 import { logger } from "~/lib/logger"
-import { type HausSession } from "~/lib/session/schema"
+
+import type { USER_DISCIPLINES } from "~/db/enums"
+import type { HausSession } from "~/lib/session/schema"
 
 const resendClient = new Resend(env.RESEND_API_KEY)
 

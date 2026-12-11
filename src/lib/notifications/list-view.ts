@@ -2,10 +2,11 @@
 // /settings).
 
 import { NOTIFICATION_TYPES, type NotificationType } from "~/db/enums"
-import { type ListConfig } from "~/lib/list-view/engine"
-import { type listGroupedNotificationsServerFn } from "~/lib/notifications/fns"
 import { formatEntityType } from "~/lib/notifications/utils"
-import { type ServerFnReturn } from "~/lib/types"
+
+import type { ListConfig } from "~/lib/list-view/engine"
+import type { listGroupedNotificationsServerFn } from "~/lib/notifications/fns"
+import type { ServerFnReturn } from "~/lib/types"
 
 export type NotificationRow = ServerFnReturn<
   typeof listGroupedNotificationsServerFn

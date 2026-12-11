@@ -1,4 +1,3 @@
-import { type PreviewCard as PreviewCardPrimitive } from "@base-ui/react/preview-card"
 import { cva, type VariantProps } from "class-variance-authority"
 import * as React from "react"
 
@@ -8,6 +7,8 @@ import {
   HoverCardTrigger,
 } from "~/components/ui/hover-card"
 import { cn } from "~/lib/utils"
+
+import type { PreviewCard as PreviewCardPrimitive } from "@base-ui/react/preview-card"
 
 function pluralize(n: number, word: string) {
   return `${n} ${word}${n === 1 ? "" : "s"}`

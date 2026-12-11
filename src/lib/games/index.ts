@@ -30,7 +30,8 @@ import {
   listArchivedRiuRoundsSchema,
   updateRiuSetSchema,
 } from "~/lib/games/rius/schemas"
-import { type ServerFnData } from "~/lib/types"
+
+import type { ServerFnData } from "~/lib/types"
 
 export const games = {
   rius: {

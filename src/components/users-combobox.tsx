@@ -8,7 +8,8 @@ import {
   DropdownMenuTrigger,
 } from "~/components/ui/dropdown-menu"
 import { usePeripherals } from "~/hooks/use-peripherals"
-import { type UsersWithFollowsData } from "~/lib/users"
+
+import type { UsersWithFollowsData } from "~/lib/users"
 
 export function UsersCombobox({
   users,

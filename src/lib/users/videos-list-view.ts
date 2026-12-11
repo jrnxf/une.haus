@@ -3,8 +3,9 @@
 
 import { type ListConfig, NO_GROUPING } from "~/lib/list-view/engine"
 import { monthOf } from "~/lib/list-view/month"
-import { type UserVideoItem } from "~/lib/users"
 import { USER_VIDEO_TYPES } from "~/lib/users/schemas"
+
+import type { UserVideoItem } from "~/lib/users"
 
 export const USER_VIDEO_TYPE_LABELS = {
   post: "post",

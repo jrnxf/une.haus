@@ -95,10 +95,14 @@
     "react/purity": "error",
     "react/immutability": "error",
 
+    // verbatimModuleSyntax keeps `import { type X }` as `import {} from`, which
+    // still loads the module. Use `import type` so a type import from a
+    // server module (such as ~/db/schema) never reaches the browser bundle.
+    "typescript/no-import-type-side-effects": "error",
     "typescript/consistent-type-imports": [
       "error",
       {
-        "fixStyle": "inline-type-imports"
+        "fixStyle": "separate-type-imports"
       }
     ],
 

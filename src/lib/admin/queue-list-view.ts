@@ -1,14 +1,15 @@
 // The linear-style list view of the admin review queue (a labs feature, see
 // /settings).
 
-import { type ReactNode } from "react"
-
 import {
   REVIEW_KIND_FILTER_LABELS,
   REVIEW_KINDS,
   type ReviewKind,
 } from "~/lib/admin/review"
-import { type ListConfig } from "~/lib/list-view/engine"
+
+import type { ReactNode } from "react"
+
+import type { ListConfig } from "~/lib/list-view/engine"
 
 export type QueueEntry = {
   kind: ReviewKind

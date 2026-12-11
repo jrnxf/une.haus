@@ -8,7 +8,8 @@ import {
   describeModifierDiff,
   modifierDirection,
 } from "./compute"
-import { type Trick, type TrickModifiers } from "./types"
+
+import type { Trick, TrickModifiers } from "./types"
 
 // ── helpers ──────────────────────────────────────────────────────────
 

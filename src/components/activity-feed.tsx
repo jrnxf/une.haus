@@ -38,7 +38,6 @@ import {
   SelectValue,
 } from "~/components/ui/select"
 import { useFilterHotkey, useListView } from "~/hooks/use-list-view"
-import { type ListViewSearch } from "~/lib/list-view/engine"
 import { type ActivityItem, users } from "~/lib/users"
 import {
   ACTIVITY_TYPE_LABELS,
@@ -47,6 +46,8 @@ import {
 } from "~/lib/users/activity-list-view"
 import { ACTIVITY_TYPES, type ActivityTypeFilter } from "~/lib/users/schemas"
 import { cn } from "~/lib/utils"
+
+import type { ListViewSearch } from "~/lib/list-view/engine"
 
 const TYPE_LABELS = ACTIVITY_TYPE_LABELS
 

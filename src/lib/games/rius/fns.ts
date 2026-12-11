@@ -3,7 +3,6 @@ import { zodValidator } from "@tanstack/zod-adapter"
 import { and, eq } from "drizzle-orm"
 
 import { db } from "~/db"
-import { type UserDiscipline } from "~/db/enums"
 import { muxVideos, riuSets, riuSubmissions, rius, users } from "~/db/schema"
 import { assertCanViewSet, isRosterPrivate } from "~/lib/games/rius/lifecycle"
 import {
@@ -23,6 +22,8 @@ import {
   authMiddleware,
   authOptionalMiddleware,
 } from "~/lib/middleware"
+
+import type { UserDiscipline } from "~/db/enums"
 
 const loadRiuOps = createServerOnlyFn(
   () => import("~/lib/games/rius/ops.server"),

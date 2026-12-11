@@ -2,13 +2,14 @@ import "@tanstack/react-start/server-only"
 import { and, eq, sql } from "drizzle-orm"
 
 import { db } from "~/db"
-import { type NotificationEntityType, type NotificationType } from "~/db/enums"
 import {
   notifications,
   userFollows,
   userNotificationSettings,
 } from "~/db/schema"
-import { type CreateNotificationInput } from "~/lib/notifications/schemas"
+
+import type { NotificationEntityType, NotificationType } from "~/db/enums"
+import type { CreateNotificationInput } from "~/lib/notifications/schemas"
 
 export type NotificationPreferences = {
   likesEnabled: boolean

@@ -1,7 +1,7 @@
 import "@tanstack/react-start/server-only"
-import { type AnySQLiteColumn, type SQLiteTable } from "drizzle-orm/sqlite-core"
-
 import { invariant } from "~/lib/invariant"
+
+import type { AnySQLiteColumn, SQLiteTable } from "drizzle-orm/sqlite-core"
 
 /**
  * The JS property key for a column on its table. Drizzle keys `.values()` and

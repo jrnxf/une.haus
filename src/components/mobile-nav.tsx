@@ -16,7 +16,6 @@ import {
   UserIcon,
   UsersIcon,
 } from "lucide-react"
-import { type ReactNode } from "react"
 
 import { BracketIcon } from "~/components/icons/bracket-icon"
 import { PodiumIcon } from "~/components/icons/podium-icon"
@@ -38,6 +37,8 @@ import { useNavCounts } from "~/hooks/use-nav-counts"
 import { usePeripherals } from "~/hooks/use-peripherals"
 import { useIsAdmin, useLogout, useSessionUser } from "~/lib/session/hooks"
 import { cn } from "~/lib/utils"
+
+import type { ReactNode } from "react"
 
 const navItems = [
   { title: "ask", url: "/ask", icon: SparklesIcon },

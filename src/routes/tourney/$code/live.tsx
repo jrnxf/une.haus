@@ -16,11 +16,12 @@ import {
 } from "~/lib/tourney/bracket-logic"
 import { useSyncedTimer } from "~/lib/tourney/hooks"
 import { findNextPending } from "~/lib/tourney/machine"
-import { type TournamentState } from "~/lib/tourney/types"
 import { useChampionCelebration } from "~/lib/tourney/use-champion-celebration"
 import { useTourneySSE } from "~/lib/tourney/use-tourney-sse"
 import { users as usersApi } from "~/lib/users"
 import { cn } from "~/lib/utils"
+
+import type { TournamentState } from "~/lib/tourney/types"
 
 export const Route = createFileRoute("/tourney/$code/live")({
   component: RouteComponent,

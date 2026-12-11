@@ -1,6 +1,6 @@
-import { type HTMLAttributes } from "react"
-
 import { cn, isDefined } from "~/lib/utils"
+
+import type { HTMLAttributes } from "react"
 
 export function FlagEmoji({
   className,

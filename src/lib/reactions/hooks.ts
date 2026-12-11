@@ -13,8 +13,9 @@ import {
 } from "~/lib/engagement/manifest"
 import { invariant } from "~/lib/invariant"
 import { reactions } from "~/lib/reactions"
-import { type RecordWithLikesType } from "~/lib/reactions/schemas"
 import { useSessionUser } from "~/lib/session/hooks"
+
+import type { RecordWithLikesType } from "~/lib/reactions/schemas"
 
 type Like = {
   userId: number

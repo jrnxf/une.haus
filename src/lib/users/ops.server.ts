@@ -44,16 +44,14 @@ import { PAGE_SIZE } from "~/lib/constants"
 import { background } from "~/lib/execution-context"
 import { assertFound } from "~/lib/invariant"
 import { createNotification } from "~/lib/notifications/helpers.server"
-import {
-  type ActivityItem,
-  type ActivityType,
-  type UserVideoItem,
-  type UserVideoType,
+
+import type {
+  ActivityItem,
+  ActivityType,
+  UserVideoItem,
+  UserVideoType,
 } from "~/lib/users/fns"
-import {
-  type ActivityTypeFilter,
-  type UpdateUserArgs,
-} from "~/lib/users/schemas"
+import type { ActivityTypeFilter, UpdateUserArgs } from "~/lib/users/schemas"
 
 type AuthenticatedContext = {
   user: {

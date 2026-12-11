@@ -3,12 +3,13 @@ import { sql } from "drizzle-orm"
 
 import { db } from "~/db"
 import { askEvents, dailyActivity, dailyPageViews } from "~/db/schema"
-import { type AskError, type AskSource } from "~/lib/ask/schemas"
 import {
   featureOfRoute,
   insightsDay,
   isTrackedRoute,
 } from "~/lib/insights/features"
+
+import type { AskError, AskSource } from "~/lib/ask/schemas"
 
 // Writes for admin insights. Each one is a single upsert that adds to a
 // count, so concurrent requests never lose a count.

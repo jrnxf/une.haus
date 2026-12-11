@@ -6,7 +6,6 @@ import { useCallback, useEffect, useState } from "react"
 import { useDropzone } from "react-dropzone-esm"
 import { useForm } from "react-hook-form"
 import { toast } from "sonner"
-import { type z } from "zod"
 
 import { ImageInput } from "~/components/input/image-input"
 import { UploadDropZone } from "~/components/input/upload-drop-zone"
@@ -32,6 +31,8 @@ import {
   MAX_VIDEO_FILE_SIZE_BYTES,
   useVideoUpload,
 } from "~/lib/media"
+
+import type { z } from "zod"
 
 const MEDIA_OPTIONS = {
   none: "none",

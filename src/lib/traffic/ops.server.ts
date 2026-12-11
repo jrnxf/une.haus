@@ -1,6 +1,5 @@
 import "@tanstack/react-start/server-only"
 import { env } from "~/lib/env"
-import { type InsightsInput } from "~/lib/insights/schemas"
 import {
   countSlow,
   errorRate,
@@ -10,6 +9,8 @@ import {
   microsToMs,
   shapeReferrers,
 } from "~/lib/traffic/shape"
+
+import type { InsightsInput } from "~/lib/insights/schemas"
 
 // Reads for /admin/traffic. The numbers come from Cloudflare's GraphQL
 // Analytics API, not from our database: Web Analytics (a beacon in the

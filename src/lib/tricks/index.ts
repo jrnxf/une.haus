@@ -106,7 +106,8 @@ import {
   submitVideoSchema,
   unpinVideoSchema,
 } from "./videos/schemas"
-import { type ServerFnData, type ServerFnReturn } from "~/lib/types"
+
+import type { ServerFnData, ServerFnReturn } from "~/lib/types"
 
 export type { Trick } from "./types"
 

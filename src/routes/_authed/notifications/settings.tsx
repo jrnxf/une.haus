@@ -36,7 +36,8 @@ import {
   SelectValue,
 } from "~/components/ui/select"
 import { notificationSettings } from "~/lib/notification-settings"
-import { type UpdateNotificationSettingsInput } from "~/lib/notification-settings/schemas"
+
+import type { UpdateNotificationSettingsInput } from "~/lib/notification-settings/schemas"
 
 const searchSchema = z.object({
   unsubscribed: z.enum(["digest", "game_start", "all"]).optional(),
