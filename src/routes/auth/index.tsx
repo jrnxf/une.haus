@@ -8,7 +8,6 @@ import {
 } from "@tanstack/react-router"
 import { Controller, useForm } from "react-hook-form"
 import { toast } from "sonner"
-import { type z } from "zod"
 
 import { PageHeader } from "~/components/page-header"
 import { Button } from "~/components/ui/button"
@@ -22,6 +21,8 @@ import { Form } from "~/components/ui/form"
 import { Input } from "~/components/ui/input"
 import { auth } from "~/lib/auth"
 import { authSearchSchema } from "~/lib/auth/schemas"
+
+import type { z } from "zod"
 
 export const Route = createFileRoute("/auth/")({
   component: RouteComponent,

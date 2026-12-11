@@ -9,10 +9,11 @@ import {
   users,
   utvVideos,
 } from "~/db/schema"
-import { type AskCard } from "~/lib/ask/schemas"
 import { getMuxPoster } from "~/lib/mux/poster"
 import { getCloudflareImageUrl } from "~/lib/utils"
-import { type ToolDb } from "~/mcp/tools/define"
+
+import type { AskCard } from "~/lib/ask/schemas"
+import type { ToolDb } from "~/mcp/tools/define"
 
 // Links an answer can preview.
 export const MAX_LINKS = 24

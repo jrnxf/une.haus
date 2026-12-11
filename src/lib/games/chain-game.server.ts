@@ -1,6 +1,5 @@
 import "@tanstack/react-start/server-only"
 import { db } from "~/db"
-import { type NotificationEntityType } from "~/db/enums"
 import { background } from "~/lib/execution-context"
 import { invariant } from "~/lib/invariant"
 import {
@@ -8,6 +7,8 @@ import {
   deleteNotificationsForEntity,
   notifyFollowers,
 } from "~/lib/notifications/helpers.server"
+
+import type { NotificationEntityType } from "~/db/enums"
 
 export type AuthenticatedContext = {
   user: {

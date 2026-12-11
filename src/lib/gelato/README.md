@@ -71,9 +71,7 @@ await gelato.orders.create.fn({
     customerReferenceId: "1",
     currency: "USD",
     items: [item],
-    shippingAddress: {
-      /* recipient */
-    },
+    shippingAddress: {/* recipient */},
   },
 })
 ```

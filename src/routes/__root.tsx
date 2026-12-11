@@ -2,7 +2,6 @@ import geistMonoLatin from "@fontsource-variable/geist-mono/files/geist-mono-lat
 import geistLatin from "@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url"
 import * as Sentry from "@sentry/tanstackstart-react"
 import { TanStackDevtools } from "@tanstack/react-devtools"
-import { type QueryClient } from "@tanstack/react-query"
 import { ReactQueryDevtoolsPanel } from "@tanstack/react-query-devtools"
 import {
   createRootRouteWithContext,
@@ -36,10 +35,13 @@ import { Toaster } from "~/components/ui/sonner"
 import { STARTUP_LINKS, STARTUP_PAPER } from "~/lib/pwa/startup-screens"
 import { useRootRouteContext } from "~/lib/session/hooks"
 import { session } from "~/lib/session/index"
-import { type HausSession } from "~/lib/session/schema"
 import { ThemeProvider } from "~/lib/theme/context"
 import { users } from "~/lib/users"
 import appCss from "~/styles.css?url"
+
+import type { QueryClient } from "@tanstack/react-query"
+
+import type { HausSession } from "~/lib/session/schema"
 
 export interface RouterAppContext {
   session: HausSession

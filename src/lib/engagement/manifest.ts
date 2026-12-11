@@ -1,13 +1,14 @@
-import { type QueryKey } from "@tanstack/react-query"
-
-import {
-  type EngagementContentType,
-  type EngagementMessageType,
-  type MessageParentType,
-} from "~/lib/engagement/registry.server"
 import { games } from "~/lib/games"
 import { posts } from "~/lib/posts"
 import { utv } from "~/lib/utv/core"
+
+import type { QueryKey } from "@tanstack/react-query"
+
+import type {
+  EngagementContentType,
+  EngagementMessageType,
+  MessageParentType,
+} from "~/lib/engagement/registry.server"
 
 /**
  * The client-safe projection of the engagement registry.

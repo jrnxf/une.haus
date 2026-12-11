@@ -61,7 +61,6 @@ function Steps({
           <TraceCollapsibleContent>
             <ul className="flex flex-col gap-1 font-mono text-xs">
               {steps.map((step, index) => (
-                // oxlint-disable-next-line react/no-array-index-key -- steps never reorder
                 <li key={index} className="break-all">
                   {step.tool} {step.args}
                 </li>

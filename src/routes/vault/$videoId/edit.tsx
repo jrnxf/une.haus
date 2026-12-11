@@ -1,4 +1,3 @@
-import { type MuxPlayerRefAttributes } from "@mux/mux-player-react"
 import {
   useMutation,
   useQueryClient,
@@ -17,13 +16,16 @@ import { Button } from "~/components/ui/button"
 import { Input } from "~/components/ui/input"
 import { Label } from "~/components/ui/label"
 import { VideoPlayer } from "~/components/video-player"
-import { type UserDiscipline } from "~/db/enums"
 import { invariant } from "~/lib/invariant"
 import { getMuxPoster } from "~/lib/mux/poster"
 import { session } from "~/lib/session"
 import { generateOrderId, type OrderedRiderEntry } from "~/lib/tourney/bracket"
 import { users } from "~/lib/users"
 import { utv } from "~/lib/utv/core"
+
+import type { MuxPlayerRefAttributes } from "@mux/mux-player-react"
+
+import type { UserDiscipline } from "~/db/enums"
 
 const pathParametersSchema = z.object({
   videoId: z.coerce.number(),

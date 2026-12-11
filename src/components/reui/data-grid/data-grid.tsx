@@ -1,12 +1,12 @@
 "use client"
 
-import { type RowData, type Table } from "@tanstack/react-table"
 import { createContext, type ReactNode, useContext } from "react"
 
 import { cn } from "~/lib/utils"
 
+import type { RowData, Table } from "@tanstack/react-table"
+
 declare module "@tanstack/react-table" {
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   interface ColumnMeta<TData extends RowData, TValue> {
     className?: string
     headerTitle?: string

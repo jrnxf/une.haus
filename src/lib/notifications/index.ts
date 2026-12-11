@@ -16,7 +16,8 @@ import {
   markGroupReadSchema,
   markReadSchema,
 } from "~/lib/notifications/schemas"
-import { type ServerFnData } from "~/lib/types"
+
+import type { ServerFnData } from "~/lib/types"
 
 export const notifications = {
   list: {

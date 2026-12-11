@@ -1,7 +1,6 @@
 import "@tanstack/react-start/server-only"
 import { and, asc, eq, gt, like } from "drizzle-orm"
 
-import { type CreateTrickArgs, type UpdateTrickArgs } from "./schemas"
 import { db } from "~/db"
 import {
   trickElementAssignments,
@@ -10,6 +9,8 @@ import {
   trickVideos,
 } from "~/db/schema"
 import { invariant } from "~/lib/invariant"
+
+import type { CreateTrickArgs, UpdateTrickArgs } from "./schemas"
 
 type AuthenticatedContext = {
   user: {

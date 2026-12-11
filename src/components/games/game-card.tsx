@@ -1,11 +1,12 @@
 import { Link, type LinkProps } from "@tanstack/react-router"
 import { HeartIcon, MessageCircleIcon } from "lucide-react"
-import { type ReactNode } from "react"
 
 import { Button } from "~/components/ui/button"
 import { Metaline } from "~/components/ui/metaline"
 import { StatBadge } from "~/components/ui/stat-badge"
 import { cn } from "~/lib/utils"
+
+import type { ReactNode } from "react"
 
 function arrayLen(arr?: unknown[]): number {
   return Array.isArray(arr) ? arr.length : 0

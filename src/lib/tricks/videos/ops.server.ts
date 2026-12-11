@@ -1,18 +1,19 @@
 import "@tanstack/react-start/server-only"
 import { and, eq, isNotNull } from "drizzle-orm"
 
-import {
-  type DemoteVideoArgs,
-  type PinVideoArgs,
-  type ReorderVideosArgs,
-  type ReviewVideoArgs,
-  type SubmitVideoArgs,
-  type UnpinVideoArgs,
-} from "./schemas"
 import { db } from "~/db"
 import { tricks, trickVideos } from "~/db/schema"
 import { invariant } from "~/lib/invariant"
 import { createNotification } from "~/lib/notifications/helpers.server"
+
+import type {
+  DemoteVideoArgs,
+  PinVideoArgs,
+  ReorderVideosArgs,
+  ReviewVideoArgs,
+  SubmitVideoArgs,
+  UnpinVideoArgs,
+} from "./schemas"
 
 const MAX_ACTIVE_VIDEOS = 5
 export const MAX_PINNED_VIDEOS = 3

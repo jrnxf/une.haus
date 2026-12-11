@@ -25,8 +25,9 @@ import { Input } from "~/components/ui/input"
 import { POST_TAGS } from "~/db/enums"
 import { posts } from "~/lib/posts"
 import { session } from "~/lib/session/index"
-import { type ServerFnReturn } from "~/lib/types"
 import { errorFmt } from "~/lib/utils"
+
+import type { ServerFnReturn } from "~/lib/types"
 
 const pathParametersSchema = z.object({
   postId: z.coerce.number(),

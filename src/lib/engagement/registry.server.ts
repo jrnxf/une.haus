@@ -1,9 +1,7 @@
 import "@tanstack/react-start/server-only"
 import { eq } from "drizzle-orm"
-import { type AnySQLiteColumn, type SQLiteTable } from "drizzle-orm/sqlite-core"
 
 import { db } from "~/db"
-import { type NotificationEntityType, type NotificationType } from "~/db/enums"
 import {
   biuSetLikes,
   biuSetMessageLikes,
@@ -35,6 +33,10 @@ import {
   utvVideoMessageLikes,
   utvVideoMessages,
 } from "~/db/schema"
+
+import type { AnySQLiteColumn, SQLiteTable } from "drizzle-orm/sqlite-core"
+
+import type { NotificationEntityType, NotificationType } from "~/db/enums"
 
 /**
  * EntityRegistry — the single source of truth for the engagement binding of
@@ -392,9 +394,9 @@ export type EngagementEntityType = keyof typeof ENTITY_REGISTRY
  * registry.
  */
 export type EngagementContentType = {
-  [K in EngagementEntityType]: (typeof ENTITY_REGISTRY)[K]["kind"] extends "content"
-    ? K
-    : never
+  [
+    K in EngagementEntityType
+  ]: (typeof ENTITY_REGISTRY)[K]["kind"] extends "content" ? K : never
 }[EngagementEntityType]
 
 /** The subset of engagement entity types whose binding kind is `message`. */

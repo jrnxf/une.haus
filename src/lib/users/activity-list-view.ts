@@ -1,10 +1,11 @@
 // The linear-style activity view on a rider's activity page (a labs
 // feature): one type filter and a timeline grouped by month.
 
-import { type ListConfig, type ListFilter } from "~/lib/list-view/engine"
 import { monthOf } from "~/lib/list-view/month"
-import { type ActivityItem } from "~/lib/users/fns"
 import { ACTIVITY_TYPES, type ActivityTypeFilter } from "~/lib/users/schemas"
+
+import type { ListConfig, ListFilter } from "~/lib/list-view/engine"
+import type { ActivityItem } from "~/lib/users/fns"
 
 export const ACTIVITY_TYPE_LABELS: Record<ActivityTypeFilter, string> = {
   post: "posts",

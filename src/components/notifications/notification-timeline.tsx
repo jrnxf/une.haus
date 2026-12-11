@@ -1,11 +1,13 @@
 import { Link } from "@tanstack/react-router"
 import { Check } from "lucide-react"
-import { type ReactNode } from "react"
 
 import { NotificationIcon } from "./notification-item"
 import { Button } from "~/components/ui/button"
-import { type NotificationEntityType, type NotificationType } from "~/db/enums"
 import { cn } from "~/lib/utils"
+
+import type { ReactNode } from "react"
+
+import type { NotificationEntityType, NotificationType } from "~/db/enums"
 
 type NotificationTimelineItemProps = {
   isLast: boolean

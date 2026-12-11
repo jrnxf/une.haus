@@ -2,8 +2,9 @@ import { useMutation, useQueryClient } from "@tanstack/react-query"
 
 import { invariant } from "~/lib/invariant"
 import { messages } from "~/lib/messages"
-import { type MessageParent } from "~/lib/messages/schemas"
 import { useSessionUser } from "~/lib/session/hooks"
+
+import type { MessageParent } from "~/lib/messages/schemas"
 
 export function useCreateMessage(record: MessageParent) {
   const sessionUser = useSessionUser()

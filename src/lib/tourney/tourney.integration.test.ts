@@ -11,8 +11,9 @@ import {
   rankingAction,
   updateTournament,
 } from "~/lib/tourney/ops.server"
-import { type TournamentState } from "~/lib/tourney/types"
 import { asUser, seedUser, truncatePublicTables } from "~/testing/integration"
+
+import type { TournamentState } from "~/lib/tourney/types"
 
 beforeEach(async () => {
   await truncatePublicTables()

@@ -1,13 +1,15 @@
 import { describe, expect, it, mock } from "bun:test"
 import { renderToStaticMarkup } from "react-dom/server"
 
+import type { ReactNode } from "react"
+
 mock.module("@tanstack/react-router", () => ({
   useNavigate: () => () => {},
   Link: ({
     children,
     params,
   }: {
-    children: unknown
+    children: ReactNode
     params: { submissionId: number }
   }) => (
     <a href={`/games/rius/submissions/${params.submissionId}`}>{children}</a>

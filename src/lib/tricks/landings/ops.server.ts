@@ -1,7 +1,6 @@
 import "@tanstack/react-start/server-only"
 import { and, asc, eq, isNotNull, isNull, ne } from "drizzle-orm"
 
-import { type LandTrickArgs, type UnlandTrickArgs } from "./schemas"
 import { db } from "~/db"
 import {
   biuSets,
@@ -14,6 +13,8 @@ import {
 import { invariant } from "~/lib/invariant"
 import { deleteMuxAssetIfUnreferenced } from "~/lib/media/ops.server"
 import { submitVideo } from "~/lib/tricks/videos/ops.server"
+
+import type { LandTrickArgs, UnlandTrickArgs } from "./schemas"
 
 type AuthenticatedContext = {
   user: {

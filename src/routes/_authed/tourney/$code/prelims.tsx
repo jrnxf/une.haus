@@ -27,14 +27,15 @@ import {
   usePrelimAction,
   useSyncedTimer,
 } from "~/lib/tourney/hooks"
-import {
-  type PrelimStatus,
-  type TournamentRider,
-  type TournamentState,
-} from "~/lib/tourney/types"
 import { AdminPresence } from "~/lib/tourney/use-admin-presence"
 import { users as usersApi } from "~/lib/users"
 import { cn } from "~/lib/utils"
+
+import type {
+  PrelimStatus,
+  TournamentRider,
+  TournamentState,
+} from "~/lib/tourney/types"
 
 export const Route = createFileRoute("/_authed/tourney/$code/prelims")({
   component: RouteComponent,
@@ -133,17 +134,18 @@ function RouteComponent() {
     [state.riders, state.prelimStatuses],
   )
 
+  const currentIndex = state.currentRiderIndex
   const hasCurrent =
-    state.currentRiderIndex !== null &&
-    state.currentRiderIndex >= 0 &&
-    state.currentRiderIndex < state.riders.length
+    currentIndex !== null &&
+    currentIndex >= 0 &&
+    currentIndex < state.riders.length
 
   if (hasCurrent) {
     return (
       <TimerView
         code={code}
-        rider={state.riders[state.currentRiderIndex!]}
-        riderIndex={state.currentRiderIndex!}
+        rider={state.riders[currentIndex]}
+        riderIndex={currentIndex}
         resolveRider={resolveRider}
         nextRiderIndex={findNextPending(state)}
         state={state}

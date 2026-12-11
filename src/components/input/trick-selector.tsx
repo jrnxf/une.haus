@@ -5,7 +5,8 @@ import { useMemo } from "react"
 import { VirtualizedCommandCombobox } from "~/components/input/virtualized-command-combobox"
 import { Badge } from "~/components/ui/badge"
 import { tricks } from "~/lib/tricks"
-import { type ElementFormValue } from "~/lib/tricks/schemas"
+
+import type { ElementFormValue } from "~/lib/tricks/schemas"
 
 const EMPTY_IDS: number[] = []
 

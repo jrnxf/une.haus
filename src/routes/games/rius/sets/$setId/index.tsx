@@ -19,13 +19,14 @@ import { useCreateMessage } from "~/lib/messages/hooks"
 import { getMuxPoster } from "~/lib/mux/poster"
 import { useLikeUnlikeRecord } from "~/lib/reactions/hooks"
 import { seo } from "~/lib/seo"
-import { type useSessionUser } from "~/lib/session/hooks"
 import { session } from "~/lib/session/index"
-import { type ServerFnReturn } from "~/lib/types"
 import { errorFmt } from "~/lib/utils"
 import { CollapsibleMessages } from "~/views/collapsible-messages"
 import { DetailActionsMenu } from "~/views/detail-actions-menu"
 import { DetailHeader } from "~/views/detail-header"
+
+import type { useSessionUser } from "~/lib/session/hooks"
+import type { ServerFnReturn } from "~/lib/types"
 
 const pathParametersSchema = z.object({
   setId: z.coerce.number(),

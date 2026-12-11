@@ -24,8 +24,9 @@ import {
 import { flagsDomain } from "~/lib/flags"
 import { type PendingVideosData, tricks } from "~/lib/tricks"
 import { MULTIPLE_TRICKS_REJECTION } from "~/lib/tricks/videos/schemas"
-import { type ServerFnReturn } from "~/lib/types"
 import { utv } from "~/lib/utv/core"
+
+import type { ServerFnReturn } from "~/lib/types"
 
 type Submission = ServerFnReturn<typeof tricks.submissions.list.fn>[number]
 type Suggestion = ServerFnReturn<typeof tricks.suggestions.list.fn>[number]

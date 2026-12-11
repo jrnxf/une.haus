@@ -2,10 +2,11 @@ import "@tanstack/react-start/server-only"
 import { and, desc, eq, isNull } from "drizzle-orm"
 
 import { db } from "~/db"
-import { type FlagEntityType, type NotificationEntityType } from "~/db/enums"
 import { flags, users } from "~/db/schema"
 import { invariant } from "~/lib/invariant"
 import { createNotification } from "~/lib/notifications/helpers.server"
+
+import type { FlagEntityType, NotificationEntityType } from "~/db/enums"
 
 type AuthenticatedContext = {
   user: {

@@ -16,7 +16,6 @@ import {
   UserIcon,
   UsersIcon,
 } from "lucide-react"
-import { type ReactNode } from "react"
 
 import { BracketIcon } from "~/components/icons/bracket-icon"
 import { PodiumIcon } from "~/components/icons/podium-icon"
@@ -38,6 +37,8 @@ import { useNavCounts } from "~/hooks/use-nav-counts"
 import { usePeripherals } from "~/hooks/use-peripherals"
 import { useIsAdmin, useLogout, useSessionUser } from "~/lib/session/hooks"
 import { cn } from "~/lib/utils"
+
+import type { ReactNode } from "react"
 
 const navItems = [
   { title: "ask", url: "/ask", icon: SparklesIcon },
@@ -143,6 +144,7 @@ function MobileNavFooter() {
           <DropdownMenu>
             <DropdownMenuTrigger
               render={
+                // oxlint-disable-next-line jsx-a11y/control-has-associated-label -- the trigger renders the user name inside it
                 <button className="hover:bg-accent/50 relative flex items-center gap-2 rounded-md p-1 pr-2" />
               }
             >

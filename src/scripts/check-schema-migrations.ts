@@ -29,7 +29,7 @@ await $`git checkout -- drizzle/meta/_journal.json`.nothrow().quiet()
 
 console.error(
   "✗ schema.ts has changes not captured in a migration.\n" +
-    "  run:  bun run --filter web db:generate\n" +
+    "  run:  bun run db:generate\n" +
     "  then review the generated sql and commit it.",
 )
 process.exit(1)

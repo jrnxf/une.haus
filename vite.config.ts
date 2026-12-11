@@ -4,14 +4,15 @@ import tailwindcss from "@tailwindcss/vite"
 import { tanstackStart } from "@tanstack/react-start/plugin/vite"
 import viteReact from "@vitejs/plugin-react"
 import { execSync } from "node:child_process"
-// import { beasties } from "vite-plugin-beasties";
-import { type LoggingFunction, type RollupLog } from "rollup"
 import { defineConfig, type PluginOption } from "vite"
 import viteTsConfigPaths from "vite-tsconfig-paths"
 
 import { anthropicSdkWorker } from "./build/anthropic-sdk-worker-plugin"
 import { serviceWorker } from "./build/service-worker-plugin"
 import { startupImages } from "./build/startup-images-plugin"
+
+// import { beasties } from "vite-plugin-beasties";
+import type { LoggingFunction, RollupLog } from "rollup"
 
 const devtoolsPlugin = async (): Promise<PluginOption> => {
   const { devtools } = await import("@tanstack/devtools-vite")

@@ -23,9 +23,10 @@ import {
 } from "~/components/ui/form"
 import { Input } from "~/components/ui/input"
 import { Textarea } from "~/components/ui/textarea"
-import { type GlossaryProposalDiff } from "~/db/schema"
 import { useIsAdmin } from "~/lib/session/hooks"
 import { tricks } from "~/lib/tricks"
+
+import type { GlossaryProposalDiff } from "~/db/schema"
 
 const pathParametersSchema = z.object({
   elementId: z.coerce.number(),

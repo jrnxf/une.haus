@@ -44,16 +44,14 @@ import { PAGE_SIZE } from "~/lib/constants"
 import { background } from "~/lib/execution-context"
 import { assertFound } from "~/lib/invariant"
 import { createNotification } from "~/lib/notifications/helpers.server"
-import {
-  type ActivityItem,
-  type ActivityType,
-  type UserVideoItem,
-  type UserVideoType,
+
+import type {
+  ActivityItem,
+  ActivityType,
+  UserVideoItem,
+  UserVideoType,
 } from "~/lib/users/fns"
-import {
-  type ActivityTypeFilter,
-  type UpdateUserArgs,
-} from "~/lib/users/schemas"
+import type { ActivityTypeFilter, UpdateUserArgs } from "~/lib/users/schemas"
 
 type AuthenticatedContext = {
   user: {
@@ -650,14 +648,14 @@ export async function getUserActivity({
   ])
 
   // Combine all items with timestamp for sorting
-  const allItems: (ActivityItem & { _ts: number })[] = [
+  const allItems: (ActivityItem & { sortTs: number })[] = [
     ...postsData.map((row) => ({
       type: "post" as const,
       id: row.id,
       createdAt: row.createdAt,
       title: row.title,
       content: row.content,
-      _ts: getTime(row.createdAt),
+      sortTs: getTime(row.createdAt),
     })),
     ...commentsData.map((row) => ({
       type: "comment" as const,
@@ -667,7 +665,7 @@ export async function getUserActivity({
       parentType: "post" as const,
       parentId: row.parentId,
       parentTitle: row.parentTitle,
-      _ts: getTime(row.createdAt),
+      sortTs: getTime(row.createdAt),
     })),
     ...riuSetsData.map((row) => ({
       type: "riuSet" as const,
@@ -676,7 +674,7 @@ export async function getUserActivity({
       name: row.name,
       content: row.content,
       riuId: row.riuId,
-      _ts: getTime(row.createdAt),
+      sortTs: getTime(row.createdAt),
     })),
     ...riuSubsData.map((row) => ({
       type: "riuSubmission" as const,
@@ -685,7 +683,7 @@ export async function getUserActivity({
       riuSetId: row.riuSetId,
       parentTitle: row.parentTitle,
       content: row.content,
-      _ts: getTime(row.createdAt),
+      sortTs: getTime(row.createdAt),
     })),
     ...biuSetsData.map((row) => ({
       type: "biuSet" as const,
@@ -693,14 +691,14 @@ export async function getUserActivity({
       createdAt: row.createdAt,
       biuId: row.biuId,
       name: row.name,
-      _ts: getTime(row.createdAt),
+      sortTs: getTime(row.createdAt),
     })),
     ...trickSubmissionsData.map((row) => ({
       type: "trickSubmission" as const,
       id: row.id,
       createdAt: row.createdAt,
       name: row.name,
-      _ts: getTime(row.createdAt),
+      sortTs: getTime(row.createdAt),
     })),
     ...trickSuggestionsData.map((row) => ({
       type: "trickSuggestion" as const,
@@ -708,7 +706,7 @@ export async function getUserActivity({
       createdAt: row.createdAt,
       trickId: row.trickId,
       trickName: row.trickName,
-      _ts: getTime(row.createdAt),
+      sortTs: getTime(row.createdAt),
     })),
     ...trickVideosData.map((row) => ({
       type: "trickVideo" as const,
@@ -716,7 +714,7 @@ export async function getUserActivity({
       createdAt: row.createdAt,
       trickId: row.trickId,
       trickName: row.trickName,
-      _ts: getTime(row.createdAt),
+      sortTs: getTime(row.createdAt),
     })),
     ...utvVideoSuggestionsData.map((row) => ({
       type: "utvVideoSuggestion" as const,
@@ -724,7 +722,7 @@ export async function getUserActivity({
       createdAt: row.createdAt,
       videoId: row.videoId,
       videoTitle: row.videoTitle,
-      _ts: getTime(row.createdAt),
+      sortTs: getTime(row.createdAt),
     })),
     ...siuSetsData.map((row) => ({
       type: "siuSet" as const,
@@ -732,15 +730,15 @@ export async function getUserActivity({
       createdAt: row.createdAt,
       siuId: row.siuId,
       name: row.name,
-      _ts: getTime(row.createdAt),
+      sortTs: getTime(row.createdAt),
     })),
   ]
 
   // Sort by timestamp descending (newest first)
-  allItems.sort((a, b) => b._ts - a._ts)
+  allItems.sort((a, b) => b.sortTs - a.sortTs)
 
-  // Remove the _ts field before returning
-  const sortedItems = allItems.map(({ _ts, ...item }) => item)
+  // Remove the sortTs field before returning
+  const sortedItems = allItems.map(({ sortTs, ...item }) => item)
 
   const hasMore = sortedItems.length > limit
   const items = sortedItems.slice(0, limit)
@@ -1164,7 +1162,7 @@ export async function getUserVideos({
 
   // The isNotNull filter guarantees playbackId, but the select type stays
   // nullable — flatMap narrows without an assertion
-  const allItems: (UserVideoItem & { _ts: number })[] = [
+  const allItems: (UserVideoItem & { sortTs: number })[] = [
     ...postsData.flatMap((row) =>
       row.playbackId
         ? [
@@ -1174,7 +1172,7 @@ export async function getUserVideos({
               createdAt: row.createdAt,
               playbackId: row.playbackId,
               title: row.title,
-              _ts: getTime(row.createdAt),
+              sortTs: getTime(row.createdAt),
             },
           ]
         : [],
@@ -1188,7 +1186,7 @@ export async function getUserVideos({
               createdAt: row.createdAt,
               playbackId: row.playbackId,
               title: row.name,
-              _ts: getTime(row.createdAt),
+              sortTs: getTime(row.createdAt),
             },
           ]
         : [],
@@ -1202,7 +1200,7 @@ export async function getUserVideos({
               createdAt: row.createdAt,
               playbackId: row.playbackId,
               title: row.setName,
-              _ts: getTime(row.createdAt),
+              sortTs: getTime(row.createdAt),
             },
           ]
         : [],
@@ -1216,7 +1214,7 @@ export async function getUserVideos({
               createdAt: row.createdAt,
               playbackId: row.playbackId,
               title: row.name,
-              _ts: getTime(row.createdAt),
+              sortTs: getTime(row.createdAt),
             },
           ]
         : [],
@@ -1230,7 +1228,7 @@ export async function getUserVideos({
               createdAt: row.createdAt,
               playbackId: row.playbackId,
               title: row.name,
-              _ts: getTime(row.createdAt),
+              sortTs: getTime(row.createdAt),
             },
           ]
         : [],
@@ -1245,15 +1243,15 @@ export async function getUserVideos({
               playbackId: row.playbackId,
               title: row.trickName,
               trickId: row.trickId,
-              _ts: getTime(row.createdAt),
+              sortTs: getTime(row.createdAt),
             },
           ]
         : [],
     ),
   ]
 
-  allItems.sort((a, b) => b._ts - a._ts)
-  const sortedItems = allItems.map(({ _ts, ...item }) => item)
+  allItems.sort((a, b) => b.sortTs - a.sortTs)
+  const sortedItems = allItems.map(({ sortTs, ...item }) => item)
 
   const hasMore = sortedItems.length > limit
   const items = sortedItems.slice(0, limit)

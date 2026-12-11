@@ -1,3 +1,4 @@
+import { describe, expect, it } from "bun:test"
 import { type StateValue, transition } from "xstate"
 
 import {
@@ -7,7 +8,8 @@ import {
   type TournamentEvent,
   tournamentMachine,
 } from "./machine"
-import { type TournamentState } from "./types"
+
+import type { TournamentState } from "./types"
 
 // ---------------------------------------------------------------------------
 // Helpers

@@ -87,12 +87,12 @@ function RouteComponent() {
                 </div>
               </TrayContent>
             </Tray>
-            {latestSet ? (
+            {round && latestSet ? (
               canBackUp ? (
                 <Button asChild>
                   <Link
                     to="/games/bius/$biuId/upload"
-                    params={{ biuId: round!.id }}
+                    params={{ biuId: round.id }}
                   >
                     upload
                   </Link>
@@ -114,7 +114,7 @@ function RouteComponent() {
                     authGate(() =>
                       navigate({
                         to: "/games/bius/$biuId/upload",
-                        params: { biuId: round!.id },
+                        params: { biuId: round.id },
                       }),
                     )
                   }

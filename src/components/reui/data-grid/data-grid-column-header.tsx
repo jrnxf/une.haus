@@ -1,6 +1,5 @@
 "use client"
 
-import { type Column } from "@tanstack/react-table"
 import {
   ArrowDownIcon,
   ArrowUpIcon,
@@ -30,6 +29,8 @@ import {
   DropdownMenuTrigger,
 } from "~/components/ui/dropdown-menu"
 import { cn } from "~/lib/utils"
+
+import type { Column } from "@tanstack/react-table"
 
 interface DataGridColumnHeaderProps<
   TData,
@@ -265,7 +266,6 @@ function DataGridColumnHeaderInner<TData, TValue>({
     }
 
     return items
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     filter,
     canSort,
@@ -282,7 +282,8 @@ function DataGridColumnHeaderInner<TData, TValue>({
     table,
     columnIndex,
     columnOrder,
-    columnVisibilityKey, // Needed to update checkbox states when visibility changes
+    // oxlint-disable-next-line react/memo-dependencies -- refreshes the checkbox states when visibility changes
+    columnVisibilityKey,
   ])
 
   if (hasControls) {

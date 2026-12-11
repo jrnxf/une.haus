@@ -15,8 +15,9 @@ import {
   resetGameState,
   spawnDoubleJumpPuff,
 } from "./helpers"
-import { type GameState } from "./types"
 import { updateGameState } from "./update"
+
+import type { GameState } from "./types"
 
 // Fixed distance from the bottom of the canvas to the ground line.
 // Height changes add/remove sky above; the ground stays anchored.
@@ -130,11 +131,13 @@ export function UnicycleGame({
       if (!ctx) return
 
       // Bootstrap the first frame
+      // oxlint-disable-next-line react/immutability -- animation loop re-schedules itself by name; the ref mutation is intended
       if (lastTimeRef.current === 0) lastTimeRef.current = timestamp
 
       // Clamp elapsed to avoid spiral of death after tab-away
       const elapsed = Math.min(timestamp - lastTimeRef.current, FIXED_DT * 4)
       lastTimeRef.current = timestamp
+      // oxlint-disable-next-line react/immutability -- animation loop re-schedules itself by name; the ref mutation is intended
       accumRef.current += elapsed
 
       const gs = stateRef.current
@@ -161,11 +164,13 @@ export function UnicycleGame({
         const tmp = document.createElement("canvas")
         tmp.width = 1
         tmp.height = 1
-        const tmpCtx = tmp.getContext("2d")!
-        tmpCtx.fillStyle = colors.fg
-        tmpCtx.fillRect(0, 0, 1, 1)
-        const [r, g, b] = tmpCtx.getImageData(0, 0, 1, 1).data
-        colors.muted = `rgba(${r},${g},${b},0.3)`
+        const tmpCtx = tmp.getContext("2d")
+        if (tmpCtx) {
+          tmpCtx.fillStyle = colors.fg
+          tmpCtx.fillRect(0, 0, 1, 1)
+          const [r, g, b] = tmpCtx.getImageData(0, 0, 1, 1).data
+          colors.muted = `rgba(${r},${g},${b},0.3)`
+        }
       }
       const { fg, bg, muted } = colors
 
@@ -174,8 +179,10 @@ export function UnicycleGame({
 
       drawFrame(ctx, gs, w, h, baseGroundY, fg, bg, muted)
 
+      // oxlint-disable-next-line react/immutability -- animation loop re-schedules itself by name
       animRef.current = requestAnimationFrame(gameLoop)
     },
+    // oxlint-disable-next-line react/memo-dependencies -- gameLoop references itself, so it cannot list itself as a dependency
     [syncDeadState],
   )
 

@@ -3,10 +3,11 @@ import { assign, setup, transition } from "xstate"
 import { decodeWinners, encodeWinners } from "~/lib/tourney/bracket"
 import { applyWinners, generateBracket } from "~/lib/tourney/bracket-logic"
 import { MIN_QUALIFIED_RIDERS } from "~/lib/tourney/constants"
-import {
-  type PrelimStatus,
-  type TournamentPhase,
-  type TournamentState,
+
+import type {
+  PrelimStatus,
+  TournamentPhase,
+  TournamentState,
 } from "~/lib/tourney/types"
 
 // ---------------------------------------------------------------------------
@@ -328,7 +329,8 @@ export const tournamentMachine = setup({
             "prelim.markDone": {
               guard: "hasCurrentRider",
               actions: assign(({ context }) => {
-                const idx = context.currentRiderIndex!
+                const idx = context.currentRiderIndex
+                if (idx === null) return {}
                 const newStatuses = {
                   ...context.prelimStatuses,
                   [idx]: "done" as const,
@@ -349,7 +351,8 @@ export const tournamentMachine = setup({
             "prelim.markDQ": {
               guard: "hasCurrentRider",
               actions: assign(({ context }) => {
-                const idx = context.currentRiderIndex!
+                const idx = context.currentRiderIndex
+                if (idx === null) return {}
                 const newStatuses = {
                   ...context.prelimStatuses,
                   [idx]: "dq" as const,
