@@ -19,6 +19,10 @@ export const createCloudflareImagesDirectUploadServerFn = createServerFn({
 
   return await client.images.v2.directUploads.create({
     account_id: env.CLOUDFLARE_ACCOUNT_ID,
+    // The Images library is shared with another project. Any bulk delete
+    // or cleanup must filter by creator "une.haus" so it never touches
+    // that project's images.
+    creator: "une.haus",
   })
 })
 

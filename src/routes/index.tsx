@@ -15,7 +15,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "~/components/ui/avatar"
 import { buttonVariants } from "~/components/ui/button"
 import { useAskThread } from "~/lib/ask/thread-context"
 import { home } from "~/lib/home"
-import { getMuxPoster } from "~/lib/mux/poster"
+import { getMuxPosterSrcSet, getOptimizedMuxPoster } from "~/lib/mux/poster"
 import { SITE_NAME, SITE_URL, seo } from "~/lib/seo"
 import { useSessionUser } from "~/lib/session/hooks"
 import { cn } from "~/lib/utils"
@@ -185,13 +185,25 @@ function HeroLink({ hero, children }: { hero: HomeHero; children: ReactNode }) {
   }
 }
 
+const HERO_WIDTHS = [480, 640, 960, 1280]
+
 function HeroPanel({ hero }: { hero: HomeHero }) {
   const copy = heroCopy(hero)
 
   return (
     <HeroLink hero={hero}>
       <img
-        src={getMuxPoster({ playbackId: hero.playbackId, width: 1280 })}
+        src={getOptimizedMuxPoster({
+          playbackId: hero.playbackId,
+          width: 1280,
+        })}
+        srcSet={getMuxPosterSrcSet({
+          playbackId: hero.playbackId,
+          widths: HERO_WIDTHS,
+        })}
+        // Full width below lg, then 7 of 12 columns of a max-w-6xl board:
+        // never wider than about 640px.
+        sizes="(min-width: 1024px) 640px, calc(100vw - 2rem)"
         alt=""
         className="absolute inset-0 size-full object-cover transition-transform duration-500 ease-out group-hover:scale-103"
       />

@@ -134,6 +134,7 @@ function Tab({
   exact = false,
   keepSearch = false,
   count = 0,
+  active,
   children,
 }: {
   to: string
@@ -144,12 +145,14 @@ function Tab({
   keepSearch?: boolean
   // A count chip after the label. It hides at zero.
   count?: number
+  // Overrides the active state that comes from the path.
+  active?: boolean
   children: ReactNode
 }) {
   const pathname = useLocation({ select: (l) => l.pathname })
-  const isActive = exact
-    ? pathname.replace(/(.)\/$/, "$1") === to
-    : pathname.startsWith(to)
+  const isActive =
+    active ??
+    (exact ? pathname.replace(/(.)\/$/, "$1") === to : pathname.startsWith(to))
 
   return (
     <Link

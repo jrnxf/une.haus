@@ -9,6 +9,7 @@ import {
   PowerIcon,
   ScrollText,
   Send,
+  SettingsIcon,
   SunIcon,
   TerminalIcon,
 } from "lucide-react"
@@ -57,6 +58,19 @@ function SourceMenuItem() {
             </span>
           )}
         </a>
+      }
+    />
+  )
+}
+
+function SettingsMenuItem() {
+  return (
+    <DropdownMenuItem
+      render={
+        <Link to="/settings">
+          <SettingsIcon className="size-3.5" />
+          settings
+        </Link>
       }
     />
   )
@@ -136,6 +150,7 @@ export function AuthedUserMenuItems({
       </DropdownMenuGroup>
       <DropdownMenuSeparator />
       <ThemeSubmenu />
+      <SettingsMenuItem />
       <DropdownMenuSeparator />
       <DropdownMenuItem onClick={() => logout({})}>
         <LogOut className="size-3.5" />
@@ -169,6 +184,7 @@ export function UnauthedUserMenuItems() {
       </DropdownMenuGroup>
       <DropdownMenuSeparator />
       <ThemeSubmenu />
+      <SettingsMenuItem />
       <DropdownMenuSeparator />
       <DropdownMenuItem
         render={
