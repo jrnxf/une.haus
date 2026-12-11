@@ -1,6 +1,6 @@
 import { z } from "zod"
 
-import { TRICK_RELATIONSHIP_TYPES } from "~/db/schema"
+import { TRICK_RELATIONSHIP_TYPES } from "~/db/enums"
 
 // Modifier schemas
 export const createModifierSchema = z.object({

@@ -1,6 +1,6 @@
 // The linear-style list view of /posts (a labs feature, see /settings).
 
-import { POST_TAGS } from "~/db/schema"
+import { POST_TAGS } from "~/db/enums"
 import { type ListConfig } from "~/lib/list-view/engine"
 import { monthOf } from "~/lib/list-view/month"
 import { type allPostsServerFn } from "~/lib/posts/fns"
