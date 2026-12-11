@@ -1,7 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Link } from "@tanstack/react-router"
 import { useForm } from "react-hook-form"
-import { type z } from "zod"
 
 import { SetUploadForm } from "~/components/forms/games/set-upload-form"
 import { ButtonGroup } from "~/components/ui/button-group"
@@ -22,6 +21,8 @@ import {
   useCreateFirstSet,
   useUpdateSet,
 } from "~/lib/games/bius/hooks"
+
+import type { z } from "zod"
 
 import type { ServerFnReturn } from "~/lib/types"
 

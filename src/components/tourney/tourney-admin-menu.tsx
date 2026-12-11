@@ -1,6 +1,5 @@
 import { Link } from "@tanstack/react-router"
 import { EllipsisVerticalIcon } from "lucide-react"
-import { type ReactNode } from "react"
 
 import { confirm } from "~/components/confirm-dialog-handle"
 import { Button } from "~/components/ui/button"
@@ -15,6 +14,8 @@ import {
   DropdownMenuTrigger,
 } from "~/components/ui/dropdown-menu"
 import { useDeleteTournament } from "~/lib/tourney/hooks"
+
+import type { ReactNode } from "react"
 
 type GoToItem = {
   label: string

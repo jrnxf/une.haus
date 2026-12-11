@@ -1,4 +1,4 @@
-import { type UserVideoItem } from "~/lib/users/fns"
+import type { UserVideoItem } from "~/lib/users/fns"
 
 /** Label and destination for the entity a user video belongs to */
 export function getVideoSource(item: UserVideoItem): {

@@ -8,7 +8,6 @@ import { PageHeader } from "~/components/page-header"
 import { SectionDivider } from "~/components/ui/section-divider"
 import { UserChip } from "~/components/user-chip"
 import { VideoPlayer } from "~/components/video-player"
-import { type UserDiscipline } from "~/db/enums"
 import { invariant } from "~/lib/invariant"
 import { messages } from "~/lib/messages"
 import { useCreateMessage } from "~/lib/messages/hooks"
@@ -20,6 +19,8 @@ import { session } from "~/lib/session/index"
 import { utv } from "~/lib/utv/core"
 import { DetailActionsMenu } from "~/views/detail-actions-menu"
 import { MessagesView } from "~/views/messages"
+
+import type { UserDiscipline } from "~/db/enums"
 
 const pathParametersSchema = z.object({
   videoId: z.coerce.number(),

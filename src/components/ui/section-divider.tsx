@@ -1,6 +1,6 @@
-import { type ReactNode } from "react"
-
 import { Separator } from "~/components/ui/separator"
+
+import type { ReactNode } from "react"
 
 export function SectionDivider({ children }: { children: ReactNode }) {
   return (

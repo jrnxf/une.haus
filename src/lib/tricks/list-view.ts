@@ -1,7 +1,7 @@
 // The linear-style list view of /tricks (a labs feature, see /settings).
 
-import { type ListConfig } from "~/lib/list-view/engine"
-import { type Trick } from "~/lib/tricks/types"
+import type { ListConfig } from "~/lib/list-view/engine"
+import type { Trick } from "~/lib/tricks/types"
 
 // The order of the trick list today: names that start with a letter first,
 // then names that start with a number, by that number.

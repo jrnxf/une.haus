@@ -1,9 +1,10 @@
 "use client"
 
-import { type RowData, type Table } from "@tanstack/react-table"
 import { createContext, type ReactNode, useContext } from "react"
 
 import { cn } from "~/lib/utils"
+
+import type { RowData, Table } from "@tanstack/react-table"
 
 declare module "@tanstack/react-table" {
   interface ColumnMeta<TData extends RowData, TValue> {

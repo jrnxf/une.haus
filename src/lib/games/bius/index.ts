@@ -17,7 +17,8 @@ import {
   startRoundSchema,
   updateSetSchema,
 } from "./schemas"
-import { type ServerFnData } from "~/lib/types"
+
+import type { ServerFnData } from "~/lib/types"
 
 export const bius = {
   rounds: {

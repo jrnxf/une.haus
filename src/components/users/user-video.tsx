@@ -11,8 +11,9 @@ import { Dialog, DialogContent, DialogTitle } from "~/components/ui/dialog"
 import { RelativeTimeCard } from "~/components/ui/relative-time-card"
 import { VideoPlayer, VideoPreload } from "~/components/video-player"
 import { getMuxPoster } from "~/lib/mux/poster"
-import { type UserVideoItem } from "~/lib/users"
 import { getVideoSource } from "~/lib/users/video-source"
+
+import type { UserVideoItem } from "~/lib/users"
 
 // One video in a rider's video gallery: a poster that opens the player, and
 // a link to where the video lives.

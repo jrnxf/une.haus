@@ -1,6 +1,5 @@
 import { useNavigate } from "@tanstack/react-router"
 import pluralize from "pluralize"
-import { type ReactNode } from "react"
 
 import { RiuSubmissionCard } from "./riu-submission-card"
 import { SetCard } from "./set-card"
@@ -11,9 +10,12 @@ import {
   AccordionTrigger,
 } from "~/components/ui/accordion"
 import { Metaline } from "~/components/ui/metaline"
-import { type RankedRider } from "~/lib/games"
-import { type RiderScore } from "~/lib/games/rius/ranking"
 import { cn } from "~/lib/utils"
+
+import type { ReactNode } from "react"
+
+import type { RankedRider } from "~/lib/games"
+import type { RiderScore } from "~/lib/games/rius/ranking"
 
 type SetData = {
   id: number

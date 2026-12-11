@@ -1,7 +1,8 @@
 import { queryOptions } from "@tanstack/react-query"
 
-import { type InsightsInput } from "~/lib/insights/schemas"
 import { getTrafficServerFn } from "~/lib/traffic/fns"
+
+import type { InsightsInput } from "~/lib/insights/schemas"
 
 export const traffic = {
   get: {

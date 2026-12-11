@@ -1,6 +1,5 @@
 "use client"
 
-import { type Column } from "@tanstack/react-table"
 import {
   ArrowDownIcon,
   ArrowUpIcon,
@@ -30,6 +29,8 @@ import {
   DropdownMenuTrigger,
 } from "~/components/ui/dropdown-menu"
 import { cn } from "~/lib/utils"
+
+import type { Column } from "@tanstack/react-table"
 
 interface DataGridColumnHeaderProps<
   TData,

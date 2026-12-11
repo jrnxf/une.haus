@@ -2,7 +2,8 @@ import { type ReactNode, useMemo } from "react"
 
 import { ListBody } from "~/components/list-view/list-view"
 import { useListView } from "~/hooks/use-list-view"
-import { type ListConfig, type ListViewSearch } from "~/lib/list-view/engine"
+
+import type { ListConfig, ListViewSearch } from "~/lib/list-view/engine"
 
 type Round = { id: number }
 

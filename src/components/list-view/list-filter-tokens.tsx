@@ -14,7 +14,6 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "~/components/ui/popover"
-import { type ListViewApi } from "~/hooks/use-list-view"
 import {
   filterSummary,
   type ListField,
@@ -23,6 +22,8 @@ import {
   opLabel,
 } from "~/lib/list-view/engine"
 import { cn } from "~/lib/utils"
+
+import type { ListViewApi } from "~/hooks/use-list-view"
 
 // One token per active filter, under the header: field, operator menu,
 // values popover and a remove button.

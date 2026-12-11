@@ -27,9 +27,10 @@ import {
 } from "~/components/ui/form"
 import { Input } from "~/components/ui/input"
 import { Textarea } from "~/components/ui/textarea"
-import { type TrickSuggestionDiff } from "~/db/schema"
 import { session } from "~/lib/session"
 import { tricks } from "~/lib/tricks"
+
+import type { TrickSuggestionDiff } from "~/db/schema"
 
 export const Route = createFileRoute("/_authed/tricks/$trickId/suggest")({
   beforeLoad: async ({ context, params }) => {

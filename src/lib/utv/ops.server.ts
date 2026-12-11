@@ -2,7 +2,6 @@ import "@tanstack/react-start/server-only"
 import { and, asc, count, desc, eq, gt, like, lt, sql } from "drizzle-orm"
 
 import { db } from "~/db"
-import { type UserDiscipline } from "~/db/enums"
 import {
   muxVideos,
   type UtvVideoSuggestionDiff,
@@ -18,6 +17,7 @@ import { background } from "~/lib/execution-context"
 import { invariant } from "~/lib/invariant"
 import { createNotification } from "~/lib/notifications/helpers.server"
 
+import type { UserDiscipline } from "~/db/enums"
 import type {
   CreateUtvSuggestionArgs,
   ListUtvSuggestionsArgs,

@@ -24,11 +24,12 @@ import {
 import { Input } from "~/components/ui/input"
 import { Textarea } from "~/components/ui/textarea"
 import { USER_DISCIPLINES } from "~/db/enums"
-import { type UtvVideoSuggestionDiff } from "~/db/schema"
 import { invariant } from "~/lib/invariant"
 import { session } from "~/lib/session"
 import { users } from "~/lib/users"
 import { utv } from "~/lib/utv/core"
+
+import type { UtvVideoSuggestionDiff } from "~/db/schema"
 
 const pathParametersSchema = z.object({
   videoId: z.coerce.number(),

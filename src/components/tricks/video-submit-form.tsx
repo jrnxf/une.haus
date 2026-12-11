@@ -1,6 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Info } from "lucide-react"
-import { type ReactNode } from "react"
 import { Controller, useForm } from "react-hook-form"
 import { z } from "zod"
 
@@ -23,6 +22,8 @@ import {
   FormMessage,
 } from "~/components/ui/form"
 import { Textarea } from "~/components/ui/textarea"
+
+import type { ReactNode } from "react"
 
 const videoSubmitSchema = z.object({
   muxAssetId: z.string().min(1, "Please upload a video"),

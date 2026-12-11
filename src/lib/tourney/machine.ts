@@ -3,10 +3,11 @@ import { assign, setup, transition } from "xstate"
 import { decodeWinners, encodeWinners } from "~/lib/tourney/bracket"
 import { applyWinners, generateBracket } from "~/lib/tourney/bracket-logic"
 import { MIN_QUALIFIED_RIDERS } from "~/lib/tourney/constants"
-import {
-  type PrelimStatus,
-  type TournamentPhase,
-  type TournamentState,
+
+import type {
+  PrelimStatus,
+  TournamentPhase,
+  TournamentState,
 } from "~/lib/tourney/types"
 
 // ---------------------------------------------------------------------------

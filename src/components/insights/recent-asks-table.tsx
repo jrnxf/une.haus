@@ -2,8 +2,9 @@ import { MemberCell } from "~/components/insights/member-cell"
 import { Panel, PanelEmpty } from "~/components/insights/panel"
 import { Body, Head, Row, Table, Td, Th } from "~/components/insights/table"
 import { Badge } from "~/components/ui/badge"
-import { type AskError, type AskSource } from "~/lib/ask/schemas"
 import { formatMoment, formatUsd } from "~/lib/insights/format"
+
+import type { AskError, AskSource } from "~/lib/ask/schemas"
 
 type RecentAsk = {
   id: number

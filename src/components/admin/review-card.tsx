@@ -8,7 +8,8 @@ import { Card, CardContent } from "~/components/ui/card"
 import { Metaline } from "~/components/ui/metaline"
 import { RelativeTimeCard } from "~/components/ui/relative-time-card"
 import { Textarea } from "~/components/ui/textarea"
-import { type ReviewField, type ReviewKind } from "~/lib/admin/review"
+
+import type { ReviewField, ReviewKind } from "~/lib/admin/review"
 
 /** Approve or reject, with a note that goes to the rider who sent the item. */
 export type ReviewDecision = {

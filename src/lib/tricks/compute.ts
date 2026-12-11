@@ -1,9 +1,4 @@
-import {
-  type NeighborLink,
-  type Trick,
-  type TrickModifiers,
-  type TricksData,
-} from "./types"
+import type { NeighborLink, Trick, TrickModifiers, TricksData } from "./types"
 
 // Element display order (most common/important first)
 const ELEMENT_ORDER = [

@@ -4,10 +4,11 @@ import { useState } from "react"
 import { BaseMessageForm } from "~/components/forms/message"
 import { Button } from "~/components/ui/button"
 import { SectionDivider } from "~/components/ui/section-divider"
-import { type messages } from "~/lib/messages"
-import { type MessageParent } from "~/lib/messages/schemas"
-import { type ServerFnReturn } from "~/lib/types"
 import { MessageGroupList } from "~/views/message-group-list"
+
+import type { messages } from "~/lib/messages"
+import type { MessageParent } from "~/lib/messages/schemas"
+import type { ServerFnReturn } from "~/lib/types"
 
 type MessageType = ServerFnReturn<typeof messages.list.fn>["messages"][number]
 

@@ -15,10 +15,11 @@ import {
 } from "~/components/ui/sortable"
 import { tourney } from "~/lib/tourney"
 import { useAdvancePhase, useRankingAction } from "~/lib/tourney/hooks"
-import { type TournamentRider } from "~/lib/tourney/types"
 import { AdminPresence } from "~/lib/tourney/use-admin-presence"
 import { users as usersApi } from "~/lib/users"
 import { cn } from "~/lib/utils"
+
+import type { TournamentRider } from "~/lib/tourney/types"
 
 export const Route = createFileRoute("/_authed/tourney/$code/ranking")({
   component: RouteComponent,

@@ -44,11 +44,12 @@ import { useAuthGate } from "~/hooks/use-auth-gate"
 import { messageTypeFor } from "~/lib/engagement/manifest"
 import { stripMentionTokens } from "~/lib/mentions/parse"
 import { messages } from "~/lib/messages"
-import { type MessageParent } from "~/lib/messages/schemas"
 import { useLikeUnlikeRecord } from "~/lib/reactions/hooks"
-import { type ServerFnReturn } from "~/lib/types"
 import { useUserMap } from "~/lib/users/use-user-map"
 import { cn } from "~/lib/utils"
+
+import type { MessageParent } from "~/lib/messages/schemas"
+import type { ServerFnReturn } from "~/lib/types"
 
 type Message = ServerFnReturn<typeof messages.list.fn>["messages"][number]
 

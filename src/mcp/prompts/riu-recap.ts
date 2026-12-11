@@ -3,9 +3,10 @@ import { alias } from "drizzle-orm/sqlite-core"
 import { z } from "zod"
 
 import { riuSets, riuSubmissions, rius, users } from "~/db/schema"
-import { type ToolDb } from "~/mcp/tools/define"
 
 import type { McpServer } from "@modelcontextprotocol/server"
+
+import type { ToolDb } from "~/mcp/tools/define"
 
 const submitters = alias(users, "submitters")
 

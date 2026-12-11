@@ -9,7 +9,8 @@ import {
 } from "lucide-react"
 
 import { StackItUpIcon } from "~/components/icons/stack-it-up-icon"
-import { type ActivityItem } from "~/lib/users"
+
+import type { ActivityItem } from "~/lib/users"
 
 function getDescriptionPreview(content?: string | null): string | undefined {
   const trimmed = content?.trim()

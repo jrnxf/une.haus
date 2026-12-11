@@ -5,16 +5,17 @@ import { db } from "~/db"
 import { tournaments } from "~/db/schema"
 import { invariant } from "~/lib/invariant"
 import { applyMachineEvent, type TournamentEvent } from "~/lib/tourney/machine"
-import {
-  type AdvancePhaseInput,
-  type BracketActionInput,
-  type CreateTournamentInput,
-  type DeleteTournamentInput,
-  type PrelimActionInput,
-  type RankingActionInput,
-  type UpdateTournamentInput,
+
+import type {
+  AdvancePhaseInput,
+  BracketActionInput,
+  CreateTournamentInput,
+  DeleteTournamentInput,
+  PrelimActionInput,
+  RankingActionInput,
+  UpdateTournamentInput,
 } from "~/lib/tourney/schemas"
-import { type TournamentPhase, type TournamentState } from "~/lib/tourney/types"
+import type { TournamentPhase, TournamentState } from "~/lib/tourney/types"
 
 type AuthenticatedContext = {
   user: {

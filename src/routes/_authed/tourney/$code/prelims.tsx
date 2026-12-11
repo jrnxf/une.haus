@@ -27,14 +27,15 @@ import {
   usePrelimAction,
   useSyncedTimer,
 } from "~/lib/tourney/hooks"
-import {
-  type PrelimStatus,
-  type TournamentRider,
-  type TournamentState,
-} from "~/lib/tourney/types"
 import { AdminPresence } from "~/lib/tourney/use-admin-presence"
 import { users as usersApi } from "~/lib/users"
 import { cn } from "~/lib/utils"
+
+import type {
+  PrelimStatus,
+  TournamentRider,
+  TournamentState,
+} from "~/lib/tourney/types"
 
 export const Route = createFileRoute("/_authed/tourney/$code/prelims")({
   component: RouteComponent,

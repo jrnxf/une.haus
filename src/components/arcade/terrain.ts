@@ -12,12 +12,8 @@ import {
   TRAMPOLINE_W,
 } from "./constants"
 import { randomBetween, randomInt } from "./helpers"
-import {
-  type RampSpike,
-  type StairRun,
-  type StairSegment,
-  type TerrainPiece,
-} from "./types"
+
+import type { RampSpike, StairRun, StairSegment, TerrainPiece } from "./types"
 
 // --- Stair Run ---
 

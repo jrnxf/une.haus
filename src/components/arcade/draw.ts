@@ -15,15 +15,16 @@ import {
 } from "./constants"
 import { computeLean, randomBetween } from "./helpers"
 import { getSurfaceY } from "./terrain"
-import {
-  type Cloud,
-  type CollectibleLetter,
-  type DustParticle,
-  type GameState,
-  type LightningBolt,
-  type SpeedLine,
-  type TerrainPiece,
-  type Ufo,
+
+import type {
+  Cloud,
+  CollectibleLetter,
+  DustParticle,
+  GameState,
+  LightningBolt,
+  SpeedLine,
+  TerrainPiece,
+  Ufo,
 } from "./types"
 
 // --- Unicyclist ---

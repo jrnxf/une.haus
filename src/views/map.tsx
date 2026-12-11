@@ -1,5 +1,6 @@
 import { UserGlobe } from "~/components/user-globe"
-import { type UsersWithLocationsData } from "~/lib/users"
+
+import type { UsersWithLocationsData } from "~/lib/users"
 
 type MapViewProps = {
   users: UsersWithLocationsData

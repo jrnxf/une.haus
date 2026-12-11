@@ -6,12 +6,8 @@ import {
   LETTER_WORD,
   WHEEL_R,
 } from "./constants"
-import {
-  type Cloud,
-  type DustParticle,
-  type GameState,
-  type LightningBolt,
-} from "./types"
+
+import type { Cloud, DustParticle, GameState, LightningBolt } from "./types"
 
 // --- Random ---
 

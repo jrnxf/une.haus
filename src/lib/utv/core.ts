@@ -1,6 +1,5 @@
 import { infiniteQueryOptions, queryOptions } from "@tanstack/react-query"
 
-import { type ServerFnData } from "~/lib/types"
 import {
   addUtvClapsServerFn,
   adminUpdateUtvVideoServerFn,
@@ -25,6 +24,8 @@ import {
   listUtvVideosSchema,
   reviewUtvSuggestionSchema,
 } from "~/lib/utv/schemas"
+
+import type { ServerFnData } from "~/lib/types"
 
 export const utv = {
   all: {

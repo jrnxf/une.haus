@@ -1,7 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Link } from "@tanstack/react-router"
 import { useForm } from "react-hook-form"
-import { type z } from "zod"
 
 import { SetUploadForm } from "~/components/forms/games/set-upload-form"
 import { MentionTextarea } from "~/components/input/mention-textarea"
@@ -24,7 +23,10 @@ import {
   useCreateSubmission,
   useUpdateSet,
 } from "~/lib/games/rius/hooks"
-import { type ServerFnReturn } from "~/lib/types"
+
+import type { z } from "zod"
+
+import type { ServerFnReturn } from "~/lib/types"
 
 export function CreateRiuSetForm() {
   const createSet = useCreateSet()

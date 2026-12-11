@@ -45,7 +45,8 @@ import {
   getStandaloneRailY,
   getSurfaceY,
 } from "./terrain"
-import { type GameState } from "./types"
+
+import type { GameState } from "./types"
 
 // ============================================================
 // Sub-update: Dust Particles (always runs)

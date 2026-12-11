@@ -1,6 +1,5 @@
 import { useRender } from "@base-ui/react/use-render"
 import { ChevronDownIcon } from "lucide-react"
-import { type ReactElement, type ReactNode } from "react"
 
 import { ListDisplayButton } from "~/components/list-view/list-display-menu"
 import { ListFilterButton } from "~/components/list-view/list-filter-menu"
@@ -21,8 +20,11 @@ import {
   EmptyTitle,
 } from "~/components/ui/empty"
 import { type ListViewApi, useFilterHotkey } from "~/hooks/use-list-view"
-import { type ListGroup } from "~/lib/list-view/engine"
 import { cn } from "~/lib/utils"
+
+import type { ReactElement, ReactNode } from "react"
+
+import type { ListGroup } from "~/lib/list-view/engine"
 
 // The saved views as small tabs. A list with one view shows none.
 function ListViewTabs<T>({ api }: { api: ListViewApi<T> }) {

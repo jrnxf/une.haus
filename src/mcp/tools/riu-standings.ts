@@ -3,7 +3,8 @@ import { z } from "zod"
 
 import { riuSets, riuSubmissions, rius, users } from "~/db/schema"
 import { calculateRiderRankings } from "~/lib/games/rius/ranking"
-import { type ToolDb } from "~/mcp/tools/define"
+
+import type { ToolDb } from "~/mcp/tools/define"
 
 // RIU scoring, the same as the round pages on the site (rius/ranking.ts):
 // each set and each submission is 1 point. A tie goes to the rider with sets,

@@ -1,6 +1,6 @@
-import { type ReactNode } from "react"
-
 import { cn } from "~/lib/utils"
+
+import type { ReactNode } from "react"
 
 // A dense table in the style of the /metrics top users grid: a tinted
 // header row, a border under each row and right-aligned numbers.

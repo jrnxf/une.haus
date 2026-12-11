@@ -2,7 +2,6 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { useSuspenseQuery } from "@tanstack/react-query"
 import { Link } from "@tanstack/react-router"
 import { useForm } from "react-hook-form"
-import { type z } from "zod"
 
 import { SetUploadForm } from "~/components/forms/games/set-upload-form"
 import { TrickLine } from "~/components/games/sius/trick-line"
@@ -27,6 +26,8 @@ import {
   useUpdateSet,
 } from "~/lib/games/sius/hooks"
 import { invariant } from "~/lib/invariant"
+
+import type { z } from "zod"
 
 import type { ServerFnReturn } from "~/lib/types"
 

@@ -2,7 +2,8 @@ import { useQueryClient } from "@tanstack/react-query"
 import { useEffect, useRef, useState } from "react"
 
 import { tourney } from "~/lib/tourney"
-import { type TournamentState } from "~/lib/tourney/types"
+
+import type { TournamentState } from "~/lib/tourney/types"
 
 const ADMIN_TIMEOUT_MS = 15_000
 

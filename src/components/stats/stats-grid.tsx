@@ -12,7 +12,8 @@ import { ActivityChart } from "~/components/stats/activity-chart"
 import { DisciplineChart } from "~/components/stats/discipline-chart"
 import { StatCard } from "~/components/stats/stat-card"
 import { TopContributors } from "~/components/stats/top-contributors"
-import { type getStatsServerFn } from "~/lib/stats/fns"
+
+import type { getStatsServerFn } from "~/lib/stats/fns"
 
 type StatsGridProps = {
   data: Awaited<ReturnType<typeof getStatsServerFn>>
