@@ -1,14 +1,13 @@
 // Value lists for enum columns. They live apart from schema.ts so client
 // code can import them without pulling drizzle-orm and every table into
-// the browser bundle. schema.ts re-exports them for server code.
+// the browser bundle. schema.ts imports them for its columns. Import them
+// from here, not from schema.ts.
 
 export const TRICK_SUBMISSION_STATUSES = [
   "pending",
   "approved",
   "rejected",
 ] as const
-
-// enums
 
 export const SIU_STATUSES = ["active", "archived"] as const
 

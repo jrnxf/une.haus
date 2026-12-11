@@ -1401,8 +1401,6 @@ export type SelectLocation = typeof userLocations.$inferSelect
 export type SelectPost = typeof posts.$inferSelect
 export type SelectUser = typeof users.$inferSelect
 
-// Trick Enums
-
 // Trick Modifiers (global, apply to any trick)
 export const trickModifiers = sqliteTable("trick_modifiers", {
   id: integer("id").primaryKey({ autoIncrement: true }),
