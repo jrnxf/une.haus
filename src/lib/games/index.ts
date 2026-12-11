@@ -14,6 +14,7 @@ import {
   listActiveRiusServerFn,
   listArchivedRiuRoundsServerFn,
   listArchivedRiusServerFn,
+  listArchivedRiuSummariesServerFn,
   listUpcomingRiuRosterServerFn,
   updateRiuSetServerFn,
 } from "~/lib/games/rius/fns"
@@ -66,6 +67,17 @@ export const games = {
           return queryOptions({
             queryKey: ["games.rius.archived.list"],
             queryFn: listArchivedRiusServerFn,
+          })
+        },
+      },
+      // Every archived round with counts and its winner, for the archive
+      // list of the linear-style view (labs).
+      summaries: {
+        fn: listArchivedRiuSummariesServerFn,
+        queryOptions: () => {
+          return queryOptions({
+            queryKey: ["games.rius.archived.summaries"],
+            queryFn: listArchivedRiuSummariesServerFn,
           })
         },
       },

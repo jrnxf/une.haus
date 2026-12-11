@@ -2,6 +2,7 @@ import { useSuspenseQuery } from "@tanstack/react-query"
 import { createFileRoute, Link } from "@tanstack/react-router"
 import pluralize from "pluralize"
 
+import { SiuTabs } from "~/components/games/sius/siu-tabs"
 import { Button } from "~/components/ui/button"
 import { Metaline } from "~/components/ui/metaline"
 import {
@@ -10,6 +11,7 @@ import {
   TooltipTrigger,
 } from "~/components/ui/tooltip"
 import { games } from "~/lib/games"
+import { useLab } from "~/lib/labs/hooks"
 
 const formatDate = (date: Date | string) => {
   const d = typeof date === "string" ? new Date(date) : date
@@ -66,13 +68,17 @@ function RouteComponent() {
   const { data: activeRounds } = useSuspenseQuery(
     games.sius.rounds.active.queryOptions(),
   )
-  const { data: archivedRounds } = useSuspenseQuery(
+  const { data: allArchivedRounds } = useSuspenseQuery(
     games.sius.rounds.archived.list.queryOptions(),
   )
+  // The linear-style view (labs) shows the archive in its own tab.
+  const linear = useLab("linear-filters")
+  const archivedRounds = linear ? [] : allArchivedRounds
 
   return (
     <div className="@container mx-auto w-full max-w-4xl p-4">
       <div className="flex flex-col gap-4">
+        {linear && <SiuTabs />}
         <section className="flex flex-col gap-2">
           {archivedRounds.length > 0 && <SectionLabel>active</SectionLabel>}
           <div className="flex flex-col gap-4">

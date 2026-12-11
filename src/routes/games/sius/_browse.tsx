@@ -12,6 +12,7 @@ import { InfoIcon, ShieldIcon } from "lucide-react"
 import { confirm } from "~/components/confirm-dialog-handle"
 import { ContentHeaderRow } from "~/components/content-header-row"
 import { ArchiveVoteButton } from "~/components/games/sius/archive-vote-button"
+import { SiuTabs } from "~/components/games/sius/siu-tabs"
 import { Tray, TrayContent, TrayTitle, TrayTrigger } from "~/components/tray"
 import { Button } from "~/components/ui/button"
 import {
@@ -28,6 +29,7 @@ import {
 import { useAuthGate } from "~/hooks/use-auth-gate"
 import { games } from "~/lib/games"
 import { useArchiveRound, useStartRound } from "~/lib/games/sius/hooks"
+import { useLab } from "~/lib/labs/hooks"
 import { useIsAdmin } from "~/lib/session/hooks"
 
 const maxActiveRounds = 3
@@ -53,6 +55,7 @@ function RouteComponent() {
   const { sessionUser, authGate } = useAuthGate()
   const navigate = useNavigate()
   const pathname = useLocation({ select: (l) => l.pathname })
+  const linear = useLab("linear-filters")
   const params = useParams({ strict: false }) as { roundId?: number }
   const selectedRoundId = params.roundId
   const isArchived = pathname.startsWith("/games/sius/archived")
@@ -76,6 +79,7 @@ function RouteComponent() {
     <div className="mx-auto w-full max-w-3xl p-4">
       <ContentHeaderRow
         className="max-w-none pb-4"
+        left={linear ? <SiuTabs /> : null}
         right={
           <div className="flex items-center gap-2">
             {isActive && selectedRound && (

@@ -24,9 +24,12 @@ import { PageHeader } from "~/components/page-header"
 import { DataGrid } from "~/components/reui/data-grid/data-grid"
 import { DataGridColumnHeader } from "~/components/reui/data-grid/data-grid-column-header"
 import { VirtualizedDataGridTable } from "~/components/reui/data-grid/virtualized-data-grid-table"
+import { TricksListView } from "~/components/tricks/tricks-list-view"
 import { Badge } from "~/components/ui/badge"
 import { Button } from "~/components/ui/button"
 import { normalizeMultiOperator } from "~/hooks/use-filtered-list"
+import { useLab } from "~/lib/labs/hooks"
+import { listViewSearchSchema } from "~/lib/list-view/engine"
 import { commaArrayOf } from "~/lib/schema-utils"
 import { seo } from "~/lib/seo"
 import { useSessionUser } from "~/lib/session/hooks"
@@ -46,6 +49,8 @@ const tricksSearchSchema = z.object({
     }),
   elements_op: z.string().optional(),
   landed: commaArrayOf(["landed", "not-landed"]),
+  // The linear-style list view (labs) keeps its own params.
+  ...listViewSearchSchema.shape,
 })
 
 const LANDED_FILTER_OPTIONS = [
@@ -56,7 +61,18 @@ const LANDED_FILTER_OPTIONS = [
 export const Route = createFileRoute("/tricks/")({
   validateSearch: tricksSearchSchema,
   loader: async ({ context }) => {
-    await context.queryClient.ensureQueryData(tricks.graph.queryOptions())
+    const user = context.session.user
+    const linear = context.session.labs.includes("linear-filters")
+    await Promise.all([
+      context.queryClient.ensureQueryData(tricks.graph.queryOptions()),
+      // The linear list view groups and filters by landed, so it needs the
+      // landings in the first render.
+      linear && user
+        ? context.queryClient.ensureQueryData(
+            tricks.landings.forUser.queryOptions({ userId: user.id }),
+          )
+        : undefined,
+    ])
   },
   head: () =>
     seo({
@@ -64,8 +80,13 @@ export const Route = createFileRoute("/tricks/")({
       description: "browse the trick database on une.haus",
       path: "/tricks",
     }),
-  component: TricksListPage,
+  component: TricksPage,
 })
+
+function TricksPage() {
+  const linear = useLab("linear-filters")
+  return linear ? <TricksListView /> : <TricksListPage />
+}
 
 const strip = (s: string) => s.toLowerCase().replaceAll(/[^a-z0-9]/g, "")
 

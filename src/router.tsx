@@ -26,7 +26,7 @@ export function getRouter() {
     routeTree,
     context: {
       queryClient,
-      session: { theme: "dark", sidebarOpen: false },
+      session: { theme: "dark", sidebarOpen: false, labs: [] },
     },
     // "intent" only helps on desktop hover; on mobile touchstart fires too
     // late. "viewport" preloads route chunks + loader data for every link

@@ -9,6 +9,7 @@ import { type USER_DISCIPLINES } from "~/db/enums"
 import { authCodes, userLocations, userSocials, users } from "~/db/schema"
 import { rateLimit } from "~/lib/auth/rate-limit"
 import { env } from "~/lib/env"
+import { mergeLabsAtSignIn } from "~/lib/labs/ops.server"
 import { logger } from "~/lib/logger"
 import { type HausSession } from "~/lib/session/schema"
 
@@ -161,9 +162,15 @@ export async function enterCode({
 
   await deleteCode()
 
+  const labs = await mergeLabsAtSignIn({
+    userId: authCode.user.id,
+    sessionLabs: session.data.labs ?? [],
+  })
+
   await session.update({
     user: authCode.user,
     pendingEmail: undefined,
+    labs,
   })
 
   return {
@@ -241,10 +248,16 @@ export async function register({
       db.insert(userSocials).values({ ...socials, userId: newUser.id }),
     )
   }
-  await Promise.all(profileInserts)
+  // labs turned on while signed out move to the new account
+  const labsWrite = mergeLabsAtSignIn({
+    userId: newUser.id,
+    sessionLabs: session.data.labs ?? [],
+  })
+  const [labs] = await Promise.all([labsWrite, ...profileInserts])
 
   await session.update({
     user: newUser,
     pendingEmail: undefined,
+    labs,
   })
 }

@@ -14,21 +14,40 @@ import { PageHeader } from "~/components/page-header"
 import { SuspenseLoader } from "~/components/suspense-loader"
 import { Button } from "~/components/ui/button"
 import { StatBadge } from "~/components/ui/stat-badge"
+import { VaultListView } from "~/components/vault/vault-list-view"
 import { USER_DISCIPLINES } from "~/db/enums"
 import { useFilteredList } from "~/hooks/use-filtered-list"
+import { useLab } from "~/lib/labs/hooks"
+import { listViewSearchSchema } from "~/lib/list-view/engine"
 import { getMuxPoster } from "~/lib/mux/poster"
 import { seo } from "~/lib/seo"
 import { setsEqual } from "~/lib/utils"
 import { utv } from "~/lib/utv/core"
 
+const vaultSearchSchema = utv.list.schema.extend({
+  // The linear-style list view (labs) keeps its own params.
+  ...listViewSearchSchema.shape,
+})
+
 export const Route = createFileRoute("/vault/")({
-  validateSearch: utv.list.schema,
-  loaderDeps: ({ search }) => search,
+  validateSearch: vaultSearchSchema,
+  // Only the params of the infinite list, so its query key stays the same.
+  loaderDeps: ({ search: { cursor, q, disciplines, riders, sort } }) => ({
+    cursor,
+    q,
+    disciplines,
+    riders,
+    sort,
+  }),
   loader: async ({ context, deps, cause }) => {
     // Skip on "stay" (filter changed on same page) — awaiting here blocks
     // rendering and causes a blank page. useDeferredValue + Suspense in
     // the component handle client-side transitions instead.
     if (cause === "stay") return
+    if (context.session.labs.includes("linear-filters")) {
+      await context.queryClient.ensureQueryData(utv.all.queryOptions())
+      return
+    }
     await Promise.all([
       context.queryClient.ensureInfiniteQueryData(
         utv.list.infiniteQueryOptions(deps),
@@ -42,8 +61,13 @@ export const Route = createFileRoute("/vault/")({
       description: "unicycling video archive on une.haus",
       path: "/vault",
     }),
-  component: RouteComponent,
+  component: VaultPage,
 })
+
+function VaultPage() {
+  const linear = useLab("linear-filters")
+  return linear ? <VaultListView /> : <RouteComponent />
+}
 
 function RouteComponent() {
   const searchParams = Route.useSearch()

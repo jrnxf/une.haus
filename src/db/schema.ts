@@ -777,6 +777,23 @@ export const notifications = sqliteTable(
   ],
 )
 
+// labs: the features a member opted in to on /settings. A row means on. The
+// session cookie holds a copy, so the server renders the right page with no
+// flash. LABS in ~/lib/labs/schemas lists the labs that exist.
+export const userLabs = sqliteTable(
+  "user_labs",
+  {
+    userId: integer("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    lab: text("lab").notNull(),
+    enabledAt: integer("enabled_at", { mode: "timestamp_ms" })
+      .notNull()
+      .default(sql`(CAST(unixepoch('subsec') * 1000 AS INTEGER))`),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.lab] })],
+)
+
 export const userNotificationSettings = sqliteTable(
   "user_notification_settings",
   {

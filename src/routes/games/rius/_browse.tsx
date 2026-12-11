@@ -8,11 +8,13 @@ import {
 import { InfoIcon } from "lucide-react"
 
 import { ContentHeaderRow } from "~/components/content-header-row"
+import { PageHeader } from "~/components/page-header"
 import { Tray, TrayContent, TrayTitle, TrayTrigger } from "~/components/tray"
 import { Button } from "~/components/ui/button"
 import { CountChip } from "~/components/ui/count-chip"
 import { useAuthGate } from "~/hooks/use-auth-gate"
 import { games } from "~/lib/games"
+import { useLab } from "~/lib/labs/hooks"
 
 export const Route = createFileRoute("/games/rius/_browse")({
   component: RouteComponent,
@@ -35,6 +37,7 @@ function RouteComponent() {
   const { sessionUser, authGate } = useAuthGate()
   const navigate = useNavigate()
   const pathname = useLocation({ select: (l) => l.pathname })
+  const linear = useLab("linear-filters")
   const { data: upcomingRoster } = useSuspenseQuery(
     games.rius.upcoming.roster.queryOptions(),
   )
@@ -49,6 +52,23 @@ function RouteComponent() {
     <div className="mx-auto w-full max-w-3xl p-4">
       <ContentHeaderRow
         className="max-w-none pb-4"
+        left={
+          linear ? (
+            // h-9 matches the buttons on the right, so the row keeps one
+            // height on every tab.
+            <div className="flex h-9 items-center">
+              <PageHeader.Tabs>
+                <PageHeader.Tab to="/games/rius/upcoming">
+                  upcoming
+                </PageHeader.Tab>
+                <PageHeader.Tab to="/games/rius/active">active</PageHeader.Tab>
+                <PageHeader.Tab to="/games/rius/archived">
+                  archived
+                </PageHeader.Tab>
+              </PageHeader.Tabs>
+            </div>
+          ) : null
+        }
         right={
           isUpcoming ? (
             isUpcomingUploadLimitReached ? (
