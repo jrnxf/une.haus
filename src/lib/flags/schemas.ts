@@ -1,6 +1,6 @@
 import { z } from "zod"
 
-import { FLAG_ENTITY_TYPES } from "~/db/schema"
+import { FLAG_ENTITY_TYPES } from "~/db/enums"
 
 export const flagContentSchema = z.object({
   entityType: z.enum(FLAG_ENTITY_TYPES),

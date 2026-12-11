@@ -1,5 +1,5 @@
+import { type FlagEntityType } from "~/db/enums"
 import {
-  type FlagEntityType,
   type GlossaryProposalDiff,
   type TrickSuggestionDiff,
   type UtvVideoSuggestionDiff,

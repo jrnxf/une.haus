@@ -3,6 +3,7 @@ import { eq } from "drizzle-orm"
 import { type AnySQLiteColumn, type SQLiteTable } from "drizzle-orm/sqlite-core"
 
 import { db } from "~/db"
+import { type NotificationEntityType, type NotificationType } from "~/db/enums"
 import {
   biuSetLikes,
   biuSetMessageLikes,
@@ -10,8 +11,6 @@ import {
   biuSets,
   chatMessageLikes,
   chatMessages,
-  type NotificationEntityType,
-  type NotificationType,
   postLikes,
   postMessageLikes,
   postMessages,

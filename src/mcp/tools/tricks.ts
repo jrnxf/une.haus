@@ -2,8 +2,8 @@ import { and, asc, count, eq, or, sql } from "drizzle-orm"
 import { alias } from "drizzle-orm/sqlite-core"
 import { z } from "zod"
 
+import { TRICK_RELATIONSHIP_TYPES } from "~/db/enums"
 import {
-  TRICK_RELATIONSHIP_TYPES,
   muxVideos,
   trickLikes,
   trickRelationships,

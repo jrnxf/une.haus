@@ -3,8 +3,8 @@ import { and, eq, getTableName } from "drizzle-orm"
 import { type AnySQLiteColumn, type SQLiteTable } from "drizzle-orm/sqlite-core"
 
 import { db } from "~/db"
+import { type NotificationEntityType } from "~/db/enums"
 import {
-  type NotificationEntityType,
   biuSetMessages,
   biuSets,
   bius,
