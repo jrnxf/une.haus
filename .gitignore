@@ -7,7 +7,8 @@ dist-ssr
 .playwright-mcp
 .source
 .env.workspace-backup
-.claude
+.claude/*
+!.claude/rules/
 .wrangler/
 .tanstack
 .output
