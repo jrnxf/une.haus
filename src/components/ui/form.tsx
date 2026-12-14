@@ -31,7 +31,8 @@ import { Slot } from "~/lib/slot"
 import { useTheme } from "~/lib/theme/context"
 import { cn } from "~/lib/utils"
 
-type VideoUploadStatus = "idle" | number | "processing"
+import type { VideoUploadStatus } from "~/lib/media/hooks"
+
 type ImageUploadStatus = "idle" | "pending"
 
 type FormMediaProviderProps = {

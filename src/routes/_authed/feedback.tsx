@@ -2,7 +2,7 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { useMutation } from "@tanstack/react-query"
 import { createFileRoute, useRouter } from "@tanstack/react-router"
 import { TrashIcon, UploadIcon } from "lucide-react"
-import { useCallback, useEffect, useState } from "react"
+import { useCallback, useState } from "react"
 import { useDropzone } from "react-dropzone-esm"
 import { useForm } from "react-hook-form"
 import { toast } from "sonner"
@@ -202,18 +202,17 @@ function FeedbackVideoInput({
   } = useFormMedia()
   const [fileName, setFileName] = useState<string>()
 
-  const { uploadVideo, isUploading, isProcessing, reset } = useVideoUpload({
+  const { uploadVideo, isBusy, reset } = useVideoUpload({
+    onStatusChange: setVideoUploadStatus,
     onSuccess: (data) => {
       onChange(data)
       setMediaUploadFileName(undefined)
       setMediaUploadFileSizeBytes(undefined)
-      setVideoUploadStatus("idle")
     },
     onError: () => {
       setFileName(undefined)
       setMediaUploadFileName(undefined)
       setMediaUploadFileSizeBytes(undefined)
-      setVideoUploadStatus("idle")
     },
   })
 
@@ -225,16 +224,10 @@ function FeedbackVideoInput({
         setFileName(file.name)
         setMediaUploadFileName(file.name)
         setMediaUploadFileSizeBytes(file.size)
-        setVideoUploadStatus(0)
         uploadVideo(file)
       }
     },
-    [
-      setMediaUploadFileName,
-      setMediaUploadFileSizeBytes,
-      setVideoUploadStatus,
-      uploadVideo,
-    ],
+    [setMediaUploadFileName, setMediaUploadFileSizeBytes, uploadVideo],
   )
 
   const { getInputProps, getRootProps } = useDropzone({
@@ -246,7 +239,6 @@ function FeedbackVideoInput({
       setFileName(undefined)
       setMediaUploadFileName(undefined)
       setMediaUploadFileSizeBytes(undefined)
-      setVideoUploadStatus("idle")
       toast.error(getVideoFileRejectionMessage(fileRejections))
     },
   })
@@ -255,16 +247,9 @@ function FeedbackVideoInput({
     reset()
     setMediaUploadFileName(undefined)
     setMediaUploadFileSizeBytes(undefined)
-    setVideoUploadStatus("idle")
     setFileName(undefined)
     onChange(undefined)
   }
-
-  useEffect(() => {
-    if (isProcessing) {
-      setVideoUploadStatus("processing")
-    }
-  }, [isProcessing, setVideoUploadStatus])
 
   if (value?.playbackId) {
     return (
@@ -291,7 +276,7 @@ function FeedbackVideoInput({
     <UploadDropZone
       getRootProps={getRootProps}
       getInputProps={getInputProps}
-      disabled={isUploading || isProcessing}
+      disabled={isBusy}
       hasFile={Boolean(fileName)}
     >
       <UploadIcon className="size-3.5" />

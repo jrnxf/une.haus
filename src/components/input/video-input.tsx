@@ -1,5 +1,5 @@
 import { TrashIcon, UploadIcon } from "lucide-react"
-import { useCallback, useEffect, useState } from "react"
+import { useCallback, useState } from "react"
 import { useDropzone } from "react-dropzone-esm"
 import { toast } from "sonner"
 
@@ -31,22 +31,18 @@ export const VideoInput = ({
     setVideoUploadStatus,
   } = useFormMedia()
 
-  const { uploadVideo, isUploading, isProcessing } = useVideoUpload({
+  const { uploadVideo, isBusy } = useVideoUpload({
+    onStatusChange: setVideoUploadStatus,
     onSuccess: (data) => {
       onChange(data.assetId)
       setPlaybackId(data.playbackId)
       setMediaUploadFileName(undefined)
       setMediaUploadFileSizeBytes(undefined)
-      setVideoUploadStatus("idle")
-    },
-    onProgress: (progress) => {
-      setVideoUploadStatus(progress)
     },
     onError: () => {
       setFileName(undefined)
       setMediaUploadFileName(undefined)
       setMediaUploadFileSizeBytes(undefined)
-      setVideoUploadStatus("idle")
     },
   })
 
@@ -58,16 +54,10 @@ export const VideoInput = ({
         setFileName(file.name)
         setMediaUploadFileName(file.name)
         setMediaUploadFileSizeBytes(file.size)
-        setVideoUploadStatus(0)
         uploadVideo(file)
       }
     },
-    [
-      uploadVideo,
-      setMediaUploadFileName,
-      setMediaUploadFileSizeBytes,
-      setVideoUploadStatus,
-    ],
+    [uploadVideo, setMediaUploadFileName, setMediaUploadFileSizeBytes],
   )
 
   const onDropRejected = useCallback(
@@ -79,10 +69,9 @@ export const VideoInput = ({
       setFileName(undefined)
       setMediaUploadFileName(undefined)
       setMediaUploadFileSizeBytes(undefined)
-      setVideoUploadStatus("idle")
       toast.error(getVideoFileRejectionMessage(fileRejections))
     },
-    [setMediaUploadFileName, setMediaUploadFileSizeBytes, setVideoUploadStatus],
+    [setMediaUploadFileName, setMediaUploadFileSizeBytes],
   )
 
   const { getInputProps, getRootProps } = useDropzone({
@@ -94,19 +83,12 @@ export const VideoInput = ({
   })
 
   const reset = () => {
-    setVideoUploadStatus("idle")
     setMediaUploadFileName(undefined)
     setMediaUploadFileSizeBytes(undefined)
     setPlaybackId(undefined)
     setFileName(undefined)
     onChange(undefined)
   }
-
-  useEffect(() => {
-    if (isProcessing) {
-      setVideoUploadStatus("processing")
-    }
-  }, [isProcessing, setVideoUploadStatus])
 
   if (playbackId) {
     if (!showPreview) {
@@ -137,7 +119,7 @@ export const VideoInput = ({
       getRootProps={getRootProps}
       getInputProps={getInputProps}
       inputId={formItemId}
-      disabled={isUploading || isProcessing}
+      disabled={isBusy}
       hasFile={Boolean(fileName)}
     >
       <UploadIcon className="size-3.5" />
