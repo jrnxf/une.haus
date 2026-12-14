@@ -1,6 +1,6 @@
 import { useMutation } from "@tanstack/react-query"
 import { Check, ChevronsUpDown } from "lucide-react"
-import { useCallback, useState } from "react"
+import { useCallback, useRef, useState } from "react"
 import { toast } from "sonner"
 import { useDebounceCallback } from "usehooks-ts"
 
@@ -27,6 +27,14 @@ type LocationSelectorLocation = Omit<SelectLocation, "userId">
 
 type SelectOption = { label: string; value: string }
 
+type SearchState =
+  | { status: "idle" }
+  | { status: "results"; options: SelectOption[] }
+  | { status: "empty" }
+
+const IDLE: SearchState = { status: "idle" }
+const EMPTY: SearchState = { status: "empty" }
+
 export function LocationSelector({
   onUpdate,
   placeholder = "",
@@ -37,8 +45,10 @@ export function LocationSelector({
   const { formItemId } = useFormField()
   const [open, setOpen] = useState(false)
   const [selected, setSelected] = useState<SelectOption>()
-  const [options, setOptions] = useState<SelectOption[]>([])
-  const [noResults, setNoResults] = useState(false)
+  const [search, setSearch] = useState<SearchState>(IDLE)
+  // The query the user last typed; responses for any other query are stale.
+  const latestQueryRef = useRef("")
+  const options = search.status === "results" ? search.options : []
 
   const { isPending: isFetchingCities, mutate: fetchCities } = useMutation({
     mutationFn: location.searchCities.fn,
@@ -62,22 +72,22 @@ export function LocationSelector({
           { data: { query } },
           {
             onError: (error) => {
+              if (query !== latestQueryRef.current) return
               toast.error(error.message)
-              setNoResults(true)
-              setOptions([])
+              setSearch(EMPTY)
             },
             onSuccess(data) {
-              if (data.length === 0) {
-                setNoResults(true)
-                setOptions([])
-                return
-              }
-
-              setOptions(
-                data.map((place) => ({
-                  label: place.description,
-                  value: place.placeId,
-                })),
+              if (query !== latestQueryRef.current) return
+              setSearch(
+                data.length === 0
+                  ? EMPTY
+                  : {
+                      status: "results",
+                      options: data.map((place) => ({
+                        label: place.description,
+                        value: place.placeId,
+                      })),
+                    },
               )
             },
           },
@@ -107,21 +117,23 @@ export function LocationSelector({
             <CommandInput
               className="w-xs"
               containerClassName={
-                !noResults && options.length === 0 ? "border-b-0" : undefined
+                search.status === "idle" ? "border-b-0" : undefined
               }
               isFetching={fetching}
               onValueChange={(nextQuery) => {
+                latestQueryRef.current = nextQuery
                 if (!nextQuery) {
-                  setNoResults(false)
-                  setOptions([])
+                  debouncedSearch.cancel()
+                  setSearch(IDLE)
                   return
                 }
-                setNoResults(false) // prove me wrong
+                // keep showing previous results while the next search runs
+                setSearch((prev) => (prev.status === "empty" ? IDLE : prev))
                 debouncedSearch(nextQuery)
               }}
               placeholder="search..."
             />
-            {noResults && (
+            {search.status === "empty" && (
               <p className="border-t py-6 text-center text-sm">
                 No city found.
               </p>
