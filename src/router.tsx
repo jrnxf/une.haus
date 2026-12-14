@@ -2,7 +2,6 @@ import * as Sentry from "@sentry/tanstackstart-react"
 import { QueryClient } from "@tanstack/react-query"
 import { createRouter } from "@tanstack/react-router"
 import { setupRouterSsrQueryIntegration } from "@tanstack/react-router-ssr-query"
-import superjson from "superjson"
 
 import { CatchBoundary } from "./components/catch-boundary"
 import { NotFound } from "./components/not-found"
@@ -17,8 +16,6 @@ export function getRouter() {
       // flashes are prevented by mutation-side removeQueries/optimistic
       // updates (see CLAUDE.md), not by staleTime.
       queries: { staleTime: 30 * 1000 },
-      dehydrate: { serializeData: superjson.serialize },
-      hydrate: { deserializeData: superjson.deserialize },
     },
   })
 
