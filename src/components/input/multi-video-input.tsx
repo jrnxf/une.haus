@@ -1,6 +1,6 @@
 import { TrashIcon, UploadIcon } from "lucide-react"
 import pluralize from "pluralize"
-import { useCallback, useEffect, useState } from "react"
+import { useCallback, useState } from "react"
 import { useDropzone } from "react-dropzone-esm"
 import { toast } from "sonner"
 
@@ -38,7 +38,8 @@ export function MultiVideoInput({
   const [uploadedVideos, setUploadedVideos] = useState<VideoItem[]>([])
   const [currentFileName, setCurrentFileName] = useState<string>()
 
-  const { uploadVideo, isUploading, isProcessing } = useVideoUpload({
+  const { uploadVideo, isBusy } = useVideoUpload({
+    onStatusChange: setVideoUploadStatus,
     onSuccess: (data) => {
       const newVideo = { assetId: data.assetId, playbackId: data.playbackId }
       setUploadedVideos((prev) => [...prev, newVideo])
@@ -46,13 +47,11 @@ export function MultiVideoInput({
       setCurrentFileName(undefined)
       setMediaUploadFileName(undefined)
       setMediaUploadFileSizeBytes(undefined)
-      setVideoUploadStatus("idle")
     },
     onError: () => {
       setCurrentFileName(undefined)
       setMediaUploadFileName(undefined)
       setMediaUploadFileSizeBytes(undefined)
-      setVideoUploadStatus("idle")
     },
   })
 
@@ -64,7 +63,6 @@ export function MultiVideoInput({
         setCurrentFileName(file.name)
         setMediaUploadFileName(file.name)
         setMediaUploadFileSizeBytes(file.size)
-        setVideoUploadStatus(0)
         uploadVideo(file)
       }
     },
@@ -73,7 +71,6 @@ export function MultiVideoInput({
       maxVideos,
       setMediaUploadFileName,
       setMediaUploadFileSizeBytes,
-      setVideoUploadStatus,
       value.length,
     ],
   )
@@ -87,10 +84,9 @@ export function MultiVideoInput({
       setCurrentFileName(undefined)
       setMediaUploadFileName(undefined)
       setMediaUploadFileSizeBytes(undefined)
-      setVideoUploadStatus("idle")
       toast.error(getVideoFileRejectionMessage(fileRejections))
     },
-    disabled: value.length >= maxVideos || isUploading || isProcessing,
+    disabled: value.length >= maxVideos || isBusy,
   })
 
   const removeVideo = (index: number) => {
@@ -100,14 +96,7 @@ export function MultiVideoInput({
     onChange(newAssetIds)
   }
 
-  const isUploadInProgress = isUploading || isProcessing
-  const canAddMore = value.length < maxVideos && !isUploadInProgress
-
-  useEffect(() => {
-    if (isProcessing) {
-      setVideoUploadStatus("processing")
-    }
-  }, [isProcessing, setVideoUploadStatus])
+  const canAddMore = value.length < maxVideos && !isBusy
 
   return (
     <div className="space-y-3">
@@ -139,11 +128,11 @@ export function MultiVideoInput({
       )}
 
       {/* Upload zone */}
-      {(canAddMore || isUploadInProgress) && (
+      {(canAddMore || isBusy) && (
         <UploadDropZone
           getRootProps={getRootProps}
           getInputProps={getInputProps}
-          disabled={isUploadInProgress || !canAddMore}
+          disabled={isBusy || !canAddMore}
           hasFile={Boolean(currentFileName)}
         >
           <UploadIcon className="size-3.5" />

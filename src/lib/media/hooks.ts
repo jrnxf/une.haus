@@ -5,10 +5,16 @@ import { toast } from "sonner"
 
 import { media } from "~/lib/media"
 
+/**
+ * The upload lifecycle as one value: "idle", the upload percent while the
+ * file goes to Mux, or "processing" while Mux prepares the asset.
+ */
+export type VideoUploadStatus = "idle" | number | "processing"
+
 type VideoUploadOptions = {
   onSuccess?: (data: { assetId: string; playbackId: string }) => void
   onError?: (error: unknown) => void
-  onProgress?: (progress: number) => void
+  onStatusChange?: (status: VideoUploadStatus) => void
 }
 
 const CHUNK_SIZE = 5120
@@ -50,11 +56,17 @@ export function getVideoFileRejectionMessage(
 }
 
 export function useVideoUpload(options: VideoUploadOptions = {}) {
-  const { onSuccess, onError, onProgress } = options
+  const { onSuccess, onError, onStatusChange } = options
 
-  const [isUploading, setIsUploading] = useState(false)
-  const [uploadProgress, setUploadProgress] = useState(0)
-  const [isProcessing, setIsProcessing] = useState(false)
+  const [status, setStatus] = useState<VideoUploadStatus>("idle")
+
+  const transition = useCallback(
+    (next: VideoUploadStatus) => {
+      setStatus(next)
+      onStatusChange?.(next)
+    },
+    [onStatusChange],
+  )
 
   const { mutateAsync: pollMuxVideoUploadStatus } = useMutation({
     mutationFn: media.pollMuxVideoUploadStatus.fn,
@@ -78,9 +90,7 @@ export function useVideoUpload(options: VideoUploadOptions = {}) {
         return
       }
 
-      setIsUploading(true)
-      setUploadProgress(0)
-      setIsProcessing(false)
+      transition(0)
 
       try {
         const presignedMuxUrl = await createPresignedMuxUrl.mutateAsync({})
@@ -92,6 +102,10 @@ export function useVideoUpload(options: VideoUploadOptions = {}) {
           file,
         })
 
+        // Once the file is on Mux, a late progress event must not move the
+        // status back from "processing" to a percent.
+        let isProcessing = false
+
         // react-doctor-disable-next-line react-doctor/effect-needs-cleanup -- handlers belong to this one-shot upload and die with it
         upload.on("error", (error) => {
           console.error("mux upload error", error.detail)
@@ -99,19 +113,17 @@ export function useVideoUpload(options: VideoUploadOptions = {}) {
             "upload failed. please try again and contact colby@jrnxf.co if the problem persists."
           toast.error(errorMessage)
           onError?.(error)
-          setIsUploading(false)
-          setUploadProgress(0)
-          setIsProcessing(false)
+          transition("idle")
         })
 
         upload.on("progress", (progress) => {
-          const progressValue = Math.trunc(progress.detail)
-          setUploadProgress(progressValue)
-          onProgress?.(progressValue)
+          if (isProcessing) return
+          transition(Math.trunc(progress.detail))
         })
 
         upload.on("success", async () => {
-          setIsProcessing(true)
+          isProcessing = true
+          transition("processing")
 
           try {
             const data = await pollMuxVideoUploadStatus({
@@ -123,18 +135,14 @@ export function useVideoUpload(options: VideoUploadOptions = {}) {
             toast.error("video processing failed")
             onError?.(error)
           } finally {
-            setIsUploading(false)
-            setUploadProgress(0)
-            setIsProcessing(false)
+            transition("idle")
           }
         })
       } catch (error) {
         console.error("Upload setup error:", error)
         toast.error("upload setup failed")
         onError?.(error)
-        setIsUploading(false)
-        setUploadProgress(0)
-        setIsProcessing(false)
+        transition("idle")
       }
     },
     [
@@ -142,21 +150,17 @@ export function useVideoUpload(options: VideoUploadOptions = {}) {
       pollMuxVideoUploadStatus,
       onSuccess,
       onError,
-      onProgress,
+      transition,
     ],
   )
 
   const reset = useCallback(() => {
-    setIsUploading(false)
-    setUploadProgress(0)
-    setIsProcessing(false)
-  }, [])
+    transition("idle")
+  }, [transition])
 
   return {
     uploadVideo,
-    isUploading,
-    uploadProgress,
-    isProcessing,
+    isBusy: status !== "idle",
     reset,
   }
 }
