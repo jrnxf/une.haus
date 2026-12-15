@@ -6,16 +6,26 @@ import { useHotkeys } from "react-hotkeys-hook"
 import { CountdownDisplay } from "~/components/tourney/countdown-display"
 import { Avatar, AvatarFallback, AvatarImage } from "~/components/ui/avatar"
 import { Button } from "~/components/ui/button"
+import {
+  playPauseTransition,
+  type TimerPhase,
+  type TimerSide,
+} from "~/lib/tourney/split-timer-machine"
 import { users as usersApi } from "~/lib/users"
 import { cn } from "~/lib/utils"
 
 import type { ResolvedRiderEntry } from "~/lib/tourney/bracket"
 
-type TimerState = "idle" | "running" | "paused" | "finished"
-
 type TimerData = {
-  state: TimerState
+  state: TimerPhase
   timeRemaining: number
+}
+
+function initialTimers(seconds: number): Record<TimerSide, TimerData> {
+  return {
+    1: { state: "idle", timeRemaining: seconds * 1000 },
+    2: { state: "idle", timeRemaining: seconds * 1000 },
+  }
 }
 
 export type TimerSyncEvent =
@@ -39,15 +49,9 @@ export function SplitTimer({
   onClose,
 }: SplitTimerProps) {
   const [swapped, setSwapped] = useState(false)
-  const [activeTimer, setActiveTimer] = useState<1 | 2 | null>(null)
-  const [timer1, setTimer1] = useState<TimerData>({
-    state: "idle",
-    timeRemaining: initialSeconds * 1000,
-  })
-  const [timer2, setTimer2] = useState<TimerData>({
-    state: "idle",
-    timeRemaining: initialSeconds * 1000,
-  })
+  const [timers, setTimers] = useState(() => initialTimers(initialSeconds))
+  const timer1 = timers[1]
+  const timer2 = timers[2]
 
   // Fetch user data to get avatars
   const { data: allUsers } = useSuspenseQuery(usersApi.all.queryOptions())
@@ -93,124 +97,67 @@ export function SplitTimer({
   }, [])
 
   const startTimerLoop = useCallback(
-    (which: 1 | 2) => {
+    (which: TimerSide) => {
       clearTimer()
       lastTickRef.current = Date.now()
-
-      const setTimer = which === 1 ? setTimer1 : setTimer2
 
       intervalRef.current = setInterval(() => {
         const now = Date.now()
         const delta = now - lastTickRef.current
         lastTickRef.current = now
 
-        setTimer((prev) => {
-          const next = prev.timeRemaining - delta
+        setTimers((prev) => {
+          const next = prev[which].timeRemaining - delta
           if (next <= 0) {
             clearTimer()
-            return { state: "finished", timeRemaining: 0 }
+            return { ...prev, [which]: { state: "finished", timeRemaining: 0 } }
           }
-          return { state: "running", timeRemaining: next }
+          return { ...prev, [which]: { state: "running", timeRemaining: next } }
         })
       }, 16)
-
-      setTimer((prev) => ({ ...prev, state: "running" }))
-      setActiveTimer(which)
     },
     [clearTimer],
   )
 
   const reset = useCallback(() => {
     clearTimer()
-    setTimer1({ state: "idle", timeRemaining: initialSeconds * 1000 })
-    setTimer2({ state: "idle", timeRemaining: initialSeconds * 1000 })
-    setActiveTimer(null)
+    setTimers(initialTimers(initialSeconds))
     onSyncRef.current?.({ type: "reset" })
   }, [clearTimer, initialSeconds])
 
   const handlePlayPause = useCallback(() => {
-    // Determine which side is visually first (left/top) based on swap state
-    const first: 1 | 2 = swapped ? 2 : 1
-    const second: 1 | 2 = swapped ? 1 : 2
-    const firstState = first === 1 ? timer1 : timer2
-    const secondState = second === 1 ? timer1 : timer2
-    const setFirstTimer = first === 1 ? setTimer1 : setTimer2
-    const setSecondTimer = second === 1 ? setTimer1 : setTimer2
+    const transition = playPauseTransition(
+      { 1: timers[1].state, 2: timers[2].state },
+      swapped ? 2 : 1,
+    )
 
-    // Both finished - reset
-    if (firstState.state === "finished" && secondState.state === "finished") {
+    if (transition.type === "reset") {
       reset()
       return
     }
 
-    // No timer active yet - start first (visual left/top)
-    if (activeTimer === null) {
-      startTimerLoop(first)
+    const { pause, start } = transition
+    if (pause === null && start === null) return
+
+    clearTimer()
+    setTimers((prev) => {
+      const next = { ...prev }
+      if (pause !== null) next[pause] = { ...prev[pause], state: "paused" }
+      if (start !== null) next[start] = { ...prev[start], state: "running" }
+      return next
+    })
+
+    if (start !== null) {
+      const other: TimerSide = start === 1 ? 2 : 1
+      startTimerLoop(start)
       onSyncRef.current?.({
         type: "start",
-        side: first,
-        duration: firstState.timeRemaining / 1000,
-        otherRemaining: secondState.timeRemaining,
+        side: start,
+        duration: timers[start].timeRemaining / 1000,
+        otherRemaining: timers[other].timeRemaining,
       })
-      return
     }
-
-    // First timer running - pause it, start second
-    if (activeTimer === first && firstState.state === "running") {
-      clearTimer()
-      setFirstTimer((prev) => ({ ...prev, state: "paused" }))
-      if (secondState.state !== "finished") {
-        startTimerLoop(second)
-        onSyncRef.current?.({
-          type: "start",
-          side: second,
-          duration: secondState.timeRemaining / 1000,
-          otherRemaining: firstState.timeRemaining,
-        })
-      }
-      return
-    }
-
-    // Second timer running - pause it, resume first
-    if (activeTimer === second && secondState.state === "running") {
-      clearTimer()
-      setSecondTimer((prev) => ({ ...prev, state: "paused" }))
-      if (firstState.state !== "finished") {
-        startTimerLoop(first)
-        onSyncRef.current?.({
-          type: "start",
-          side: first,
-          duration: firstState.timeRemaining / 1000,
-          otherRemaining: secondState.timeRemaining,
-        })
-      }
-      return
-    }
-
-    // First timer paused and second finished - resume first
-    if (firstState.state === "paused" && secondState.state === "finished") {
-      startTimerLoop(first)
-      onSyncRef.current?.({
-        type: "start",
-        side: first,
-        duration: firstState.timeRemaining / 1000,
-        otherRemaining: 0,
-      })
-      return
-    }
-
-    // Second timer paused and first finished - resume second
-    if (secondState.state === "paused" && firstState.state === "finished") {
-      startTimerLoop(second)
-      onSyncRef.current?.({
-        type: "start",
-        side: second,
-        duration: secondState.timeRemaining / 1000,
-        otherRemaining: 0,
-      })
-      return
-    }
-  }, [swapped, activeTimer, timer1, timer2, clearTimer, startTimerLoop, reset])
+  }, [swapped, timers, clearTimer, startTimerLoop, reset])
 
   useHotkeys("space", handlePlayPause)
   useHotkeys("r", reset)
