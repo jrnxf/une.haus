@@ -1,8 +1,16 @@
 import { beforeEach, describe, expect, it } from "bun:test"
 
 import { db } from "~/db"
-import { biuSets, bius, chatMessages, posts, riuSets, rius } from "~/db/schema"
-import { getHomeBoard, getHomeHero } from "~/lib/home/ops.server"
+import {
+  biuSets,
+  bius,
+  chatMessages,
+  posts,
+  rius,
+  siuSets,
+  sius,
+} from "~/db/schema"
+import { getHomeBoard, getHomeGames } from "~/lib/home/ops.server"
 import {
   seedMuxVideo,
   seedUser,
@@ -13,128 +21,115 @@ beforeEach(async () => {
   await truncatePublicTables()
 })
 
-async function seedRiu(status: "active" | "archived" | "upcoming") {
-  const [riu] = await db.insert(rius).values({ status }).returning()
-  return riu
-}
-
-async function seedRiuSet(riuId: number, userId: number, name: string) {
-  const video = await seedMuxVideo()
-  await db
-    .insert(riuSets)
-    .values({ muxAssetId: video.assetId, name, riuId, userId })
-  return { playbackId: String(video.playbackId) }
-}
-
-async function seedBiuSet(args: {
-  biuId: number
+type ChainSet = {
   deletedAt?: Date
   name: string
   position: number
   userId: number
-}) {
-  const video = await seedMuxVideo()
-  await db.insert(biuSets).values({ ...args, muxAssetId: video.assetId })
-  return { playbackId: String(video.playbackId) }
+  createdAt: Date
 }
 
-describe("home board hero", () => {
-  it("shows the active rack it up round when it has sets", async () => {
+async function seedBiuSet(biuId: number, set: ChainSet) {
+  const video = await seedMuxVideo()
+  const [row] = await db
+    .insert(biuSets)
+    .values({ ...set, biuId, muxAssetId: video.assetId })
+    .returning()
+  return row
+}
+
+async function seedSiuSet(siuId: number, set: ChainSet) {
+  const video = await seedMuxVideo()
+  const [row] = await db
+    .insert(siuSets)
+    .values({ ...set, siuId, muxAssetId: video.assetId })
+    .returning()
+  return row
+}
+
+const day = (n: number) => new Date(Date.UTC(2026, 0, n))
+
+describe("home board games", () => {
+  it("lists the open rounds of each game, newest set first", async () => {
     const rider = await seedUser({ name: "Rider" })
-    const active = await seedRiu("active")
-    const video = await seedRiuSet(active.id, rider.id, "first set")
-    await seedRiuSet(active.id, rider.id, "second set")
-    const [chain] = await db.insert(bius).values({}).returning()
-    await seedBiuSet({
-      biuId: chain.id,
-      name: "chain trick",
+    await db.insert(rius).values({ status: "archived" })
+    const [active] = await db
+      .insert(rius)
+      .values({ status: "active" })
+      .returning()
+    const [upcoming] = await db
+      .insert(rius)
+      .values({ status: "upcoming" })
+      .returning()
+
+    // An older chain whose newest set was deleted: its head is the set before.
+    const [older] = await db.insert(bius).values({}).returning()
+    const olderHead = await seedBiuSet(older.id, {
+      createdAt: day(1),
+      name: "older head",
       position: 1,
       userId: rider.id,
     })
-
-    expect(await getHomeHero()).toEqual({
-      kind: "riu",
-      playbackId: video.playbackId,
-      riuId: active.id,
-      sets: [
-        { id: expect.any(Number), name: "first set", rider: "Rider" },
-        { id: expect.any(Number), name: "second set", rider: "Rider" },
-      ],
-    })
-  })
-
-  it("shows the newest back it up trick when the active round has no sets", async () => {
-    const rider = await seedUser({ name: "Rider" })
-    await seedRiu("active")
-    const archived = await seedRiu("archived")
-    await seedRiuSet(archived.id, rider.id, "old set")
-    const [chain] = await db.insert(bius).values({}).returning()
-    await seedBiuSet({
-      biuId: chain.id,
-      name: "backed up trick",
-      position: 1,
-      userId: rider.id,
-    })
-    const head = await seedBiuSet({
-      biuId: chain.id,
-      name: "trick to back up",
-      position: 2,
-      userId: rider.id,
-    })
-
-    expect(await getHomeHero()).toEqual({
-      biuId: chain.id,
-      kind: "biu",
-      playbackId: head.playbackId,
-      rider: "Rider",
-      trick: "trick to back up",
-    })
-  })
-
-  it("skips a chain whose last set is deleted", async () => {
-    const rider = await seedUser({ name: "Rider" })
-    await seedRiu("active")
-    const [chain] = await db.insert(bius).values({}).returning()
-    await seedBiuSet({
-      biuId: chain.id,
-      name: "earlier trick",
-      position: 1,
-      userId: rider.id,
-    })
-    await seedBiuSet({
-      biuId: chain.id,
-      deletedAt: new Date(),
+    await seedBiuSet(older.id, {
+      createdAt: day(5),
+      deletedAt: day(6),
       name: "deleted trick",
       position: 2,
       userId: rider.id,
     })
-
-    expect(await getHomeHero()).toBeNull()
-  })
-
-  it("shows the last finished round when no game has a trick to play", async () => {
-    const rider = await seedUser({ name: "Rider" })
-    await seedRiu("active")
-    const older = await seedRiu("archived")
-    await seedRiuSet(older.id, rider.id, "older set")
-    const last = await seedRiu("archived")
-    const video = await seedRiuSet(last.id, rider.id, "last set")
-    // A finished round with no sets is skipped.
-    await seedRiu("archived")
-
-    expect(await getHomeHero()).toEqual({
-      kind: "lastRiu",
-      playbackId: video.playbackId,
-      riuId: last.id,
-      sets: [{ id: expect.any(Number), name: "last set", rider: "Rider" }],
+    const [newer] = await db.insert(bius).values({}).returning()
+    const newerHead = await seedBiuSet(newer.id, {
+      createdAt: day(3),
+      name: "newer head",
+      position: 1,
+      userId: rider.id,
     })
-  })
+    const [empty] = await db.insert(bius).values({}).returning()
 
-  it("has no hero when nothing has a video", async () => {
-    await seedRiu("active")
-    await seedRiu("upcoming")
+    const [stack] = await db
+      .insert(sius)
+      .values({ status: "active" })
+      .returning()
+    const stackHead = await seedSiuSet(stack.id, {
+      createdAt: day(2),
+      name: "stack head",
+      position: 1,
+      userId: rider.id,
+    })
+    const [archived] = await db
+      .insert(sius)
+      .values({ status: "archived" })
+      .returning()
+    await seedSiuSet(archived.id, {
+      createdAt: day(9),
+      name: "archived trick",
+      position: 1,
+      userId: rider.id,
+    })
 
-    expect(await getHomeHero()).toBeNull()
+    expect(await getHomeGames()).toEqual({
+      riu: [
+        { roundId: active.id, status: "active" },
+        { roundId: upcoming.id, status: "upcoming" },
+      ],
+      biu: [
+        {
+          roundId: newer.id,
+          head: { setId: newerHead.id, name: "newer head", rider: "Rider" },
+        },
+        {
+          roundId: older.id,
+          head: { setId: olderHead.id, name: "older head", rider: "Rider" },
+        },
+        { roundId: empty.id, head: null },
+      ],
+      siu: [
+        {
+          roundId: stack.id,
+          head: { setId: stackHead.id, name: "stack head", rider: "Rider" },
+        },
+      ],
+    })
   })
 })
 
@@ -150,7 +145,7 @@ describe("home board teasers", () => {
 
     const board = await getHomeBoard()
 
-    expect(board.hero).toBeNull()
+    expect(board.games).toEqual({ riu: [], biu: [], siu: [] })
     expect(board.chat.map((message) => message.content)).toEqual([
       "two",
       "three",

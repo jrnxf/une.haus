@@ -1,24 +1,24 @@
 # home board
 
-The home page (`/`, `src/routes/index.tsx`) is a board: an ask box, a game hero, the newest chat messages and posts, and links to tricks, vault and users.
+The home page (`/`, `src/routes/index.tsx`) is a board: an ask box, one card for each game, the newest chat messages and posts, and links to tricks, vault and users.
 
 ## Data
 
-One server function, `home.board` (`src/lib/home/`), returns everything the board shows: the hero, three chat messages and three posts. The read is small on purpose. It does not reuse the list queries of `/chat`, `/posts` or `/games`, which load much more.
+One server function, `home.board` (`src/lib/home/`), returns everything the board shows: the open rounds of each game, three chat messages and three posts. The read is small on purpose. It does not reuse the list queries of `/chat`, `/posts` or `/games`, which load much more.
 
 The board shows no counts and no times. It must not show how quiet the site is.
 
-## The hero
+## The game cards
 
-`getHomeHero` (`src/lib/home/ops.server.ts`) picks the first of these that has a ready video:
+`getHomeGames` (`src/lib/home/ops.server.ts`) lists the open rounds of each game. Each game caps its open rounds, so every round gets one line on its card:
 
-1. `riu` - the active rack it up round, when it has sets. The button says "play".
-2. `biu` - the newest back it up trick that is still the last set of its chain, so a rider can back it up now.
-3. `lastRiu` - the newest finished rack it up round that has sets. The button says "view".
+- rack it up - the active round ("land this week's sets", links to `/games/rius/active`) and the upcoming round ("post sets for next week", links to `/games/rius/upcoming`).
+- back it up - every chain, at most three.
+- stack it up - every active round, at most three.
 
-Riders post sets while a round is upcoming. An active round with no sets stays empty all week, so step 2 and step 3 exist for that week.
+A back it up or stack it up line shows the round's head: its newest live set by chain position, and who set it. It links to that set's page, which plays the video and has the button to continue. A round with no live set shows "new round" and links to the round page. Lines sort by the head's age, newest first. Rounds with no head come last.
 
-When none of the three has a video, the hero is `null`. The board then has no big panel: chat and posts fill the row, and a games card joins the section cards. The hero is never an empty box.
+The card header links to the game page. A green dot shows when the game has an open round. A game with no open round shows only its header.
 
 ## The ask box
 

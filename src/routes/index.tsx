@@ -1,21 +1,21 @@
 import { useSuspenseQuery } from "@tanstack/react-query"
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router"
 import {
+  ArrowLeftRightIcon,
   ArrowRightIcon,
   LockIcon,
+  MergeIcon,
   TrafficConeIcon,
   UsersIcon,
 } from "lucide-react"
 
 import { AskCompose } from "~/components/ask/ask-compose"
-import { PodiumIcon } from "~/components/icons/podium-icon"
+import { StackItUpIcon } from "~/components/icons/stack-it-up-icon"
 import { PageHeader } from "~/components/page-header"
 import { RichText } from "~/components/rich-text"
 import { Avatar, AvatarFallback, AvatarImage } from "~/components/ui/avatar"
-import { buttonVariants } from "~/components/ui/button"
 import { useAskThread } from "~/lib/ask/thread-context"
 import { home } from "~/lib/home"
-import { getMuxPosterSrcSet, getOptimizedMuxPoster } from "~/lib/mux/poster"
 import { SITE_NAME, SITE_URL, seo } from "~/lib/seo"
 import { useSessionUser } from "~/lib/session/hooks"
 import { cn } from "~/lib/utils"
@@ -105,7 +105,6 @@ const jsonLd = {
 }
 
 type Board = Awaited<ReturnType<typeof home.board.fn>>
-type HomeHero = NonNullable<Board["hero"]>
 
 // On a laptop the board fills the screen below the header, so chat and posts
 // may get shorter than their lists. The list wraps into a hidden second column
@@ -123,127 +122,157 @@ function PanelLabel({ children }: { children: string }) {
   )
 }
 
-// The text and the link of each hero. See getHomeHero for which one shows.
-function heroCopy(hero: HomeHero) {
-  switch (hero.kind) {
-    case "riu":
-      return {
-        cta: "play",
-        eyebrow: "games / rack it up",
-        lines: hero.sets.map((set) => ({ by: set.rider, text: set.name })),
-        title: `round ${hero.riuId}`,
-      }
-    case "biu":
-      return {
-        cta: "play",
-        eyebrow: "games / back it up",
-        lines: [{ by: hero.rider, text: "set by" }],
-        note: "back it up, then set the next trick.",
-        title: hero.trick,
-      }
-    case "lastRiu":
-      return {
-        cta: "view",
-        eyebrow: "games / rack it up / last round",
-        lines: hero.sets.map((set) => ({ by: set.rider, text: set.name })),
-        title: `round ${hero.riuId}`,
-      }
-  }
-}
+// One line of a game card: what to play, and who set it or what to do.
+const gameLine =
+  "focus-visible:ring-ring/50 flex min-w-0 justify-between gap-2 rounded-sm outline-none hover:underline focus-visible:ring-3"
 
-const heroLink =
-  "bg-card group relative flex min-h-96 min-w-0 flex-col justify-end overflow-clip rounded-xl border p-6 text-white lg:col-span-7 lg:min-h-0"
-
-function HeroLink({ hero, children }: { hero: HomeHero; children: ReactNode }) {
-  switch (hero.kind) {
-    case "riu":
-      return (
-        <Link to="/games/rius/active" className={heroLink}>
-          {children}
-        </Link>
-      )
-    case "biu":
-      return (
-        <Link
-          to="/games/bius/$roundId"
-          params={{ roundId: hero.biuId }}
-          className={heroLink}
-        >
-          {children}
-        </Link>
-      )
-    case "lastRiu":
-      return (
-        <Link
-          to="/games/rius/archived/$riuId"
-          params={{ riuId: String(hero.riuId) }}
-          className={heroLink}
-        >
-          {children}
-        </Link>
-      )
-  }
-}
-
-const HERO_WIDTHS = [480, 640, 960, 1280]
-
-function HeroPanel({ hero }: { hero: HomeHero }) {
-  const copy = heroCopy(hero)
-
+function GameLineText({ main, side }: { main: string; side: string }) {
   return (
-    <HeroLink hero={hero}>
-      <img
-        src={getOptimizedMuxPoster({
-          playbackId: hero.playbackId,
-          width: 1280,
-        })}
-        srcSet={getMuxPosterSrcSet({
-          playbackId: hero.playbackId,
-          widths: HERO_WIDTHS,
-        })}
-        // Full width below lg, then 7 of 12 columns of a max-w-6xl board:
-        // never wider than about 640px.
-        sizes="(min-width: 1024px) 640px, calc(100vw - 2rem)"
-        alt=""
-        className="absolute inset-0 size-full object-cover transition-transform duration-500 ease-out group-hover:scale-103"
-      />
-      <div className="absolute inset-0 bg-linear-to-t from-black/85 via-black/30 to-transparent" />
-      <div className="relative flex flex-col gap-4">
-        <span className="text-xs text-white/75">{copy.eyebrow}</span>
-        <h2 className="text-3xl font-semibold">{copy.title}</h2>
-        <ul className="flex flex-col gap-1 text-sm text-white/85">
-          {copy.lines.map((line) => (
-            <li
-              key={`${line.text}-${line.by}`}
-              className="flex min-w-0 items-center gap-2"
-            >
-              <span className="truncate">{line.text}</span>
-              <span className="shrink-0 text-xs text-white/60">{line.by}</span>
-            </li>
-          ))}
-        </ul>
-        {copy.note ? (
-          <p className="text-sm text-white/75">{copy.note}</p>
-        ) : null}
-        <div>
-          <span className={buttonVariants({ variant: "secondary" })}>
-            {copy.cta}
-          </span>
-        </div>
-      </div>
-    </HeroLink>
+    <>
+      <span className="min-w-0 truncate">{main}</span>
+      <span className="text-muted-foreground min-w-0 truncate">{side}</span>
+    </>
   )
 }
 
-function ChatPanel({
-  messages,
-  className,
+// A game and its open rounds. The header links to the game, and each line
+// links to the page where a rider plays that round.
+function GameCard({
+  to,
+  icon: Icon,
+  title,
+  line,
+  open,
+  children,
 }: {
-  messages: Board["chat"]
-  className?: string
+  to: "/games/rius" | "/games/bius" | "/games/sius"
+  icon: ComponentType<{ className?: string }>
+  title: string
+  line: string
+  open: boolean
+  children: ReactNode
 }) {
   return (
-    <Link to="/chat" className={cn(panel, "group", className)}>
+    <div className="bg-card flex min-w-0 flex-col gap-2 rounded-xl border p-4">
+      <Link
+        to={to}
+        className="focus-visible:ring-ring/50 flex flex-col gap-1 rounded-sm outline-none focus-visible:ring-3"
+      >
+        <div className="flex items-center gap-2">
+          <Icon className="text-muted-foreground size-3.5" />
+          <p className="text-sm font-semibold">{title}</p>
+          {open ? (
+            <span className="bg-online ml-auto size-2 rounded-full" />
+          ) : null}
+        </div>
+        <p className="text-muted-foreground text-sm leading-relaxed">{line}</p>
+      </Link>
+      {open ? (
+        <ul className="flex flex-col gap-1 text-sm">{children}</ul>
+      ) : null}
+    </div>
+  )
+}
+
+function ChainLine({
+  game,
+  round,
+}: {
+  game: "bius" | "sius"
+  round: Board["games"]["biu"][number]
+}) {
+  const { head, roundId } = round
+  if (!head) {
+    return (
+      <li>
+        <Link
+          to={game === "bius" ? "/games/bius/$roundId" : "/games/sius/$roundId"}
+          params={{ roundId }}
+          className={gameLine}
+        >
+          <GameLineText main="new round" side="set the first trick" />
+        </Link>
+      </li>
+    )
+  }
+  return (
+    <li>
+      <Link
+        to={
+          game === "bius"
+            ? "/games/bius/sets/$setId"
+            : "/games/sius/sets/$setId"
+        }
+        params={{ setId: head.setId }}
+        className={gameLine}
+      >
+        <GameLineText main={head.name} side={head.rider} />
+      </Link>
+    </li>
+  )
+}
+
+function GameCards({ games }: { games: Board["games"] }) {
+  return (
+    <div className="grid shrink-0 grid-cols-1 gap-4 lg:grid-cols-3">
+      <GameCard
+        to="/games/rius"
+        icon={MergeIcon}
+        title="rack it up"
+        line="post sets, then land everyone else's."
+        open={games.riu.length > 0}
+      >
+        {games.riu.map((round) => (
+          <li key={round.roundId}>
+            <Link
+              to={
+                round.status === "active"
+                  ? "/games/rius/active"
+                  : "/games/rius/upcoming"
+              }
+              className={gameLine}
+            >
+              <GameLineText
+                main={`round ${round.roundId}`}
+                side={
+                  round.status === "active"
+                    ? "land this week's sets"
+                    : "post sets for next week"
+                }
+              />
+            </Link>
+          </li>
+        ))}
+      </GameCard>
+      <GameCard
+        to="/games/bius"
+        icon={ArrowLeftRightIcon}
+        title="back it up"
+        line="back up the last trick, then set yours."
+        open={games.biu.length > 0}
+      >
+        {games.biu.map((round) => (
+          <ChainLine key={round.roundId} game="bius" round={round} />
+        ))}
+      </GameCard>
+      <GameCard
+        to="/games/sius"
+        icon={StackItUpIcon}
+        title="stack it up"
+        line="land the whole stack, then add a trick."
+        open={games.siu.length > 0}
+      >
+        {games.siu.map((round) => (
+          <ChainLine key={round.roundId} game="sius" round={round} />
+        ))}
+      </GameCard>
+    </div>
+  )
+}
+
+function ChatPanel({ messages }: { messages: Board["chat"] }) {
+  return (
+    <Link to="/chat" className={cn(panel, "group")}>
       <PanelLabel>chat</PanelLabel>
       <ul className={panelList}>
         {messages.map((message) => (
@@ -269,15 +298,9 @@ function ChatPanel({
   )
 }
 
-function PostsPanel({
-  posts,
-  className,
-}: {
-  posts: Board["posts"]
-  className?: string
-}) {
+function PostsPanel({ posts }: { posts: Board["posts"] }) {
   return (
-    <div className={cn(panel, className)}>
+    <div className={panel}>
       <Link to="/posts" className="group">
         <PanelLabel>posts</PanelLabel>
       </Link>
@@ -308,21 +331,16 @@ function SectionCard({
   icon: Icon,
   title,
   line,
-  className,
 }: {
-  to: "/games" | "/tricks" | "/vault" | "/users"
+  to: "/tricks" | "/vault" | "/users"
   icon: ComponentType<{ className?: string }>
   title: string
   line: string
-  className: string
 }) {
   return (
     <Link
       to={to}
-      className={cn(
-        "bg-card focus-visible:ring-ring/50 flex min-w-0 flex-col gap-1 rounded-xl border p-4 outline-none focus-visible:ring-3",
-        className,
-      )}
+      className="bg-card focus-visible:ring-ring/50 flex min-w-0 flex-col gap-1 rounded-xl border p-4 outline-none focus-visible:ring-3"
     >
       <div className="flex items-center gap-2">
         <Icon className="text-muted-foreground size-3.5" />
@@ -353,10 +371,6 @@ function RouteComponent() {
     void navigate({ to: "/ask" })
   }
 
-  // With no hero, chat and posts share the row and games joins the cards.
-  const { hero } = board
-  const cardSpan = hero ? "lg:col-span-4" : "lg:col-span-3"
-
   return (
     <>
       <PageHeader />
@@ -371,50 +385,29 @@ function RouteComponent() {
         <div className="shrink-0">
           <AskCompose busy={false} followUp={false} used={null} onAsk={onAsk} />
         </div>
-        {hero ? (
-          <div className="grid grid-cols-1 gap-4 lg:min-h-96 lg:grid-cols-12 lg:grid-rows-1">
-            <HeroPanel hero={hero} />
-            <div className="flex min-h-0 flex-col gap-4 lg:col-span-5">
-              <ChatPanel messages={board.chat} className="lg:shrink-0" />
-              <PostsPanel posts={board.posts} className="lg:grow" />
-            </div>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 gap-4 lg:min-h-0 lg:grid-cols-2 lg:grid-rows-1">
-            <ChatPanel messages={board.chat} />
-            <PostsPanel posts={board.posts} />
-          </div>
-        )}
-        <div className="grid shrink-0 grid-cols-1 gap-4 lg:grid-cols-12">
-          {hero ? null : (
-            <SectionCard
-              to="/games"
-              icon={PodiumIcon}
-              title="games"
-              line="rack it up, back it up and stack it up."
-              className={cardSpan}
-            />
-          )}
+        <GameCards games={board.games} />
+        <div className="grid grid-cols-1 gap-4 lg:min-h-0 lg:grid-cols-2 lg:grid-rows-1">
+          <ChatPanel messages={board.chat} />
+          <PostsPanel posts={board.posts} />
+        </div>
+        <div className="grid shrink-0 grid-cols-1 gap-4 lg:grid-cols-3">
           <SectionCard
             to="/tricks"
             icon={TrafficConeIcon}
             title="tricks"
             line="every trick, who landed it first, and how the tricks connect."
-            className={cardSpan}
           />
           <SectionCard
             to="/vault"
             icon={LockIcon}
             title="vault"
             line="the old videos, kept safe and easy to find."
-            className={cardSpan}
           />
           <SectionCard
             to="/users"
             icon={UsersIcon}
             title="users"
             line="riders from around the world, on a list and on a globe."
-            className={cardSpan}
           />
         </div>
       </div>
