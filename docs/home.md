@@ -29,7 +29,7 @@ The card header links to the game page. A green dot shows when the game has some
 
 Chat looks like the chat page: the name shows once for messages in a row from one rider, the reader's own messages sit on the right, and a bubble shows at most two lines.
 
-On a laptop, chat sets the height of its row. The posts card has `contain: size`, so it adds no height of its own, and its list wraps into a hidden column, so it shows only the whole posts that fit. Nothing moves after load. On a phone the cards stack, and posts shows its first three.
+On a laptop, chat sets the height of its row, and no row shrinks below its content, so a short screen scrolls the page. The posts card has `contain: size`, so it adds no height of its own, and its list wraps into a hidden column, so it shows only the whole posts that fit. Nothing moves after load. On a phone the cards stack, and posts shows its first three.
 
 ## The ask box
 

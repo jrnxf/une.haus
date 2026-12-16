@@ -465,15 +465,15 @@ function RouteComponent() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      {/* On a laptop the board fills the screen, so the page does not scroll.
-          Only the middle row gives up height, down to a floor. */}
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 p-4 md:p-6 lg:min-h-0 lg:flex-1">
+      {/* No row shrinks: chat sets the middle row's height, and on a short
+          screen the page scrolls. */}
+      <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 p-4 md:p-6">
         <h1 className="sr-only">{SITE_NAME}</h1>
         <div className="shrink-0">
           <AskCompose busy={false} followUp={false} used={null} onAsk={onAsk} />
         </div>
         <GameCards games={board.games} />
-        <div className="grid grid-cols-1 gap-4 lg:min-h-0 lg:grid-cols-2 lg:grid-rows-1">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:grid-rows-1">
           <ChatPanel messages={board.chat} />
           <PostsPanel posts={board.posts} />
         </div>
