@@ -13,14 +13,14 @@ import { AskCompose } from "~/components/ask/ask-compose"
 import { StackItUpIcon } from "~/components/icons/stack-it-up-icon"
 import { PageHeader } from "~/components/page-header"
 import { RichText } from "~/components/rich-text"
-import { Avatar, AvatarFallback, AvatarImage } from "~/components/ui/avatar"
+import { Button } from "~/components/ui/button"
 import { useAskThread } from "~/lib/ask/thread-context"
 import { home } from "~/lib/home"
 import { SITE_NAME, SITE_URL, seo } from "~/lib/seo"
 import { useSessionUser } from "~/lib/session/hooks"
 import { cn } from "~/lib/utils"
 
-import type { ComponentType, ReactNode } from "react"
+import type { ComponentType } from "react"
 
 export const Route = createFileRoute("/")({
   loader: async ({ context }) => {
@@ -135,41 +135,111 @@ function GameLineText({ main, side }: { main: string; side: string }) {
   )
 }
 
-// A game and its open rounds. The header links to the game, and each line
-// links to the page where a rider plays that round.
-function GameCard({
+const cardClass = "bg-card flex min-w-0 flex-col gap-2 rounded-xl border p-4"
+
+// The header of a game card links to the game. A green dot shows when the
+// game has something to play now.
+function GameHeader({
   to,
   icon: Icon,
   title,
-  line,
   open,
-  children,
 }: {
   to: "/games/rius" | "/games/bius" | "/games/sius"
   icon: ComponentType<{ className?: string }>
   title: string
-  line: string
   open: boolean
-  children: ReactNode
 }) {
   return (
-    <div className="bg-card flex min-w-0 flex-col gap-2 rounded-xl border p-4">
-      <Link
-        to={to}
-        className="focus-visible:ring-ring/50 flex flex-col gap-1 rounded-sm outline-none focus-visible:ring-3"
-      >
-        <div className="flex items-center gap-2">
-          <Icon className="text-muted-foreground size-3.5" />
-          <p className="text-sm font-semibold">{title}</p>
+    <Link
+      to={to}
+      className="focus-visible:ring-ring/50 flex items-center gap-2 rounded-sm outline-none focus-visible:ring-3"
+    >
+      <Icon className="text-muted-foreground size-3.5" />
+      <p className="text-sm font-semibold">{title}</p>
+      {open ? <span className="bg-online ml-auto size-2 rounded-full" /> : null}
+    </Link>
+  )
+}
+
+function ColumnLabel({ children }: { children: string }) {
+  return <p className="text-muted-foreground text-xs">{children}</p>
+}
+
+// Rack it up runs across the board. Left: this week's newest sets. Right: who
+// posted for next week, and the button to join. Neither side shows a count.
+function RiuBar({ riu }: { riu: Board["games"]["riu"] }) {
+  const open = riu.sets.length > 0
+  return (
+    <div className={cardClass}>
+      <GameHeader
+        to="/games/rius"
+        icon={MergeIcon}
+        title="rack it up"
+        open={open}
+      />
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div className="flex min-w-0 flex-col gap-1 md:col-span-2">
+          <ColumnLabel>this week</ColumnLabel>
           {open ? (
-            <span className="bg-online ml-auto size-2 rounded-full" />
-          ) : null}
+            <ul className="flex flex-col gap-1 text-sm">
+              {riu.sets.map((set) => (
+                <li key={set.setId}>
+                  <Link
+                    to="/games/rius/sets/$setId"
+                    params={{ setId: set.setId }}
+                    className={gameLine}
+                  >
+                    <GameLineText main={set.name} side={set.rider} />
+                  </Link>
+                </li>
+              ))}
+              {riu.moreSets ? (
+                <li>
+                  <Link
+                    to="/games/rius/active"
+                    className={cn(gameLine, "text-muted-foreground")}
+                  >
+                    more sets →
+                  </Link>
+                </li>
+              ) : null}
+            </ul>
+          ) : (
+            <p className="text-muted-foreground text-sm">
+              no round this week. post a set to start next week.
+            </p>
+          )}
         </div>
-        <p className="text-muted-foreground text-sm leading-relaxed">{line}</p>
-      </Link>
-      {open ? (
-        <ul className="flex flex-col gap-1 text-sm">{children}</ul>
-      ) : null}
+        <div className="flex min-w-0 flex-col gap-1 border-t pt-4 md:border-t-0 md:border-l md:pt-0 md:pl-4">
+          <ColumnLabel>next week</ColumnLabel>
+          {riu.riders.length === 0 ? (
+            <p className="text-muted-foreground text-sm">
+              no one has posted yet.
+            </p>
+          ) : (
+            <p
+              className={cn(
+                "text-muted-foreground text-sm",
+                riu.moreRiders ? "truncate" : "line-clamp-2",
+              )}
+            >
+              {riu.riders.join(", ")}
+            </p>
+          )}
+          {riu.moreRiders ? (
+            <Link
+              to="/games/rius/upcoming"
+              className="focus-visible:ring-ring/50 w-max rounded-sm text-sm outline-none hover:underline focus-visible:ring-3"
+            >
+              and more
+            </Link>
+          ) : null}
+          <Button asChild size="sm" className="mt-auto self-end">
+            <Link to="/games/rius/upcoming">join</Link>
+          </Button>
+        </div>
+      </div>
     </div>
   )
 }
@@ -212,101 +282,118 @@ function ChainLine({
   )
 }
 
-function GameCards({ games }: { games: Board["games"] }) {
+// Back it up or stack it up: one line for each open round, at most three.
+// With no open round, a prompt and a button to the game page, where a rider
+// starts one.
+function ChainCard({
+  game,
+  icon,
+  title,
+  rounds,
+}: {
+  game: "bius" | "sius"
+  icon: ComponentType<{ className?: string }>
+  title: string
+  rounds: Board["games"]["biu"]
+}) {
+  const to = game === "bius" ? "/games/bius" : "/games/sius"
   return (
-    <div className="grid shrink-0 grid-cols-1 gap-4 lg:grid-cols-3">
-      <GameCard
-        to="/games/rius"
-        icon={MergeIcon}
-        title="rack it up"
-        line="post sets, then land everyone else's."
-        open={games.riu.length > 0}
-      >
-        {games.riu.map((round) => (
-          <li key={round.roundId}>
-            <Link
-              to={
-                round.status === "active"
-                  ? "/games/rius/active"
-                  : "/games/rius/upcoming"
-              }
-              className={gameLine}
-            >
-              <GameLineText
-                main={`round ${round.roundId}`}
-                side={
-                  round.status === "active"
-                    ? "land this week's sets"
-                    : "post sets for next week"
-                }
-              />
-            </Link>
-          </li>
-        ))}
-      </GameCard>
-      <GameCard
-        to="/games/bius"
-        icon={ArrowLeftRightIcon}
-        title="back it up"
-        line="back up the last trick, then set yours."
-        open={games.biu.length > 0}
-      >
-        {games.biu.map((round) => (
-          <ChainLine key={round.roundId} game="bius" round={round} />
-        ))}
-      </GameCard>
-      <GameCard
-        to="/games/sius"
-        icon={StackItUpIcon}
-        title="stack it up"
-        line="land the whole stack, then add a trick."
-        open={games.siu.length > 0}
-      >
-        {games.siu.map((round) => (
-          <ChainLine key={round.roundId} game="sius" round={round} />
-        ))}
-      </GameCard>
+    <div className={cardClass}>
+      <GameHeader to={to} icon={icon} title={title} open={rounds.length > 0} />
+      {rounds.length > 0 ? (
+        <ul className="flex flex-col gap-1 text-sm">
+          {rounds.map((round) => (
+            <ChainLine key={round.roundId} game={game} round={round} />
+          ))}
+        </ul>
+      ) : (
+        <div className="flex flex-1 flex-col gap-2">
+          <p className="text-muted-foreground text-sm">
+            no round is open. start one with your trick.
+          </p>
+          <Button asChild size="sm" className="mt-auto self-end">
+            <Link to={to}>start</Link>
+          </Button>
+        </div>
+      )}
     </div>
   )
 }
 
+function GameCards({ games }: { games: Board["games"] }) {
+  return (
+    <div className="flex shrink-0 flex-col gap-4">
+      <RiuBar riu={games.riu} />
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <ChainCard
+          game="bius"
+          icon={ArrowLeftRightIcon}
+          title="back it up"
+          rounds={games.biu}
+        />
+        <ChainCard
+          game="sius"
+          icon={StackItUpIcon}
+          title="stack it up"
+          rounds={games.siu}
+        />
+      </div>
+    </div>
+  )
+}
+
+// Chat looks like the chat page: the name once for messages in a row from one
+// rider, and the reader's own messages on the right. A bubble shows at most
+// two lines.
 function ChatPanel({ messages }: { messages: Board["chat"] }) {
+  const sessionUser = useSessionUser()
   return (
     <Link to="/chat" className={cn(panel, "group")}>
       <PanelLabel>chat</PanelLabel>
-      <ul className={panelList}>
-        {messages.map((message) => (
-          <li key={message.id} className="flex w-full min-w-0 gap-3">
-            <Avatar
-              className="size-8 shrink-0"
-              cloudflareId={message.user.avatarId}
-              alt={message.user.name}
+      <ul className={cn(panelList, "gap-1")}>
+        {messages.map((message, index) => {
+          const own = sessionUser?.id === message.user.id
+          const first = messages[index - 1]?.user.id !== message.user.id
+          return (
+            <li
+              key={message.id}
+              className={cn(
+                "flex w-full min-w-0 flex-col gap-1",
+                own ? "items-end" : "items-start",
+                first && index > 0 && "pt-2",
+              )}
             >
-              <AvatarImage width={64} quality={85} />
-              <AvatarFallback name={message.user.name} />
-            </Avatar>
-            <div className="min-w-0">
-              <div className="text-sm font-medium">{message.user.name}</div>
-              <div className="text-muted-foreground line-clamp-2 text-sm">
-                <RichText content={message.content} mentionMode="plainText" />
+              {first ? (
+                <span className="text-sm font-medium">{message.user.name}</span>
+              ) : null}
+              <div className="bg-background max-w-4/5 rounded-md border px-3 py-2 text-sm wrap-anywhere">
+                <div className="line-clamp-2">
+                  <RichText content={message.content} mentionMode="plainText" />
+                </div>
               </div>
-            </div>
-          </li>
-        ))}
+            </li>
+          )
+        })}
       </ul>
     </Link>
   )
 }
 
+// Posts take the height of chat beside them: `contain: size` gives the card
+// no height of its own on a laptop, and the list shows only the whole posts
+// that fit. On a phone the cards stack, and posts shows its first three.
 function PostsPanel({ posts }: { posts: Board["posts"] }) {
   return (
-    <div className={panel}>
+    <div className={cn(panel, "lg:contain-size")}>
       <Link to="/posts" className="group">
         <PanelLabel>posts</PanelLabel>
       </Link>
       <ul className={panelList}>
-        {posts.map((post) => (
-          <li key={post.id} className="w-full min-w-0">
+        {posts.map((post, index) => (
+          <li
+            key={post.id}
+            className={cn("w-full min-w-0", index >= 3 && "max-lg:hidden")}
+          >
             <Link
               to="/posts/$postId"
               params={{ postId: post.id }}

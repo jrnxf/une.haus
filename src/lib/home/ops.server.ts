@@ -1,19 +1,26 @@
 import "@tanstack/react-start/server-only"
-import { asc, desc, eq, inArray, isNull } from "drizzle-orm"
+import { desc, eq, isNull, max } from "drizzle-orm"
 
 import { db } from "~/db"
 import {
   biuSets,
   chatMessages,
   posts,
+  riuSets,
   rius,
   siuSets,
   sius,
   users,
 } from "~/db/schema"
 
-// How many chat messages and posts the board shows.
-const TEASER_COUNT = 3
+// How many chat messages the board shows. Chat sets the height of its row.
+const CHAT_COUNT = 3
+// How many posts the board sends. The posts card shows only the whole posts
+// that fit beside chat, and hides the rest with CSS.
+const POSTS_COUNT = 8
+// The rack it up bar shows this week's newest sets and next week's riders.
+const RIU_SET_COUNT = 3
+const RIU_RIDER_COUNT = 4
 
 // The newest live set of a back it up or stack it up round: the trick a rider
 // plays next. Null when the round has no live set yet.
@@ -21,13 +28,53 @@ type HomeHead = { setId: number; name: string; rider: string } | null
 
 export type HomeRound = { roundId: number; head: HomeHead }
 
-// The open rounds of each game, for the game cards on the home board. Each
-// game caps its open rounds (rack it up has one active and one upcoming
-// round, the other two at most three each), so every round fits its card.
+// Rack it up on the home board: this week's newest sets, and the first names
+// of the riders who posted for next week, newest first. Each list says if it
+// has more, but never how many: the board shows no counts.
+export type HomeRiu = {
+  sets: { setId: number; name: string; rider: string }[]
+  moreSets: boolean
+  riders: string[]
+  moreRiders: boolean
+}
+
+// The open rounds of each game, for the game cards on the home board. Back it
+// up and stack it up cap their open rounds at three, so every round fits its
+// card.
 export type HomeGames = {
-  riu: { roundId: number; status: "active" | "upcoming" }[]
+  riu: HomeRiu
   biu: HomeRound[]
   siu: HomeRound[]
+}
+
+const firstName = (name: string) => name.trim().split(/\s+/)[0] ?? name
+
+async function getHomeRiu(): Promise<HomeRiu> {
+  const [sets, riders] = await Promise.all([
+    db
+      .select({ setId: riuSets.id, name: riuSets.name, rider: users.name })
+      .from(riuSets)
+      .innerJoin(rius, eq(riuSets.riuId, rius.id))
+      .innerJoin(users, eq(riuSets.userId, users.id))
+      .where(eq(rius.status, "active"))
+      .orderBy(desc(riuSets.createdAt), desc(riuSets.id))
+      .limit(RIU_SET_COUNT + 1),
+    db
+      .select({ name: users.name, lastSet: max(riuSets.createdAt) })
+      .from(riuSets)
+      .innerJoin(rius, eq(riuSets.riuId, rius.id))
+      .innerJoin(users, eq(riuSets.userId, users.id))
+      .where(eq(rius.status, "upcoming"))
+      .groupBy(users.id)
+      .orderBy(desc(max(riuSets.createdAt)), desc(users.id))
+      .limit(RIU_RIDER_COUNT + 1),
+  ])
+  return {
+    sets: sets.slice(0, RIU_SET_COUNT),
+    moreSets: sets.length > RIU_SET_COUNT,
+    riders: riders.slice(0, RIU_RIDER_COUNT).map((r) => firstName(r.name)),
+    moreRiders: riders.length > RIU_RIDER_COUNT,
+  }
 }
 
 // The newest live set of a round, by chain position, with its rider.
@@ -60,12 +107,8 @@ function toHomeRounds(rounds: RoundWithHead[]): HomeRound[] {
 }
 
 export async function getHomeGames(): Promise<HomeGames> {
-  const [riuRounds, biuRounds, siuRounds] = await Promise.all([
-    db
-      .select({ roundId: rius.id, status: rius.status })
-      .from(rius)
-      .where(inArray(rius.status, ["active", "upcoming"]))
-      .orderBy(asc(rius.id)),
+  const [riu, biuRounds, siuRounds] = await Promise.all([
+    getHomeRiu(),
     db.query.bius.findMany({
       columns: { id: true },
       with: {
@@ -90,9 +133,7 @@ export async function getHomeGames(): Promise<HomeGames> {
   ])
 
   return {
-    riu: riuRounds.flatMap(({ roundId, status }) =>
-      status === "active" || status === "upcoming" ? [{ roundId, status }] : [],
-    ),
+    riu,
     biu: toHomeRounds(biuRounds),
     siu: toHomeRounds(siuRounds),
   }
@@ -103,12 +144,12 @@ async function latestChat() {
     .select({
       content: chatMessages.content,
       id: chatMessages.id,
-      user: { avatarId: users.avatarId, name: users.name },
+      user: { id: users.id, name: users.name },
     })
     .from(chatMessages)
     .innerJoin(users, eq(chatMessages.userId, users.id))
     .orderBy(desc(chatMessages.id))
-    .limit(TEASER_COUNT)
+    .limit(CHAT_COUNT)
   // Oldest first, as the chat page shows them.
   return rows.toReversed()
 }
@@ -118,7 +159,7 @@ function latestPosts() {
     .select({ content: posts.content, id: posts.id, title: posts.title })
     .from(posts)
     .orderBy(desc(posts.id))
-    .limit(TEASER_COUNT)
+    .limit(POSTS_COUNT)
 }
 
 // Everything the home board shows, in one small read. It has no counts and
