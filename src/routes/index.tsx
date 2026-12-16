@@ -106,9 +106,9 @@ const jsonLd = {
 
 type Board = Awaited<ReturnType<typeof home.board.fn>>
 
-// On a laptop the board fills the screen below the header, so chat and posts
-// may get shorter than their lists. The list wraps into a hidden second column
-// instead of growing, so it shows only the items that fit whole.
+// On a laptop posts take chat's height, so their list may be taller than the
+// card. The list wraps into a hidden second column instead of growing, so it
+// shows only the items that fit whole.
 const panel =
   "bg-card flex min-h-0 min-w-0 flex-col gap-4 rounded-xl border p-6 lg:p-4"
 const panelList = "flex min-h-0 flex-col flex-wrap gap-4 overflow-hidden"
