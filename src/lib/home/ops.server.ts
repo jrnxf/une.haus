@@ -1,101 +1,142 @@
 import "@tanstack/react-start/server-only"
-import { and, asc, desc, eq, isNotNull, isNull, sql } from "drizzle-orm"
+import { desc, eq, isNull, max } from "drizzle-orm"
 
 import { db } from "~/db"
 import {
   biuSets,
   chatMessages,
-  muxVideos,
   posts,
   riuSets,
   rius,
+  siuSets,
+  sius,
   users,
 } from "~/db/schema"
 
-// How many chat messages, posts and hero sets the board shows.
-const TEASER_COUNT = 3
+// How many chat messages the board shows. Chat sets the height of its row.
+const CHAT_COUNT = 3
+// How many posts the board sends. The posts card shows only the whole posts
+// that fit beside chat, and hides the rest with CSS.
+const POSTS_COUNT = 8
+// The rack it up bar shows this week's newest sets and next week's riders.
+const RIU_SET_COUNT = 3
+const RIU_RIDER_COUNT = 4
 
-type HeroSet = { id: number; name: string; rider: string }
+// The newest live set of a back it up or stack it up round: the trick a rider
+// plays next. Null when the round has no live set yet.
+type HomeHead = { setId: number; name: string; rider: string } | null
 
-// The big panel on the home board. Every hero has a video, so the panel is
-// never an empty box.
-export type HomeHero =
-  | { kind: "riu"; riuId: number; playbackId: string; sets: HeroSet[] }
-  | {
-      kind: "biu"
-      biuId: number
-      playbackId: string
-      rider: string
-      trick: string
-    }
-  | { kind: "lastRiu"; riuId: number; playbackId: string; sets: HeroSet[] }
+export type HomeRound = { roundId: number; head: HomeHead }
 
-// The newest round with this status that has a set with a ready video.
-async function riuRound(status: "active" | "archived") {
-  const [lead] = await db
-    .select({ playbackId: muxVideos.playbackId, riuId: riuSets.riuId })
-    .from(riuSets)
-    .innerJoin(rius, eq(riuSets.riuId, rius.id))
-    .innerJoin(muxVideos, eq(riuSets.muxAssetId, muxVideos.assetId))
-    .where(and(eq(rius.status, status), isNotNull(muxVideos.playbackId)))
-    .orderBy(desc(rius.createdAt), desc(rius.id), asc(riuSets.id))
-    .limit(1)
-  if (!lead?.playbackId) return null
-
-  const sets = await db
-    .select({ id: riuSets.id, name: riuSets.name, rider: users.name })
-    .from(riuSets)
-    .innerJoin(users, eq(riuSets.userId, users.id))
-    .where(eq(riuSets.riuId, lead.riuId))
-    .orderBy(asc(riuSets.id))
-    .limit(TEASER_COUNT)
-
-  return { playbackId: lead.playbackId, riuId: lead.riuId, sets }
+// Rack it up on the home board: this week's newest sets, and the first names
+// of the riders who posted for next week, newest first. Each list says if it
+// has more, but never how many: the board shows no counts.
+export type HomeRiu = {
+  sets: { setId: number; name: string; rider: string }[]
+  moreSets: boolean
+  riders: string[]
+  moreRiders: boolean
 }
 
-// The newest back it up trick that is still the last set of its chain, so
-// a rider can back it up now.
-async function biuTrick() {
-  const [head] = await db
-    .select({
-      biuId: biuSets.biuId,
-      playbackId: muxVideos.playbackId,
-      rider: users.name,
-      trick: biuSets.name,
-    })
-    .from(biuSets)
-    .innerJoin(users, eq(biuSets.userId, users.id))
-    .innerJoin(muxVideos, eq(biuSets.muxAssetId, muxVideos.assetId))
-    .where(
-      and(
-        isNull(biuSets.deletedAt),
-        isNotNull(muxVideos.playbackId),
-        sql`${biuSets.position} = (
-          SELECT max(chain.position) FROM biu_sets chain
-          WHERE chain.biu_id = ${biuSets.biuId}
-        )`,
-      ),
+// The open rounds of each game, for the game cards on the home board. Back it
+// up and stack it up cap their open rounds at three, so every round fits its
+// card.
+export type HomeGames = {
+  riu: HomeRiu
+  biu: HomeRound[]
+  siu: HomeRound[]
+}
+
+const firstName = (name: string) => name.trim().split(/\s+/)[0] ?? name
+
+async function getHomeRiu(): Promise<HomeRiu> {
+  const [sets, riders] = await Promise.all([
+    db
+      .select({ setId: riuSets.id, name: riuSets.name, rider: users.name })
+      .from(riuSets)
+      .innerJoin(rius, eq(riuSets.riuId, rius.id))
+      .innerJoin(users, eq(riuSets.userId, users.id))
+      .where(eq(rius.status, "active"))
+      .orderBy(desc(riuSets.createdAt), desc(riuSets.id))
+      .limit(RIU_SET_COUNT + 1),
+    db
+      .select({ name: users.name, lastSet: max(riuSets.createdAt) })
+      .from(riuSets)
+      .innerJoin(rius, eq(riuSets.riuId, rius.id))
+      .innerJoin(users, eq(riuSets.userId, users.id))
+      .where(eq(rius.status, "upcoming"))
+      .groupBy(users.id)
+      .orderBy(desc(max(riuSets.createdAt)), desc(users.id))
+      .limit(RIU_RIDER_COUNT + 1),
+  ])
+  return {
+    sets: sets.slice(0, RIU_SET_COUNT),
+    moreSets: sets.length > RIU_SET_COUNT,
+    riders: riders.slice(0, RIU_RIDER_COUNT).map((r) => firstName(r.name)),
+    moreRiders: riders.length > RIU_RIDER_COUNT,
+  }
+}
+
+// The newest live set of a round, by chain position, with its rider.
+const HEAD_SET = {
+  columns: { id: true, name: true, createdAt: true },
+  limit: 1,
+  with: { user: { columns: { name: true } } },
+} as const
+
+type RoundWithHead = {
+  id: number
+  sets: { id: number; name: string; createdAt: Date; user: { name: string } }[]
+}
+
+// Rounds with a newest set first, then rounds with none, newest round first.
+function toHomeRounds(rounds: RoundWithHead[]): HomeRound[] {
+  return rounds
+    .map((round) => ({ round, set: round.sets[0] }))
+    .toSorted(
+      (a, b) =>
+        (b.set?.createdAt.getTime() ?? 0) - (a.set?.createdAt.getTime() ?? 0) ||
+        b.round.id - a.round.id,
     )
-    .orderBy(desc(biuSets.createdAt), desc(biuSets.id))
-    .limit(1)
-  if (!head?.playbackId) return null
-  return { ...head, playbackId: head.playbackId }
+    .map(({ round, set }) => ({
+      roundId: round.id,
+      head: set
+        ? { setId: set.id, name: set.name, rider: set.user.name }
+        : null,
+    }))
 }
 
-// The hero shows the first thing a rider can act on: this week's rack it up
-// sets, then the newest back it up trick, then the last finished round.
-// Null when nothing has a video. The board then has no hero.
-export async function getHomeHero(): Promise<HomeHero | null> {
-  const active = await riuRound("active")
-  if (active) return { kind: "riu", ...active }
+export async function getHomeGames(): Promise<HomeGames> {
+  const [riu, biuRounds, siuRounds] = await Promise.all([
+    getHomeRiu(),
+    db.query.bius.findMany({
+      columns: { id: true },
+      with: {
+        sets: {
+          ...HEAD_SET,
+          where: isNull(biuSets.deletedAt),
+          orderBy: desc(biuSets.position),
+        },
+      },
+    }),
+    db.query.sius.findMany({
+      columns: { id: true },
+      where: eq(sius.status, "active"),
+      with: {
+        sets: {
+          ...HEAD_SET,
+          where: isNull(siuSets.deletedAt),
+          orderBy: desc(siuSets.position),
+        },
+      },
+    }),
+  ])
 
-  const trick = await biuTrick()
-  if (trick) return { kind: "biu", ...trick }
-
-  const last = await riuRound("archived")
-  if (last) return { kind: "lastRiu", ...last }
-
-  return null
+  return {
+    riu,
+    biu: toHomeRounds(biuRounds),
+    siu: toHomeRounds(siuRounds),
+  }
 }
 
 async function latestChat() {
@@ -103,12 +144,12 @@ async function latestChat() {
     .select({
       content: chatMessages.content,
       id: chatMessages.id,
-      user: { avatarId: users.avatarId, name: users.name },
+      user: { id: users.id, name: users.name },
     })
     .from(chatMessages)
     .innerJoin(users, eq(chatMessages.userId, users.id))
     .orderBy(desc(chatMessages.id))
-    .limit(TEASER_COUNT)
+    .limit(CHAT_COUNT)
   // Oldest first, as the chat page shows them.
   return rows.toReversed()
 }
@@ -118,16 +159,16 @@ function latestPosts() {
     .select({ content: posts.content, id: posts.id, title: posts.title })
     .from(posts)
     .orderBy(desc(posts.id))
-    .limit(TEASER_COUNT)
+    .limit(POSTS_COUNT)
 }
 
 // Everything the home board shows, in one small read. It has no counts and
 // no times: the board must not show how quiet the site is.
 export async function getHomeBoard() {
-  const [hero, chat, latest] = await Promise.all([
-    getHomeHero(),
+  const [games, chat, latest] = await Promise.all([
+    getHomeGames(),
     latestChat(),
     latestPosts(),
   ])
-  return { chat, hero, posts: latest }
+  return { chat, games, posts: latest }
 }
