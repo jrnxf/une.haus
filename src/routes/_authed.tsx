@@ -1,5 +1,9 @@
 import * as Sentry from "@sentry/tanstackstart-react"
-import { createFileRoute, redirect } from "@tanstack/react-router"
+import {
+  createFileRoute,
+  type ErrorComponentProps,
+  redirect,
+} from "@tanstack/react-router"
 import { useEffect } from "react"
 
 import { session } from "~/lib/session"
@@ -25,12 +29,12 @@ export const Route = createFileRoute("/_authed")({
   errorComponent: AuthedErrorComponent,
 })
 
-function AuthedErrorComponent({ error }: { error: Error }) {
+function AuthedErrorComponent({ error }: ErrorComponentProps) {
   useEffect(() => {
     Sentry.captureException(error)
   }, [error])
 
-  if (error.message === "Not authenticated") {
+  if (error instanceof Error && error.message === "Not authenticated") {
     return <p>You are not authenticated</p>
   }
 
