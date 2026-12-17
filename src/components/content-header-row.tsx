@@ -22,8 +22,8 @@ export function ContentHeaderRow({
         className,
       )}
     >
-      {hasLeft ? <div className="flex gap-2">{left}</div> : null}
-      {right ? <div className="flex gap-2">{right}</div> : null}
+      {hasLeft ? <div className="flex min-w-0 flex-1 gap-2">{left}</div> : null}
+      {right ? <div className="flex shrink-0 gap-2">{right}</div> : null}
     </div>
   )
 

@@ -4,6 +4,7 @@ import { useCallback } from "react"
 import { z } from "zod"
 
 import { PageHeader } from "~/components/page-header"
+import { UsersViewSwitch } from "~/components/users/users-view-switch"
 import { seo } from "~/lib/seo"
 import { users } from "~/lib/users"
 import { MapView } from "~/views/map"
@@ -57,6 +58,9 @@ function RouteComponent() {
           <PageHeader.Crumb to="/users">users</PageHeader.Crumb>
           <PageHeader.Crumb>globe</PageHeader.Crumb>
         </PageHeader.Breadcrumbs>
+        <PageHeader.Right>
+          <UsersViewSwitch view="globe" />
+        </PageHeader.Right>
       </PageHeader>
       <div className="relative min-h-0 flex-1">
         <MapView

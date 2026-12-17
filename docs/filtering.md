@@ -196,6 +196,14 @@ The hook returns:
 | `queryParams`         | `Record<string, string \| string[] \| undefined>` | Deferred params for the suspense query            |
 | `operators`           | `Record<string, "contain" \| "equal">`            | Filter operator metadata                          |
 
+## How `<Filters>` renders
+
+Every list page uses the same one-line toolbar:
+
+- A field with `type: "text"` renders as an always-visible search box. Its placeholder comes from `placeholder`, or "search...". Typing adds the filter with the field's default operator. Clearing the box (the × button or Escape) removes it.
+- The "filters" button lists only the other fields. Their active filters render as chips (label, operator, value, ×) after the button.
+- The bar never wraps. The search box shrinks to a minimum of `min-w-30`, and the button and chips scroll sideways when they run out of room. In `ContentHeaderRow`, the left side grows and the right side keeps its width.
+
 ## Canonical examples
 
 | Route     | Type                       | File                          |

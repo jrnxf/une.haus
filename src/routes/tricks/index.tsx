@@ -525,8 +525,9 @@ function TricksListPage() {
           }
           right={
             <>
+              {/* Hidden on a phone, where the search box needs the room. */}
               {sessionUser && (
-                <span className="text-muted-foreground self-center text-sm tabular-nums">
+                <span className="text-muted-foreground self-center text-sm tabular-nums max-sm:hidden">
                   {landedCount} / {data.tricks.length} landed
                 </span>
               )}

@@ -1,7 +1,8 @@
-import { CheckIcon, FilterIcon, XIcon } from "lucide-react"
+import { CheckIcon, FilterIcon, SearchIcon, XIcon } from "lucide-react"
 import { createContext, useCallback, useContext } from "react"
 
 import {
+  addFilterByField,
   countSelected,
   DEFAULT_OPERATORS,
   findSelectedLeaves,
@@ -304,6 +305,53 @@ function FilterChip({
   )
 }
 
+// --- Search box (text fields) ---
+
+function FilterSearch({
+  field,
+  value,
+  onChange,
+}: {
+  field: FilterField
+  value: string
+  onChange: (value: string) => void
+}) {
+  return (
+    <label
+      className={cn(
+        "border-input text-muted-foreground dark:bg-input/30 flex h-9 min-w-30 flex-1 cursor-text items-center gap-2 rounded-md border bg-transparent px-2",
+        "focus-within:ring-ring focus-within:ring-2",
+      )}
+    >
+      <SearchIcon aria-hidden className="size-4 shrink-0 opacity-50" />
+      <input
+        type="search"
+        aria-label={field.label}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === "Escape" && value) {
+            e.preventDefault()
+            onChange("")
+          }
+        }}
+        placeholder={field.placeholder ?? "search..."}
+        className="text-foreground placeholder:text-muted-foreground min-w-0 flex-1 bg-transparent text-base outline-none sm:text-sm [&::-webkit-search-cancel-button]:hidden"
+      />
+      {value && (
+        <button
+          type="button"
+          aria-label="clear search"
+          onClick={() => onChange("")}
+          className="hover:text-foreground shrink-0 rounded-sm"
+        >
+          <XIcon className="size-4" />
+        </button>
+      )}
+    </label>
+  )
+}
+
 // --- Add-filter dropdown (field picker) ---
 
 function FiltersTrigger({
@@ -327,10 +375,18 @@ function FiltersTrigger({
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        render={<Button variant="outline" size={size ?? "sm"} />}
+        render={
+          <Button variant="outline" size={size ?? "sm"} className="shrink-0" />
+        }
       >
-        <FilterIcon data-icon="inline-start" className="size-3.5" />
-        filters
+        {/* On a phone the button shows only the icon, so the search box keeps
+            its room. The 1px shift centers the icon in the uneven padding
+            that the button gives an inline-start icon. */}
+        <FilterIcon
+          data-icon="inline-start"
+          className="size-3.5 max-sm:translate-x-px"
+        />
+        <span className="max-sm:sr-only">filters</span>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" className="w-[220px]">
         {availableFields.map((field) => (
@@ -387,37 +443,79 @@ function Filters({
     [filters, onFiltersChange],
   )
 
+  // Text fields render as an always-visible search box, so the menu and the
+  // chips only hold the other fields.
+  const searchFields = fields.filter((f) => f.type === "text")
+  const menuFields = fields.filter((f) => f.type !== "text")
+  const chipFilters = filters.filter((af) =>
+    menuFields.some((f) => f.key === af.field),
+  )
+
+  const setSearchValue = useCallback(
+    (fieldKey: string, value: string) => {
+      if (!value) {
+        onFiltersChange(filters.filter((f) => f.field !== fieldKey))
+        return
+      }
+      const withField = addFilterByField(filters, fields, fieldKey)
+      onFiltersChange(
+        withField.map((f) =>
+          f.field === fieldKey ? { ...f, values: [value] } : f,
+        ),
+      )
+    },
+    [fields, filters, onFiltersChange],
+  )
+
   return (
     <FilterSizeContext.Provider value={{ size }}>
-      <div className={cn("flex flex-wrap items-center gap-2", className)}>
+      <div className={cn("flex min-w-0 flex-1 items-center gap-2", className)}>
+        {searchFields.map((field) => (
+          <FilterSearch
+            key={field.key}
+            field={field}
+            value={filters.find((f) => f.field === field.key)?.values[0] ?? ""}
+            onChange={(value) => setSearchValue(field.key, value)}
+          />
+        ))}
+
         <FiltersTrigger
-          fields={fields}
+          fields={menuFields}
           filters={filters}
           onSelectField={toggleFieldFilter}
           size={size}
         />
 
-        {filters.map((af) => {
-          const field = fields.find((f) => f.key === af.field)
-          if (!field) return null
-          return (
-            <FilterChip
-              key={af.id}
-              field={field}
-              active={af}
-              onUpdateOperator={(operator) => updateFilter(af.id, { operator })}
-              onToggleValue={(value) => {
-                const has = af.values.includes(value)
-                const nextValues = has
-                  ? af.values.filter((v) => v !== value)
-                  : [...af.values, value]
-                updateFilter(af.id, { values: nextValues })
-              }}
-              onSetValues={(values) => updateFilter(af.id, { values })}
-              onRemove={() => removeFilter(af.id)}
-            />
-          )
-        })}
+        {chipFilters.length > 0 && (
+          // One row: when the chips run out of room they scroll sideways.
+          // The padding keeps focus rings clear of the scroll clip. The right
+          // side has none, so the clip edge keeps the gap to the next item.
+          <div className="-my-1 -ml-1 flex min-w-0 [scrollbar-width:none] items-center gap-2 overflow-x-auto py-1 pl-1">
+            {chipFilters.map((af) => {
+              const field = menuFields.find((f) => f.key === af.field)
+              if (!field) return null
+              return (
+                <FilterChip
+                  key={af.id}
+                  field={field}
+                  active={af}
+                  onUpdateOperator={(operator) =>
+                    updateFilter(af.id, { operator })
+                  }
+                  onToggleValue={(value) => {
+                    const has = af.values.includes(value)
+                    const nextValues = has
+                      ? af.values.filter((v) => v !== value)
+                      : [...af.values, value]
+                    updateFilter(af.id, { values: nextValues })
+                  }}
+                  onSetValues={(values) => updateFilter(af.id, { values })}
+                  onRemove={() => removeFilter(af.id)}
+                />
+              )
+            })}
+          </div>
+        )}
       </div>
     </FilterSizeContext.Provider>
   )

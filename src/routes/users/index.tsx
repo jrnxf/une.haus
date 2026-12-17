@@ -14,6 +14,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "~/components/ui/avatar"
 import { Button } from "~/components/ui/button"
 import { UserOnlineStatus } from "~/components/user-online-status"
 import { UsersListView } from "~/components/users/users-list-view"
+import { UsersViewSwitch } from "~/components/users/users-view-switch"
 import { USER_DISCIPLINES } from "~/db/enums"
 import { useFilteredList } from "~/hooks/use-filtered-list"
 import { useLab } from "~/lib/labs/hooks"
@@ -115,15 +116,13 @@ function RouteComponent() {
 
       <div className="overflow-y-auto">
         <div className="mx-auto grid max-w-3xl grid-cols-1 gap-4 p-4">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2">
             <Filters
               fields={filterFields}
               filters={filters}
               onFiltersChange={handleFiltersChange}
             />
-            <Button variant="secondary" asChild>
-              <Link to="/users/globe">globe</Link>
-            </Button>
+            <UsersViewSwitch view="list" />
           </div>
 
           <Suspense fallback={<SuspenseLoader />}>
