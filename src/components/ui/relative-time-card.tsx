@@ -6,6 +6,7 @@ import {
   HoverCardContent,
   HoverCardTrigger,
 } from "~/components/ui/hover-card"
+import { formatShortDate } from "~/lib/dates"
 import { cn } from "~/lib/utils"
 
 import type { PreviewCard as PreviewCardPrimitive } from "@base-ui/react/preview-card"
@@ -13,12 +14,6 @@ import type { PreviewCard as PreviewCardPrimitive } from "@base-ui/react/preview
 function pluralize(n: number, word: string) {
   return `${n} ${word}${n === 1 ? "" : "s"}`
 }
-
-const shortDateFormat = new Intl.DateTimeFormat("en-US", {
-  month: "short",
-  day: "numeric",
-  year: "numeric",
-})
 
 function formatRelativeTime(date: Date): string {
   const now = new Date()
@@ -38,14 +33,14 @@ function formatRelativeTime(date: Date): string {
     if (minutes < 60) return `in ${pluralize(minutes, "minute")}`
     if (hours < 24) return `in ${pluralize(hours, "hour")}`
     if (days < 7) return `in ${pluralize(days, "day")}`
-    return shortDateFormat.format(date)
+    return formatShortDate(date, now)
   }
 
   if (seconds < 60) return `${pluralize(seconds, "second")} ago`
   if (minutes < 60) return `${pluralize(minutes, "minute")} ago`
   if (hours < 24) return `${pluralize(hours, "hour")} ago`
   if (days < 7) return `${pluralize(days, "day")} ago`
-  return shortDateFormat.format(date)
+  return formatShortDate(date, now)
 }
 
 type TimezoneCardProps = {

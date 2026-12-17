@@ -38,7 +38,13 @@ import {
   SelectValue,
 } from "~/components/ui/select"
 import { useFilterHotkey, useListView } from "~/hooks/use-list-view"
-import { type ActivityItem, users } from "~/lib/users"
+import { users } from "~/lib/users"
+import {
+  type ActivityGroup,
+  getGroupedSubItemText,
+  getGroupedSummary,
+  groupConsecutiveItems,
+} from "~/lib/users/activity-groups"
 import {
   ACTIVITY_TYPE_LABELS,
   activityListConfig,
@@ -50,113 +56,6 @@ import { cn } from "~/lib/utils"
 import type { ListViewSearch } from "~/lib/list-view/engine"
 
 const TYPE_LABELS = ACTIVITY_TYPE_LABELS
-
-type ActivityGroup = {
-  key: string
-  items: ActivityItem[]
-}
-
-const SAME_DAY_SET_AND_SUBMISSION_TYPES: ReadonlySet<ActivityItem["type"]> =
-  new Set(["riuSet", "riuSubmission", "biuSet", "trickSubmission", "siuSet"])
-
-function getLocalDayKey(dateValue: Date): string {
-  const year = dateValue.getFullYear()
-  const month = String(dateValue.getMonth() + 1).padStart(2, "0")
-  const day = String(dateValue.getDate()).padStart(2, "0")
-  return `${year}-${month}-${day}`
-}
-
-function getGroupKey(item: ActivityItem): string {
-  if (SAME_DAY_SET_AND_SUBMISSION_TYPES.has(item.type)) {
-    return `${item.type}-day-${getLocalDayKey(new Date(item.createdAt))}`
-  }
-
-  switch (item.type) {
-    case "comment": {
-      return `comment-${item.parentType}-${item.parentId}`
-    }
-    case "trickSuggestion": {
-      return `trickSuggestion-${item.trickId}`
-    }
-    case "trickVideo": {
-      return `trickVideo-${item.trickId}`
-    }
-    case "utvVideoSuggestion": {
-      return `utvVideoSuggestion-${item.videoId}`
-    }
-    default: {
-      return `${item.type}-${item.id}`
-    }
-  }
-}
-
-function getGroupedSummaryLabel(items: ActivityItem[]): string | undefined {
-  if (items.length < 2) {
-    return undefined
-  }
-
-  const firstType = items[0]?.type
-  if (!firstType || !items.every((item) => item.type === firstType)) {
-    return undefined
-  }
-
-  const count = items.length
-
-  switch (firstType) {
-    case "riuSet":
-      return `uploaded ${count} riu set${count === 1 ? "" : "s"}`
-    case "riuSubmission":
-      return `submitted ${count} riu submission${count === 1 ? "" : "s"}`
-    case "biuSet":
-      return `added ${count} biu set${count === 1 ? "" : "s"}`
-    case "siuSet":
-      return `added ${count} siu set${count === 1 ? "" : "s"}`
-    case "trickSubmission":
-      return `submitted ${count} trick submission${count === 1 ? "" : "s"}`
-    default:
-      return undefined
-  }
-}
-
-function getGroupedSubItemText(
-  item: ActivityItem,
-  display: {
-    label: string
-    description?: string
-  },
-): {
-  label: string
-  description?: string
-} {
-  switch (item.type) {
-    case "riuSet":
-      return {
-        label: item.name?.trim() || display.label,
-        description: display.description,
-      }
-    case "riuSubmission":
-      return {
-        label: item.parentTitle?.trim() || display.label,
-        description: display.description,
-      }
-    default:
-      return display
-  }
-}
-
-function groupConsecutiveItems(items: ActivityItem[]): ActivityGroup[] {
-  const groups: ActivityGroup[] = []
-  for (const item of items) {
-    const key = getGroupKey(item)
-    const last = groups.at(-1)
-    if (last && last.key === key) {
-      last.items.push(item)
-    } else {
-      groups.push({ key, items: [item] })
-    }
-  }
-  return groups
-}
 
 const SEPARATOR_CLASS =
   "bg-border! group-data-[orientation=vertical]/timeline:-left-7 group-data-[orientation=vertical]/timeline:h-full group-data-[orientation=vertical]/timeline:translate-y-4"
@@ -437,7 +336,10 @@ function ActivityGroupRow({
         display: getActivityDisplay(item),
       }))
     : []
-  const groupedSummaryLabel = getGroupedSummaryLabel(group.items)
+  const groupedSummary = getGroupedSummary(group.items)
+  const groupedSummaryLabel = groupedSummary
+    ? `${groupedSummary.verb} ${groupedSummary.subject}`
+    : undefined
   const groupedHeaderLabel = groupedSummaryLabel ?? label
   const showGroupedDescription =
     Boolean(description) &&

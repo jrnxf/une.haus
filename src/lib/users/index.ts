@@ -154,12 +154,16 @@ export const users = {
       })
     },
   },
-  /** First few activity items for the profile page preview section */
+  /**
+   * Recent activity for the profile page preview. It fetches more items than
+   * the preview shows, because same-day repeats fold into one row.
+   */
   activityPreview: {
     queryOptions: (data: { userId: number }) => {
       return queryOptions({
         queryKey: ["users.activity.preview", data],
-        queryFn: () => getUserActivityServerFn({ data: { ...data, limit: 5 } }),
+        queryFn: () =>
+          getUserActivityServerFn({ data: { ...data, limit: 12 } }),
       })
     },
   },
