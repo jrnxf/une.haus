@@ -1,0 +1,27 @@
+version: 2
+
+# One weekly pull request for every version update, across Bun and GitHub
+# Actions. A major bump that breaks the build is fixed on that same pull
+# request. Security updates are not part of the group: they still open their
+# own pull requests as soon as an alert appears. GitHub opens none for Bun
+# yet, so .github/workflows/audit.yml checks bun.lock once a week instead.
+multi-ecosystem-groups:
+  dependencies:
+    schedule:
+      interval: weekly
+
+# Each entry waits a week before a version update, so a bad release is caught
+# and pulled before it reaches us. Cooldown does not delay security updates.
+updates:
+  - package-ecosystem: bun
+    directory: /
+    patterns: ["*"]
+    multi-ecosystem-group: dependencies
+    cooldown:
+      default-days: 7
+  - package-ecosystem: github-actions
+    directory: /
+    patterns: ["*"]
+    multi-ecosystem-group: dependencies
+    cooldown:
+      default-days: 7

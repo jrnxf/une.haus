@@ -1,3 +1,8 @@
 [test]
 root = "./src"
 preload = ["./src/testing/preload.ts"]
+
+# Bun installs no package version published less than 7 days ago, the same
+# wait as the Dependabot cooldown. A bad release is caught and pulled first.
+[install]
+minimumReleaseAge = 604800
