@@ -105,9 +105,9 @@ export function UserForm({
     },
     // The register schema is the update schema minus email (session-proven)
     // and avatar (upload requires an authed session), so the cast is sound
-    resolver: zodResolver(
-      isRegister ? auth.register.schema : users.update.schema,
-    ) as Resolver<FormValues>,
+    resolver: isRegister
+      ? (zodResolver(auth.register.schema) as unknown as Resolver<FormValues>)
+      : zodResolver(users.update.schema),
   })
 
   const { control, handleSubmit } = rhf

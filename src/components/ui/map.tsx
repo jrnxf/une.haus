@@ -66,7 +66,7 @@ type MapProps = {
   projection?: MapLibreGL.ProjectionSpecification
   /** Callback when map is fully loaded and ready for customization */
   onLoad?: (map: MapLibreGL.Map) => void
-} & Omit<MapLibreGL.MapOptions, "container" | "style">
+} & Omit<MapLibreGL.MapOptions, "container" | "style" | "transformStyle">
 
 type MapRef = MapLibreGL.Map
 

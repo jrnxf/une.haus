@@ -41,7 +41,7 @@ these are separate from the worker's runtime secrets):
 
 | name                | kind     | why                                                              |
 | ------------------- | -------- | ---------------------------------------------------------------- |
-| `BUN_VERSION`       | variable | `1.3.2`, matches `packageManager` in `package.json`              |
+| `BUN_VERSION`       | variable | `1.4.5`, matches `packageManager` in `package.json`              |
 | `VITE_ENVIRONMENT`  | variable | `production`, inlined into the client bundle at build time       |
 | `VITE_SENTRY_DSN`   | variable | client Sentry DSN, inlined into the client bundle at build time  |
 | `SENTRY_AUTH_TOKEN` | secret   | uploads source maps during `vite build`; build passes without it |

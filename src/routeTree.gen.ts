@@ -9,138 +9,122 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as TermsRouteImport } from './routes/terms'
-import { Route as ShopRouteImport } from './routes/shop'
-import { Route as SettingsRouteImport } from './routes/settings'
-import { Route as PrivacyRouteImport } from './routes/privacy'
-import { Route as AskRouteImport } from './routes/ask'
-import { Route as ArcadeRouteImport } from './routes/arcade'
-import { Route as AuthedRouteImport } from './routes/_authed'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as VaultIndexRouteImport } from './routes/vault/index'
-import { Route as UsersIndexRouteImport } from './routes/users/index'
-import { Route as TricksIndexRouteImport } from './routes/tricks/index'
-import { Route as TourneyIndexRouteImport } from './routes/tourney/index'
-import { Route as PostsIndexRouteImport } from './routes/posts/index'
-import { Route as MetricsIndexRouteImport } from './routes/metrics/index'
-import { Route as GamesIndexRouteImport } from './routes/games/index'
-import { Route as ChatIndexRouteImport } from './routes/chat/index'
-import { Route as AuthIndexRouteImport } from './routes/auth/index'
-import { Route as VaultHistoryRouteImport } from './routes/vault/history'
-import { Route as TricksTrickIdRouteImport } from './routes/tricks/$trickId'
-import { Route as TourneyJoinRouteImport } from './routes/tourney/join'
-import { Route as OauthAuthorizeRouteImport } from './routes/oauth/authorize'
-import { Route as MetricsUsersRouteImport } from './routes/metrics/users'
-import { Route as IntroSplatRouteImport } from './routes/intro.$'
-import { Route as GamesArcadeRouteImport } from './routes/games/arcade'
-import { Route as AuthVerifyRouteImport } from './routes/auth/verify'
-import { Route as AuthRegisterRouteImport } from './routes/auth/register'
-import { Route as ApiViewRouteImport } from './routes/api/view'
-import { Route as ApiUnsubscribeRouteImport } from './routes/api/unsubscribe'
-import { Route as ApiHealthRouteImport } from './routes/api/health'
-import { Route as ApiAskRouteImport } from './routes/api/ask'
-import { Route as AuthedFeedbackRouteImport } from './routes/_authed/feedback'
+import { Route as AuthedRouteImport } from './routes/_authed'
+import { Route as ArcadeRouteImport } from './routes/arcade'
+import { Route as AskRouteImport } from './routes/ask'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as ShopRouteImport } from './routes/shop'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as AuthedAdminRouteImport } from './routes/_authed/admin'
-import { Route as GamesSiusRouteRouteImport } from './routes/games/sius/route'
-import { Route as GamesRiusRouteRouteImport } from './routes/games/rius/route'
+import { Route as AuthedFeedbackRouteImport } from './routes/_authed/feedback'
+import { Route as ApiAskRouteImport } from './routes/api/ask'
+import { Route as ApiHealthRouteImport } from './routes/api/health'
+import { Route as ApiUnsubscribeRouteImport } from './routes/api/unsubscribe'
+import { Route as ApiViewRouteImport } from './routes/api/view'
+import { Route as AuthIndexRouteImport } from './routes/auth/index'
+import { Route as AuthRegisterRouteImport } from './routes/auth/register'
+import { Route as AuthVerifyRouteImport } from './routes/auth/verify'
+import { Route as ChatIndexRouteImport } from './routes/chat/index'
+import { Route as GamesIndexRouteImport } from './routes/games/index'
+import { Route as GamesArcadeRouteImport } from './routes/games/arcade'
 import { Route as GamesBiusRouteRouteImport } from './routes/games/bius/route'
-import { Route as VaultVideoIdIndexRouteImport } from './routes/vault/$videoId/index'
-import { Route as UsersGlobeIndexRouteImport } from './routes/users/globe/index'
-import { Route as UsersUserIdIndexRouteImport } from './routes/users/$userId/index'
-import { Route as TricksGlossaryIndexRouteImport } from './routes/tricks/glossary/index'
-import { Route as PostsPostIdIndexRouteImport } from './routes/posts/$postId/index'
-import { Route as GamesSiusIndexRouteImport } from './routes/games/sius/index'
-import { Route as GamesRiusIndexRouteImport } from './routes/games/rius/index'
-import { Route as GamesBiusIndexRouteImport } from './routes/games/bius/index'
-import { Route as AuthedNotificationsIndexRouteImport } from './routes/_authed/notifications/index'
-import { Route as VaultVideoIdEditRouteImport } from './routes/vault/$videoId/edit'
-import { Route as UsersUserIdVideosRouteImport } from './routes/users/$userId/videos'
-import { Route as UsersUserIdTricksRouteImport } from './routes/users/$userId/tricks'
-import { Route as UsersUserIdActivityRouteImport } from './routes/users/$userId/activity'
-import { Route as TricksGlossaryListRouteImport } from './routes/tricks/glossary/_list'
-import { Route as TourneyCodeLiveRouteImport } from './routes/tourney/$code/live'
-import { Route as GamesSiusBrowseRouteImport } from './routes/games/sius/_browse'
-import { Route as GamesRiusBrowseRouteImport } from './routes/games/rius/_browse'
-import { Route as GamesBiusBrowseRouteImport } from './routes/games/bius/_browse'
-import { Route as ApiMuxWebhookRouteImport } from './routes/api/mux/webhook'
-import { Route as AuthedTricksCreateRouteImport } from './routes/_authed/tricks/create'
-import { Route as AuthedTourneyCreateRouteImport } from './routes/_authed/tourney/create'
-import { Route as AuthedPostsCreateRouteImport } from './routes/_authed/posts/create'
-import { Route as AuthedNotificationsSettingsRouteImport } from './routes/_authed/notifications/settings'
+import { Route as GamesRiusRouteRouteImport } from './routes/games/rius/route'
+import { Route as GamesSiusRouteRouteImport } from './routes/games/sius/route'
+import { Route as IntroSplatRouteImport } from './routes/intro.$'
+import { Route as MetricsIndexRouteImport } from './routes/metrics/index'
+import { Route as MetricsUsersRouteImport } from './routes/metrics/users'
+import { Route as OauthAuthorizeRouteImport } from './routes/oauth/authorize'
+import { Route as PostsIndexRouteImport } from './routes/posts/index'
+import { Route as TourneyIndexRouteImport } from './routes/tourney/index'
+import { Route as TourneyJoinRouteImport } from './routes/tourney/join'
+import { Route as TricksIndexRouteImport } from './routes/tricks/index'
+import { Route as TricksTrickIdRouteImport } from './routes/tricks/$trickId'
+import { Route as UsersIndexRouteImport } from './routes/users/index'
+import { Route as VaultIndexRouteImport } from './routes/vault/index'
+import { Route as VaultHistoryRouteImport } from './routes/vault/history'
 import { Route as AuthedAdminShellRouteImport } from './routes/_authed/admin/_shell'
-import { Route as GamesRiusSetsIndexRouteImport } from './routes/games/rius/sets/index'
-import { Route as AuthedAuthMeIndexRouteImport } from './routes/_authed/auth/me/index'
-import { Route as AuthedAdminInsightsIndexRouteImport } from './routes/_authed/admin/insights/index'
+import { Route as AuthedNotificationsIndexRouteImport } from './routes/_authed/notifications/index'
+import { Route as AuthedNotificationsSettingsRouteImport } from './routes/_authed/notifications/settings'
+import { Route as AuthedPostsCreateRouteImport } from './routes/_authed/posts/create'
+import { Route as AuthedTourneyCreateRouteImport } from './routes/_authed/tourney/create'
+import { Route as AuthedTricksCreateRouteImport } from './routes/_authed/tricks/create'
+import { Route as ApiMuxWebhookRouteImport } from './routes/api/mux/webhook'
+import { Route as GamesBiusIndexRouteImport } from './routes/games/bius/index'
+import { Route as GamesBiusBrowseRouteImport } from './routes/games/bius/_browse'
+import { Route as GamesRiusIndexRouteImport } from './routes/games/rius/index'
+import { Route as GamesRiusBrowseRouteImport } from './routes/games/rius/_browse'
+import { Route as GamesSiusIndexRouteImport } from './routes/games/sius/index'
+import { Route as GamesSiusBrowseRouteImport } from './routes/games/sius/_browse'
+import { Route as PostsPostIdIndexRouteImport } from './routes/posts/$postId/index'
+import { Route as TourneyCodeLiveRouteImport } from './routes/tourney/$code/live'
+import { Route as TricksGlossaryIndexRouteImport } from './routes/tricks/glossary/index'
+import { Route as TricksGlossaryListRouteImport } from './routes/tricks/glossary/_list'
+import { Route as UsersUserIdIndexRouteImport } from './routes/users/$userId/index'
+import { Route as UsersUserIdActivityRouteImport } from './routes/users/$userId/activity'
+import { Route as UsersUserIdTricksRouteImport } from './routes/users/$userId/tricks'
+import { Route as UsersUserIdVideosRouteImport } from './routes/users/$userId/videos'
+import { Route as UsersGlobeIndexRouteImport } from './routes/users/globe/index'
+import { Route as VaultVideoIdIndexRouteImport } from './routes/vault/$videoId/index'
+import { Route as VaultVideoIdEditRouteImport } from './routes/vault/$videoId/edit'
 import { Route as AuthedAdminShellIndexRouteImport } from './routes/_authed/admin/_shell/index'
-import { Route as GamesRiusBrowseActiveRouteImport } from './routes/games/rius/_browse/active'
-import { Route as ApiTourneySseCodeRouteImport } from './routes/api/tourney/sse.$code'
-import { Route as AuthedVaultVideoIdSuggestRouteImport } from './routes/_authed/vault/$videoId/suggest'
-import { Route as AuthedTricksTrickIdSuggestRouteImport } from './routes/_authed/tricks/$trickId/suggest'
-import { Route as AuthedTricksTrickIdSubmitVideoRouteImport } from './routes/_authed/tricks/$trickId/submit-video'
-import { Route as AuthedTricksTrickIdLandRouteImport } from './routes/_authed/tricks/$trickId/land'
-import { Route as AuthedTourneyCodeRankingRouteImport } from './routes/_authed/tourney/$code/ranking'
-import { Route as AuthedTourneyCodePrelimsRouteImport } from './routes/_authed/tourney/$code/prelims'
-import { Route as AuthedTourneyCodeEditRouteImport } from './routes/_authed/tourney/$code/edit'
-import { Route as AuthedTourneyCodeBracketRouteImport } from './routes/_authed/tourney/$code/bracket'
-import { Route as AuthedPostsPostIdEditRouteImport } from './routes/_authed/posts/$postId/edit'
-import { Route as AuthedGamesSiusUploadRouteImport } from './routes/_authed/games/sius/upload'
-import { Route as AuthedGamesBiusUploadRouteImport } from './routes/_authed/games/bius/upload'
-import { Route as AuthedAuthMeEditRouteImport } from './routes/_authed/auth/me/edit'
-import { Route as AuthedAdminInsightsMembersRouteImport } from './routes/_authed/admin/insights/members'
-import { Route as AuthedAdminInsightsAskRouteImport } from './routes/_authed/admin/insights/ask'
-import { Route as AuthedAdminShellTrafficRouteImport } from './routes/_authed/admin/_shell/traffic'
-import { Route as AuthedAdminShellSandboxRouteImport } from './routes/_authed/admin/_shell/sandbox'
-import { Route as AuthedAdminShellQueueRouteImport } from './routes/_authed/admin/_shell/queue'
 import { Route as AuthedAdminShellAskRouteImport } from './routes/_authed/admin/_shell/ask'
-import { Route as TricksGlossaryListModifiersIndexRouteImport } from './routes/tricks/glossary/_list/modifiers/index'
-import { Route as TricksGlossaryListElementsIndexRouteImport } from './routes/tricks/glossary/_list/elements/index'
-import { Route as GamesSiusSetsSetIdIndexRouteImport } from './routes/games/sius/sets/$setId/index'
-import { Route as GamesSiusBrowseArchivedIndexRouteImport } from './routes/games/sius/_browse/archived/index'
-import { Route as GamesSiusBrowseRoundIdIndexRouteImport } from './routes/games/sius/_browse/$roundId/index'
-import { Route as GamesRiusSubmissionsSubmissionIdIndexRouteImport } from './routes/games/rius/submissions/$submissionId/index'
-import { Route as GamesRiusSetsSetIdIndexRouteImport } from './routes/games/rius/sets/$setId/index'
-import { Route as GamesRiusBrowseUpcomingIndexRouteImport } from './routes/games/rius/_browse/upcoming/index'
-import { Route as GamesRiusBrowseArchivedIndexRouteImport } from './routes/games/rius/_browse/archived/index'
-import { Route as GamesBiusSetsSetIdIndexRouteImport } from './routes/games/bius/sets/$setId/index'
-import { Route as GamesBiusBrowseRoundIdIndexRouteImport } from './routes/games/bius/_browse/$roundId/index'
-import { Route as GamesSiusBrowseArchivedRoundIdRouteImport } from './routes/games/sius/_browse/archived/$roundId'
-import { Route as GamesRiusBrowseArchivedRiuIdRouteImport } from './routes/games/rius/_browse/archived/$riuId'
-import { Route as AuthedTricksGlossaryModifiersCreateRouteImport } from './routes/_authed/tricks/glossary/modifiers/create'
-import { Route as AuthedTricksGlossaryElementsCreateRouteImport } from './routes/_authed/tricks/glossary/elements/create'
-import { Route as AuthedGamesSiusSiuIdUploadRouteImport } from './routes/_authed/games/sius/$siuId/upload'
-import { Route as AuthedGamesRiusUpcomingJoinRouteImport } from './routes/_authed/games/rius/upcoming/join'
-import { Route as AuthedGamesBiusBiuIdUploadRouteImport } from './routes/_authed/games/bius/$biuId/upload'
-import { Route as AuthedAdminTricksTrickIdVideosRouteImport } from './routes/_authed/admin/tricks/$trickId/videos'
+import { Route as AuthedAdminShellQueueRouteImport } from './routes/_authed/admin/_shell/queue'
+import { Route as AuthedAdminShellSandboxRouteImport } from './routes/_authed/admin/_shell/sandbox'
+import { Route as AuthedAdminShellTrafficRouteImport } from './routes/_authed/admin/_shell/traffic'
+import { Route as AuthedAdminInsightsIndexRouteImport } from './routes/_authed/admin/insights/index'
+import { Route as AuthedAdminInsightsAskRouteImport } from './routes/_authed/admin/insights/ask'
+import { Route as AuthedAdminInsightsMembersRouteImport } from './routes/_authed/admin/insights/members'
+import { Route as AuthedAuthMeIndexRouteImport } from './routes/_authed/auth/me/index'
+import { Route as AuthedAuthMeEditRouteImport } from './routes/_authed/auth/me/edit'
+import { Route as AuthedGamesBiusUploadRouteImport } from './routes/_authed/games/bius/upload'
+import { Route as AuthedGamesSiusUploadRouteImport } from './routes/_authed/games/sius/upload'
+import { Route as AuthedPostsPostIdEditRouteImport } from './routes/_authed/posts/$postId/edit'
+import { Route as AuthedTourneyCodeBracketRouteImport } from './routes/_authed/tourney/$code/bracket'
+import { Route as AuthedTourneyCodeEditRouteImport } from './routes/_authed/tourney/$code/edit'
+import { Route as AuthedTourneyCodePrelimsRouteImport } from './routes/_authed/tourney/$code/prelims'
+import { Route as AuthedTourneyCodeRankingRouteImport } from './routes/_authed/tourney/$code/ranking'
+import { Route as AuthedTricksTrickIdLandRouteImport } from './routes/_authed/tricks/$trickId/land'
+import { Route as AuthedTricksTrickIdSubmitVideoRouteImport } from './routes/_authed/tricks/$trickId/submit-video'
+import { Route as AuthedTricksTrickIdSuggestRouteImport } from './routes/_authed/tricks/$trickId/suggest'
+import { Route as AuthedVaultVideoIdSuggestRouteImport } from './routes/_authed/vault/$videoId/suggest'
+import { Route as ApiTourneySseCodeRouteImport } from './routes/api/tourney/sse.$code'
+import { Route as GamesRiusBrowseActiveRouteImport } from './routes/games/rius/_browse/active'
+import { Route as GamesRiusSetsIndexRouteImport } from './routes/games/rius/sets/index'
 import { Route as AuthedAdminTricksTrickIdEditRouteImport } from './routes/_authed/admin/tricks/$trickId/edit'
-import { Route as AuthedTricksGlossaryModifiersModifierIdSuggestRouteImport } from './routes/_authed/tricks/glossary/modifiers/$modifierId/suggest'
-import { Route as AuthedTricksGlossaryElementsElementIdSuggestRouteImport } from './routes/_authed/tricks/glossary/elements/$elementId/suggest'
-import { Route as AuthedGamesSiusSetsSetIdEditRouteImport } from './routes/_authed/games/sius/sets/$setId/edit'
-import { Route as AuthedGamesRiusSetsSetIdEditRouteImport } from './routes/_authed/games/rius/sets/$setId/edit'
+import { Route as AuthedAdminTricksTrickIdVideosRouteImport } from './routes/_authed/admin/tricks/$trickId/videos'
+import { Route as AuthedGamesBiusBiuIdUploadRouteImport } from './routes/_authed/games/bius/$biuId/upload'
+import { Route as AuthedGamesRiusUpcomingJoinRouteImport } from './routes/_authed/games/rius/upcoming/join'
+import { Route as AuthedGamesSiusSiuIdUploadRouteImport } from './routes/_authed/games/sius/$siuId/upload'
+import { Route as AuthedTricksGlossaryElementsCreateRouteImport } from './routes/_authed/tricks/glossary/elements/create'
+import { Route as AuthedTricksGlossaryModifiersCreateRouteImport } from './routes/_authed/tricks/glossary/modifiers/create'
+import { Route as GamesBiusBrowseRoundIdIndexRouteImport } from './routes/games/bius/_browse/$roundId/index'
+import { Route as GamesBiusSetsSetIdIndexRouteImport } from './routes/games/bius/sets/$setId/index'
+import { Route as GamesRiusBrowseArchivedIndexRouteImport } from './routes/games/rius/_browse/archived/index'
+import { Route as GamesRiusBrowseArchivedRiuIdRouteImport } from './routes/games/rius/_browse/archived/$riuId'
+import { Route as GamesRiusBrowseUpcomingIndexRouteImport } from './routes/games/rius/_browse/upcoming/index'
+import { Route as GamesRiusSetsSetIdIndexRouteImport } from './routes/games/rius/sets/$setId/index'
+import { Route as GamesRiusSubmissionsSubmissionIdIndexRouteImport } from './routes/games/rius/submissions/$submissionId/index'
+import { Route as GamesSiusBrowseRoundIdIndexRouteImport } from './routes/games/sius/_browse/$roundId/index'
+import { Route as GamesSiusBrowseArchivedIndexRouteImport } from './routes/games/sius/_browse/archived/index'
+import { Route as GamesSiusBrowseArchivedRoundIdRouteImport } from './routes/games/sius/_browse/archived/$roundId'
+import { Route as GamesSiusSetsSetIdIndexRouteImport } from './routes/games/sius/sets/$setId/index'
+import { Route as TricksGlossaryListElementsIndexRouteImport } from './routes/tricks/glossary/_list/elements/index'
+import { Route as TricksGlossaryListModifiersIndexRouteImport } from './routes/tricks/glossary/_list/modifiers/index'
 import { Route as AuthedGamesBiusSetsSetIdEditRouteImport } from './routes/_authed/games/bius/sets/$setId/edit'
+import { Route as AuthedGamesRiusSetsSetIdEditRouteImport } from './routes/_authed/games/rius/sets/$setId/edit'
+import { Route as AuthedGamesSiusSetsSetIdEditRouteImport } from './routes/_authed/games/sius/sets/$setId/edit'
+import { Route as AuthedTricksGlossaryElementsElementIdSuggestRouteImport } from './routes/_authed/tricks/glossary/elements/$elementId/suggest'
+import { Route as AuthedTricksGlossaryModifiersModifierIdSuggestRouteImport } from './routes/_authed/tricks/glossary/modifiers/$modifierId/suggest'
 
-const TermsRoute = TermsRouteImport.update({
-  id: '/terms',
-  path: '/terms',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ShopRoute = ShopRouteImport.update({
-  id: '/shop',
-  path: '/shop',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SettingsRoute = SettingsRouteImport.update({
-  id: '/settings',
-  path: '/settings',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PrivacyRoute = PrivacyRouteImport.update({
-  id: '/privacy',
-  path: '/privacy',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AskRoute = AskRouteImport.update({
-  id: '/ask',
-  path: '/ask',
+const AuthedRoute = AuthedRouteImport.update({
+  id: '/_authed',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ArcadeRoute = ArcadeRouteImport.update({
@@ -148,113 +132,44 @@ const ArcadeRoute = ArcadeRouteImport.update({
   path: '/arcade',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthedRoute = AuthedRouteImport.update({
-  id: '/_authed',
+const AskRoute = AskRouteImport.update({
+  id: '/ask',
+  path: '/ask',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
-const VaultIndexRoute = VaultIndexRouteImport.update({
-  id: '/vault/',
-  path: '/vault/',
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
-const UsersIndexRoute = UsersIndexRouteImport.update({
-  id: '/users/',
-  path: '/users/',
+const ShopRoute = ShopRouteImport.update({
+  id: '/shop',
+  path: '/shop',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TricksIndexRoute = TricksIndexRouteImport.update({
-  id: '/tricks/',
-  path: '/tricks/',
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TourneyIndexRoute = TourneyIndexRouteImport.update({
-  id: '/tourney/',
-  path: '/tourney/',
-  getParentRoute: () => rootRouteImport,
+const AuthedAdminRoute = AuthedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthedRoute,
 } as any)
-const PostsIndexRoute = PostsIndexRouteImport.update({
-  id: '/posts/',
-  path: '/posts/',
-  getParentRoute: () => rootRouteImport,
+const AuthedFeedbackRoute = AuthedFeedbackRouteImport.update({
+  id: '/feedback',
+  path: '/feedback',
+  getParentRoute: () => AuthedRoute,
 } as any)
-const MetricsIndexRoute = MetricsIndexRouteImport.update({
-  id: '/metrics/',
-  path: '/metrics/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const GamesIndexRoute = GamesIndexRouteImport.update({
-  id: '/games/',
-  path: '/games/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ChatIndexRoute = ChatIndexRouteImport.update({
-  id: '/chat/',
-  path: '/chat/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthIndexRoute = AuthIndexRouteImport.update({
-  id: '/auth/',
-  path: '/auth/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const VaultHistoryRoute = VaultHistoryRouteImport.update({
-  id: '/vault/history',
-  path: '/vault/history',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TricksTrickIdRoute = TricksTrickIdRouteImport.update({
-  id: '/tricks/$trickId',
-  path: '/tricks/$trickId',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TourneyJoinRoute = TourneyJoinRouteImport.update({
-  id: '/tourney/join',
-  path: '/tourney/join',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const OauthAuthorizeRoute = OauthAuthorizeRouteImport.update({
-  id: '/oauth/authorize',
-  path: '/oauth/authorize',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MetricsUsersRoute = MetricsUsersRouteImport.update({
-  id: '/metrics/users',
-  path: '/metrics/users',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const IntroSplatRoute = IntroSplatRouteImport.update({
-  id: '/intro/$',
-  path: '/intro/$',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const GamesArcadeRoute = GamesArcadeRouteImport.update({
-  id: '/games/arcade',
-  path: '/games/arcade',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthVerifyRoute = AuthVerifyRouteImport.update({
-  id: '/auth/verify',
-  path: '/auth/verify',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthRegisterRoute = AuthRegisterRouteImport.update({
-  id: '/auth/register',
-  path: '/auth/register',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiViewRoute = ApiViewRouteImport.update({
-  id: '/api/view',
-  path: '/api/view',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiUnsubscribeRoute = ApiUnsubscribeRouteImport.update({
-  id: '/api/unsubscribe',
-  path: '/api/unsubscribe',
+const ApiAskRoute = ApiAskRouteImport.update({
+  id: '/api/ask',
+  path: '/api/ask',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiHealthRoute = ApiHealthRouteImport.update({
@@ -262,29 +177,44 @@ const ApiHealthRoute = ApiHealthRouteImport.update({
   path: '/api/health',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiAskRoute = ApiAskRouteImport.update({
-  id: '/api/ask',
-  path: '/api/ask',
+const ApiUnsubscribeRoute = ApiUnsubscribeRouteImport.update({
+  id: '/api/unsubscribe',
+  path: '/api/unsubscribe',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthedFeedbackRoute = AuthedFeedbackRouteImport.update({
-  id: '/feedback',
-  path: '/feedback',
-  getParentRoute: () => AuthedRoute,
-} as any)
-const AuthedAdminRoute = AuthedAdminRouteImport.update({
-  id: '/admin',
-  path: '/admin',
-  getParentRoute: () => AuthedRoute,
-} as any)
-const GamesSiusRouteRoute = GamesSiusRouteRouteImport.update({
-  id: '/games/sius',
-  path: '/games/sius',
+const ApiViewRoute = ApiViewRouteImport.update({
+  id: '/api/view',
+  path: '/api/view',
   getParentRoute: () => rootRouteImport,
 } as any)
-const GamesRiusRouteRoute = GamesRiusRouteRouteImport.update({
-  id: '/games/rius',
-  path: '/games/rius',
+const AuthIndexRoute = AuthIndexRouteImport.update({
+  id: '/auth/',
+  path: '/auth/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRegisterRoute = AuthRegisterRouteImport.update({
+  id: '/auth/register',
+  path: '/auth/register',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthVerifyRoute = AuthVerifyRouteImport.update({
+  id: '/auth/verify',
+  path: '/auth/verify',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChatIndexRoute = ChatIndexRouteImport.update({
+  id: '/chat/',
+  path: '/chat/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GamesIndexRoute = GamesIndexRouteImport.update({
+  id: '/games/',
+  path: '/games/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GamesArcadeRoute = GamesArcadeRouteImport.update({
+  id: '/games/arcade',
+  path: '/games/arcade',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GamesBiusRouteRoute = GamesBiusRouteRouteImport.update({
@@ -292,45 +222,79 @@ const GamesBiusRouteRoute = GamesBiusRouteRouteImport.update({
   path: '/games/bius',
   getParentRoute: () => rootRouteImport,
 } as any)
-const VaultVideoIdIndexRoute = VaultVideoIdIndexRouteImport.update({
-  id: '/vault/$videoId/',
-  path: '/vault/$videoId/',
+const GamesRiusRouteRoute = GamesRiusRouteRouteImport.update({
+  id: '/games/rius',
+  path: '/games/rius',
   getParentRoute: () => rootRouteImport,
 } as any)
-const UsersGlobeIndexRoute = UsersGlobeIndexRouteImport.update({
-  id: '/users/globe/',
-  path: '/users/globe/',
+const GamesSiusRouteRoute = GamesSiusRouteRouteImport.update({
+  id: '/games/sius',
+  path: '/games/sius',
   getParentRoute: () => rootRouteImport,
 } as any)
-const UsersUserIdIndexRoute = UsersUserIdIndexRouteImport.update({
-  id: '/users/$userId/',
-  path: '/users/$userId/',
+const IntroSplatRoute = IntroSplatRouteImport.update({
+  id: '/intro/$',
+  path: '/intro/$',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TricksGlossaryIndexRoute = TricksGlossaryIndexRouteImport.update({
-  id: '/tricks/glossary/',
-  path: '/tricks/glossary/',
+const MetricsIndexRoute = MetricsIndexRouteImport.update({
+  id: '/metrics/',
+  path: '/metrics/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PostsPostIdIndexRoute = PostsPostIdIndexRouteImport.update({
-  id: '/posts/$postId/',
-  path: '/posts/$postId/',
+const MetricsUsersRoute = MetricsUsersRouteImport.update({
+  id: '/metrics/users',
+  path: '/metrics/users',
   getParentRoute: () => rootRouteImport,
 } as any)
-const GamesSiusIndexRoute = GamesSiusIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => GamesSiusRouteRoute,
+const OauthAuthorizeRoute = OauthAuthorizeRouteImport.update({
+  id: '/oauth/authorize',
+  path: '/oauth/authorize',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const GamesRiusIndexRoute = GamesRiusIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => GamesRiusRouteRoute,
+const PostsIndexRoute = PostsIndexRouteImport.update({
+  id: '/posts/',
+  path: '/posts/',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const GamesBiusIndexRoute = GamesBiusIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => GamesBiusRouteRoute,
+const TourneyIndexRoute = TourneyIndexRouteImport.update({
+  id: '/tourney/',
+  path: '/tourney/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TourneyJoinRoute = TourneyJoinRouteImport.update({
+  id: '/tourney/join',
+  path: '/tourney/join',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TricksIndexRoute = TricksIndexRouteImport.update({
+  id: '/tricks/',
+  path: '/tricks/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TricksTrickIdRoute = TricksTrickIdRouteImport.update({
+  id: '/tricks/$trickId',
+  path: '/tricks/$trickId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UsersIndexRoute = UsersIndexRouteImport.update({
+  id: '/users/',
+  path: '/users/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VaultIndexRoute = VaultIndexRouteImport.update({
+  id: '/vault/',
+  path: '/vault/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VaultHistoryRoute = VaultHistoryRouteImport.update({
+  id: '/vault/history',
+  path: '/vault/history',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthedAdminShellRoute = AuthedAdminShellRouteImport.update({
+  id: '/_shell',
+  getParentRoute: () => AuthedAdminRoute,
 } as any)
 const AuthedNotificationsIndexRoute =
   AuthedNotificationsIndexRouteImport.update({
@@ -338,56 +302,15 @@ const AuthedNotificationsIndexRoute =
     path: '/notifications/',
     getParentRoute: () => AuthedRoute,
   } as any)
-const VaultVideoIdEditRoute = VaultVideoIdEditRouteImport.update({
-  id: '/vault/$videoId/edit',
-  path: '/vault/$videoId/edit',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const UsersUserIdVideosRoute = UsersUserIdVideosRouteImport.update({
-  id: '/users/$userId/videos',
-  path: '/users/$userId/videos',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const UsersUserIdTricksRoute = UsersUserIdTricksRouteImport.update({
-  id: '/users/$userId/tricks',
-  path: '/users/$userId/tricks',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const UsersUserIdActivityRoute = UsersUserIdActivityRouteImport.update({
-  id: '/users/$userId/activity',
-  path: '/users/$userId/activity',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TricksGlossaryListRoute = TricksGlossaryListRouteImport.update({
-  id: '/tricks/glossary/_list',
-  path: '/tricks/glossary',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TourneyCodeLiveRoute = TourneyCodeLiveRouteImport.update({
-  id: '/tourney/$code/live',
-  path: '/tourney/$code/live',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const GamesSiusBrowseRoute = GamesSiusBrowseRouteImport.update({
-  id: '/_browse',
-  getParentRoute: () => GamesSiusRouteRoute,
-} as any)
-const GamesRiusBrowseRoute = GamesRiusBrowseRouteImport.update({
-  id: '/_browse',
-  getParentRoute: () => GamesRiusRouteRoute,
-} as any)
-const GamesBiusBrowseRoute = GamesBiusBrowseRouteImport.update({
-  id: '/_browse',
-  getParentRoute: () => GamesBiusRouteRoute,
-} as any)
-const ApiMuxWebhookRoute = ApiMuxWebhookRouteImport.update({
-  id: '/api/mux/webhook',
-  path: '/api/mux/webhook',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthedTricksCreateRoute = AuthedTricksCreateRouteImport.update({
-  id: '/tricks/create',
-  path: '/tricks/create',
+const AuthedNotificationsSettingsRoute =
+  AuthedNotificationsSettingsRouteImport.update({
+    id: '/notifications/settings',
+    path: '/notifications/settings',
+    getParentRoute: () => AuthedRoute,
+  } as any)
+const AuthedPostsCreateRoute = AuthedPostsCreateRouteImport.update({
+  id: '/posts/create',
+  path: '/posts/create',
   getParentRoute: () => AuthedRoute,
 } as any)
 const AuthedTourneyCreateRoute = AuthedTourneyCreateRouteImport.update({
@@ -395,30 +318,122 @@ const AuthedTourneyCreateRoute = AuthedTourneyCreateRouteImport.update({
   path: '/tourney/create',
   getParentRoute: () => AuthedRoute,
 } as any)
-const AuthedPostsCreateRoute = AuthedPostsCreateRouteImport.update({
-  id: '/posts/create',
-  path: '/posts/create',
+const AuthedTricksCreateRoute = AuthedTricksCreateRouteImport.update({
+  id: '/tricks/create',
+  path: '/tricks/create',
   getParentRoute: () => AuthedRoute,
 } as any)
-const AuthedNotificationsSettingsRoute =
-  AuthedNotificationsSettingsRouteImport.update({
-    id: '/notifications/settings',
-    path: '/notifications/settings',
-    getParentRoute: () => AuthedRoute,
-  } as any)
-const AuthedAdminShellRoute = AuthedAdminShellRouteImport.update({
-  id: '/_shell',
-  getParentRoute: () => AuthedAdminRoute,
+const ApiMuxWebhookRoute = ApiMuxWebhookRouteImport.update({
+  id: '/api/mux/webhook',
+  path: '/api/mux/webhook',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const GamesRiusSetsIndexRoute = GamesRiusSetsIndexRouteImport.update({
-  id: '/sets/',
-  path: '/sets/',
+const GamesBiusIndexRoute = GamesBiusIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => GamesBiusRouteRoute,
+} as any)
+const GamesBiusBrowseRoute = GamesBiusBrowseRouteImport.update({
+  id: '/_browse',
+  getParentRoute: () => GamesBiusRouteRoute,
+} as any)
+const GamesRiusIndexRoute = GamesRiusIndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => GamesRiusRouteRoute,
 } as any)
-const AuthedAuthMeIndexRoute = AuthedAuthMeIndexRouteImport.update({
-  id: '/auth/me/',
-  path: '/auth/me/',
-  getParentRoute: () => AuthedRoute,
+const GamesRiusBrowseRoute = GamesRiusBrowseRouteImport.update({
+  id: '/_browse',
+  getParentRoute: () => GamesRiusRouteRoute,
+} as any)
+const GamesSiusIndexRoute = GamesSiusIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => GamesSiusRouteRoute,
+} as any)
+const GamesSiusBrowseRoute = GamesSiusBrowseRouteImport.update({
+  id: '/_browse',
+  getParentRoute: () => GamesSiusRouteRoute,
+} as any)
+const PostsPostIdIndexRoute = PostsPostIdIndexRouteImport.update({
+  id: '/posts/$postId/',
+  path: '/posts/$postId/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TourneyCodeLiveRoute = TourneyCodeLiveRouteImport.update({
+  id: '/tourney/$code/live',
+  path: '/tourney/$code/live',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TricksGlossaryIndexRoute = TricksGlossaryIndexRouteImport.update({
+  id: '/tricks/glossary/',
+  path: '/tricks/glossary/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TricksGlossaryListRoute = TricksGlossaryListRouteImport.update({
+  id: '/tricks/glossary/_list',
+  path: '/tricks/glossary',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UsersUserIdIndexRoute = UsersUserIdIndexRouteImport.update({
+  id: '/users/$userId/',
+  path: '/users/$userId/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UsersUserIdActivityRoute = UsersUserIdActivityRouteImport.update({
+  id: '/users/$userId/activity',
+  path: '/users/$userId/activity',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UsersUserIdTricksRoute = UsersUserIdTricksRouteImport.update({
+  id: '/users/$userId/tricks',
+  path: '/users/$userId/tricks',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UsersUserIdVideosRoute = UsersUserIdVideosRouteImport.update({
+  id: '/users/$userId/videos',
+  path: '/users/$userId/videos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UsersGlobeIndexRoute = UsersGlobeIndexRouteImport.update({
+  id: '/users/globe/',
+  path: '/users/globe/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VaultVideoIdIndexRoute = VaultVideoIdIndexRouteImport.update({
+  id: '/vault/$videoId/',
+  path: '/vault/$videoId/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VaultVideoIdEditRoute = VaultVideoIdEditRouteImport.update({
+  id: '/vault/$videoId/edit',
+  path: '/vault/$videoId/edit',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthedAdminShellIndexRoute = AuthedAdminShellIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AuthedAdminShellRoute,
+} as any)
+const AuthedAdminShellAskRoute = AuthedAdminShellAskRouteImport.update({
+  id: '/ask',
+  path: '/ask',
+  getParentRoute: () => AuthedAdminShellRoute,
+} as any)
+const AuthedAdminShellQueueRoute = AuthedAdminShellQueueRouteImport.update({
+  id: '/queue',
+  path: '/queue',
+  getParentRoute: () => AuthedAdminShellRoute,
+} as any)
+const AuthedAdminShellSandboxRoute = AuthedAdminShellSandboxRouteImport.update({
+  id: '/sandbox',
+  path: '/sandbox',
+  getParentRoute: () => AuthedAdminShellRoute,
+} as any)
+const AuthedAdminShellTrafficRoute = AuthedAdminShellTrafficRouteImport.update({
+  id: '/traffic',
+  path: '/traffic',
+  getParentRoute: () => AuthedAdminShellRoute,
 } as any)
 const AuthedAdminInsightsIndexRoute =
   AuthedAdminInsightsIndexRouteImport.update({
@@ -426,59 +441,40 @@ const AuthedAdminInsightsIndexRoute =
     path: '/insights/',
     getParentRoute: () => AuthedAdminRoute,
   } as any)
-const AuthedAdminShellIndexRoute = AuthedAdminShellIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => AuthedAdminShellRoute,
+const AuthedAdminInsightsAskRoute = AuthedAdminInsightsAskRouteImport.update({
+  id: '/insights/ask',
+  path: '/insights/ask',
+  getParentRoute: () => AuthedAdminRoute,
 } as any)
-const GamesRiusBrowseActiveRoute = GamesRiusBrowseActiveRouteImport.update({
-  id: '/active',
-  path: '/active',
-  getParentRoute: () => GamesRiusBrowseRoute,
-} as any)
-const ApiTourneySseCodeRoute = ApiTourneySseCodeRouteImport.update({
-  id: '/api/tourney/sse/$code',
-  path: '/api/tourney/sse/$code',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthedVaultVideoIdSuggestRoute =
-  AuthedVaultVideoIdSuggestRouteImport.update({
-    id: '/vault/$videoId/suggest',
-    path: '/vault/$videoId/suggest',
-    getParentRoute: () => AuthedRoute,
+const AuthedAdminInsightsMembersRoute =
+  AuthedAdminInsightsMembersRouteImport.update({
+    id: '/insights/members',
+    path: '/insights/members',
+    getParentRoute: () => AuthedAdminRoute,
   } as any)
-const AuthedTricksTrickIdSuggestRoute =
-  AuthedTricksTrickIdSuggestRouteImport.update({
-    id: '/tricks/$trickId/suggest',
-    path: '/tricks/$trickId/suggest',
-    getParentRoute: () => AuthedRoute,
-  } as any)
-const AuthedTricksTrickIdSubmitVideoRoute =
-  AuthedTricksTrickIdSubmitVideoRouteImport.update({
-    id: '/tricks/$trickId/submit-video',
-    path: '/tricks/$trickId/submit-video',
-    getParentRoute: () => AuthedRoute,
-  } as any)
-const AuthedTricksTrickIdLandRoute = AuthedTricksTrickIdLandRouteImport.update({
-  id: '/tricks/$trickId/land',
-  path: '/tricks/$trickId/land',
+const AuthedAuthMeIndexRoute = AuthedAuthMeIndexRouteImport.update({
+  id: '/auth/me/',
+  path: '/auth/me/',
   getParentRoute: () => AuthedRoute,
 } as any)
-const AuthedTourneyCodeRankingRoute =
-  AuthedTourneyCodeRankingRouteImport.update({
-    id: '/tourney/$code/ranking',
-    path: '/tourney/$code/ranking',
-    getParentRoute: () => AuthedRoute,
-  } as any)
-const AuthedTourneyCodePrelimsRoute =
-  AuthedTourneyCodePrelimsRouteImport.update({
-    id: '/tourney/$code/prelims',
-    path: '/tourney/$code/prelims',
-    getParentRoute: () => AuthedRoute,
-  } as any)
-const AuthedTourneyCodeEditRoute = AuthedTourneyCodeEditRouteImport.update({
-  id: '/tourney/$code/edit',
-  path: '/tourney/$code/edit',
+const AuthedAuthMeEditRoute = AuthedAuthMeEditRouteImport.update({
+  id: '/auth/me/edit',
+  path: '/auth/me/edit',
+  getParentRoute: () => AuthedRoute,
+} as any)
+const AuthedGamesBiusUploadRoute = AuthedGamesBiusUploadRouteImport.update({
+  id: '/games/bius/upload',
+  path: '/games/bius/upload',
+  getParentRoute: () => AuthedRoute,
+} as any)
+const AuthedGamesSiusUploadRoute = AuthedGamesSiusUploadRouteImport.update({
+  id: '/games/sius/upload',
+  path: '/games/sius/upload',
+  getParentRoute: () => AuthedRoute,
+} as any)
+const AuthedPostsPostIdEditRoute = AuthedPostsPostIdEditRouteImport.update({
+  id: '/posts/$postId/edit',
+  path: '/posts/$postId/edit',
   getParentRoute: () => AuthedRoute,
 } as any)
 const AuthedTourneyCodeBracketRoute =
@@ -487,148 +483,77 @@ const AuthedTourneyCodeBracketRoute =
     path: '/tourney/$code/bracket',
     getParentRoute: () => AuthedRoute,
   } as any)
-const AuthedPostsPostIdEditRoute = AuthedPostsPostIdEditRouteImport.update({
-  id: '/posts/$postId/edit',
-  path: '/posts/$postId/edit',
+const AuthedTourneyCodeEditRoute = AuthedTourneyCodeEditRouteImport.update({
+  id: '/tourney/$code/edit',
+  path: '/tourney/$code/edit',
   getParentRoute: () => AuthedRoute,
 } as any)
-const AuthedGamesSiusUploadRoute = AuthedGamesSiusUploadRouteImport.update({
-  id: '/games/sius/upload',
-  path: '/games/sius/upload',
+const AuthedTourneyCodePrelimsRoute =
+  AuthedTourneyCodePrelimsRouteImport.update({
+    id: '/tourney/$code/prelims',
+    path: '/tourney/$code/prelims',
+    getParentRoute: () => AuthedRoute,
+  } as any)
+const AuthedTourneyCodeRankingRoute =
+  AuthedTourneyCodeRankingRouteImport.update({
+    id: '/tourney/$code/ranking',
+    path: '/tourney/$code/ranking',
+    getParentRoute: () => AuthedRoute,
+  } as any)
+const AuthedTricksTrickIdLandRoute = AuthedTricksTrickIdLandRouteImport.update({
+  id: '/tricks/$trickId/land',
+  path: '/tricks/$trickId/land',
   getParentRoute: () => AuthedRoute,
 } as any)
-const AuthedGamesBiusUploadRoute = AuthedGamesBiusUploadRouteImport.update({
-  id: '/games/bius/upload',
-  path: '/games/bius/upload',
-  getParentRoute: () => AuthedRoute,
-} as any)
-const AuthedAuthMeEditRoute = AuthedAuthMeEditRouteImport.update({
-  id: '/auth/me/edit',
-  path: '/auth/me/edit',
-  getParentRoute: () => AuthedRoute,
-} as any)
-const AuthedAdminInsightsMembersRoute =
-  AuthedAdminInsightsMembersRouteImport.update({
-    id: '/insights/members',
-    path: '/insights/members',
-    getParentRoute: () => AuthedAdminRoute,
+const AuthedTricksTrickIdSubmitVideoRoute =
+  AuthedTricksTrickIdSubmitVideoRouteImport.update({
+    id: '/tricks/$trickId/submit-video',
+    path: '/tricks/$trickId/submit-video',
+    getParentRoute: () => AuthedRoute,
   } as any)
-const AuthedAdminInsightsAskRoute = AuthedAdminInsightsAskRouteImport.update({
-  id: '/insights/ask',
-  path: '/insights/ask',
-  getParentRoute: () => AuthedAdminRoute,
-} as any)
-const AuthedAdminShellTrafficRoute = AuthedAdminShellTrafficRouteImport.update({
-  id: '/traffic',
-  path: '/traffic',
-  getParentRoute: () => AuthedAdminShellRoute,
-} as any)
-const AuthedAdminShellSandboxRoute = AuthedAdminShellSandboxRouteImport.update({
-  id: '/sandbox',
-  path: '/sandbox',
-  getParentRoute: () => AuthedAdminShellRoute,
-} as any)
-const AuthedAdminShellQueueRoute = AuthedAdminShellQueueRouteImport.update({
-  id: '/queue',
-  path: '/queue',
-  getParentRoute: () => AuthedAdminShellRoute,
-} as any)
-const AuthedAdminShellAskRoute = AuthedAdminShellAskRouteImport.update({
-  id: '/ask',
-  path: '/ask',
-  getParentRoute: () => AuthedAdminShellRoute,
-} as any)
-const TricksGlossaryListModifiersIndexRoute =
-  TricksGlossaryListModifiersIndexRouteImport.update({
-    id: '/modifiers/',
-    path: '/modifiers/',
-    getParentRoute: () => TricksGlossaryListRoute,
+const AuthedTricksTrickIdSuggestRoute =
+  AuthedTricksTrickIdSuggestRouteImport.update({
+    id: '/tricks/$trickId/suggest',
+    path: '/tricks/$trickId/suggest',
+    getParentRoute: () => AuthedRoute,
   } as any)
-const TricksGlossaryListElementsIndexRoute =
-  TricksGlossaryListElementsIndexRouteImport.update({
-    id: '/elements/',
-    path: '/elements/',
-    getParentRoute: () => TricksGlossaryListRoute,
+const AuthedVaultVideoIdSuggestRoute =
+  AuthedVaultVideoIdSuggestRouteImport.update({
+    id: '/vault/$videoId/suggest',
+    path: '/vault/$videoId/suggest',
+    getParentRoute: () => AuthedRoute,
   } as any)
-const GamesSiusSetsSetIdIndexRoute = GamesSiusSetsSetIdIndexRouteImport.update({
-  id: '/sets/$setId/',
-  path: '/sets/$setId/',
-  getParentRoute: () => GamesSiusRouteRoute,
+const ApiTourneySseCodeRoute = ApiTourneySseCodeRouteImport.update({
+  id: '/api/tourney/sse/$code',
+  path: '/api/tourney/sse/$code',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const GamesSiusBrowseArchivedIndexRoute =
-  GamesSiusBrowseArchivedIndexRouteImport.update({
-    id: '/archived/',
-    path: '/archived/',
-    getParentRoute: () => GamesSiusBrowseRoute,
-  } as any)
-const GamesSiusBrowseRoundIdIndexRoute =
-  GamesSiusBrowseRoundIdIndexRouteImport.update({
-    id: '/$roundId/',
-    path: '/$roundId/',
-    getParentRoute: () => GamesSiusBrowseRoute,
-  } as any)
-const GamesRiusSubmissionsSubmissionIdIndexRoute =
-  GamesRiusSubmissionsSubmissionIdIndexRouteImport.update({
-    id: '/submissions/$submissionId/',
-    path: '/submissions/$submissionId/',
-    getParentRoute: () => GamesRiusRouteRoute,
-  } as any)
-const GamesRiusSetsSetIdIndexRoute = GamesRiusSetsSetIdIndexRouteImport.update({
-  id: '/sets/$setId/',
-  path: '/sets/$setId/',
+const GamesRiusBrowseActiveRoute = GamesRiusBrowseActiveRouteImport.update({
+  id: '/active',
+  path: '/active',
+  getParentRoute: () => GamesRiusBrowseRoute,
+} as any)
+const GamesRiusSetsIndexRoute = GamesRiusSetsIndexRouteImport.update({
+  id: '/sets/',
+  path: '/sets/',
   getParentRoute: () => GamesRiusRouteRoute,
 } as any)
-const GamesRiusBrowseUpcomingIndexRoute =
-  GamesRiusBrowseUpcomingIndexRouteImport.update({
-    id: '/upcoming/',
-    path: '/upcoming/',
-    getParentRoute: () => GamesRiusBrowseRoute,
+const AuthedAdminTricksTrickIdEditRoute =
+  AuthedAdminTricksTrickIdEditRouteImport.update({
+    id: '/tricks/$trickId/edit',
+    path: '/tricks/$trickId/edit',
+    getParentRoute: () => AuthedAdminRoute,
   } as any)
-const GamesRiusBrowseArchivedIndexRoute =
-  GamesRiusBrowseArchivedIndexRouteImport.update({
-    id: '/archived/',
-    path: '/archived/',
-    getParentRoute: () => GamesRiusBrowseRoute,
+const AuthedAdminTricksTrickIdVideosRoute =
+  AuthedAdminTricksTrickIdVideosRouteImport.update({
+    id: '/tricks/$trickId/videos',
+    path: '/tricks/$trickId/videos',
+    getParentRoute: () => AuthedAdminRoute,
   } as any)
-const GamesBiusSetsSetIdIndexRoute = GamesBiusSetsSetIdIndexRouteImport.update({
-  id: '/sets/$setId/',
-  path: '/sets/$setId/',
-  getParentRoute: () => GamesBiusRouteRoute,
-} as any)
-const GamesBiusBrowseRoundIdIndexRoute =
-  GamesBiusBrowseRoundIdIndexRouteImport.update({
-    id: '/$roundId/',
-    path: '/$roundId/',
-    getParentRoute: () => GamesBiusBrowseRoute,
-  } as any)
-const GamesSiusBrowseArchivedRoundIdRoute =
-  GamesSiusBrowseArchivedRoundIdRouteImport.update({
-    id: '/archived/$roundId',
-    path: '/archived/$roundId',
-    getParentRoute: () => GamesSiusBrowseRoute,
-  } as any)
-const GamesRiusBrowseArchivedRiuIdRoute =
-  GamesRiusBrowseArchivedRiuIdRouteImport.update({
-    id: '/archived/$riuId',
-    path: '/archived/$riuId',
-    getParentRoute: () => GamesRiusBrowseRoute,
-  } as any)
-const AuthedTricksGlossaryModifiersCreateRoute =
-  AuthedTricksGlossaryModifiersCreateRouteImport.update({
-    id: '/tricks/glossary/modifiers/create',
-    path: '/tricks/glossary/modifiers/create',
-    getParentRoute: () => AuthedRoute,
-  } as any)
-const AuthedTricksGlossaryElementsCreateRoute =
-  AuthedTricksGlossaryElementsCreateRouteImport.update({
-    id: '/tricks/glossary/elements/create',
-    path: '/tricks/glossary/elements/create',
-    getParentRoute: () => AuthedRoute,
-  } as any)
-const AuthedGamesSiusSiuIdUploadRoute =
-  AuthedGamesSiusSiuIdUploadRouteImport.update({
-    id: '/games/sius/$siuId/upload',
-    path: '/games/sius/$siuId/upload',
+const AuthedGamesBiusBiuIdUploadRoute =
+  AuthedGamesBiusBiuIdUploadRouteImport.update({
+    id: '/games/bius/$biuId/upload',
+    path: '/games/bius/$biuId/upload',
     getParentRoute: () => AuthedRoute,
   } as any)
 const AuthedGamesRiusUpcomingJoinRoute =
@@ -637,40 +562,103 @@ const AuthedGamesRiusUpcomingJoinRoute =
     path: '/games/rius/upcoming/join',
     getParentRoute: () => AuthedRoute,
   } as any)
-const AuthedGamesBiusBiuIdUploadRoute =
-  AuthedGamesBiusBiuIdUploadRouteImport.update({
-    id: '/games/bius/$biuId/upload',
-    path: '/games/bius/$biuId/upload',
+const AuthedGamesSiusSiuIdUploadRoute =
+  AuthedGamesSiusSiuIdUploadRouteImport.update({
+    id: '/games/sius/$siuId/upload',
+    path: '/games/sius/$siuId/upload',
     getParentRoute: () => AuthedRoute,
   } as any)
-const AuthedAdminTricksTrickIdVideosRoute =
-  AuthedAdminTricksTrickIdVideosRouteImport.update({
-    id: '/tricks/$trickId/videos',
-    path: '/tricks/$trickId/videos',
-    getParentRoute: () => AuthedAdminRoute,
-  } as any)
-const AuthedAdminTricksTrickIdEditRoute =
-  AuthedAdminTricksTrickIdEditRouteImport.update({
-    id: '/tricks/$trickId/edit',
-    path: '/tricks/$trickId/edit',
-    getParentRoute: () => AuthedAdminRoute,
-  } as any)
-const AuthedTricksGlossaryModifiersModifierIdSuggestRoute =
-  AuthedTricksGlossaryModifiersModifierIdSuggestRouteImport.update({
-    id: '/tricks/glossary/modifiers/$modifierId/suggest',
-    path: '/tricks/glossary/modifiers/$modifierId/suggest',
+const AuthedTricksGlossaryElementsCreateRoute =
+  AuthedTricksGlossaryElementsCreateRouteImport.update({
+    id: '/tricks/glossary/elements/create',
+    path: '/tricks/glossary/elements/create',
     getParentRoute: () => AuthedRoute,
   } as any)
-const AuthedTricksGlossaryElementsElementIdSuggestRoute =
-  AuthedTricksGlossaryElementsElementIdSuggestRouteImport.update({
-    id: '/tricks/glossary/elements/$elementId/suggest',
-    path: '/tricks/glossary/elements/$elementId/suggest',
+const AuthedTricksGlossaryModifiersCreateRoute =
+  AuthedTricksGlossaryModifiersCreateRouteImport.update({
+    id: '/tricks/glossary/modifiers/create',
+    path: '/tricks/glossary/modifiers/create',
     getParentRoute: () => AuthedRoute,
   } as any)
-const AuthedGamesSiusSetsSetIdEditRoute =
-  AuthedGamesSiusSetsSetIdEditRouteImport.update({
-    id: '/games/sius/sets/$setId/edit',
-    path: '/games/sius/sets/$setId/edit',
+const GamesBiusBrowseRoundIdIndexRoute =
+  GamesBiusBrowseRoundIdIndexRouteImport.update({
+    id: '/$roundId/',
+    path: '/$roundId/',
+    getParentRoute: () => GamesBiusBrowseRoute,
+  } as any)
+const GamesBiusSetsSetIdIndexRoute = GamesBiusSetsSetIdIndexRouteImport.update({
+  id: '/sets/$setId/',
+  path: '/sets/$setId/',
+  getParentRoute: () => GamesBiusRouteRoute,
+} as any)
+const GamesRiusBrowseArchivedIndexRoute =
+  GamesRiusBrowseArchivedIndexRouteImport.update({
+    id: '/archived/',
+    path: '/archived/',
+    getParentRoute: () => GamesRiusBrowseRoute,
+  } as any)
+const GamesRiusBrowseArchivedRiuIdRoute =
+  GamesRiusBrowseArchivedRiuIdRouteImport.update({
+    id: '/archived/$riuId',
+    path: '/archived/$riuId',
+    getParentRoute: () => GamesRiusBrowseRoute,
+  } as any)
+const GamesRiusBrowseUpcomingIndexRoute =
+  GamesRiusBrowseUpcomingIndexRouteImport.update({
+    id: '/upcoming/',
+    path: '/upcoming/',
+    getParentRoute: () => GamesRiusBrowseRoute,
+  } as any)
+const GamesRiusSetsSetIdIndexRoute = GamesRiusSetsSetIdIndexRouteImport.update({
+  id: '/sets/$setId/',
+  path: '/sets/$setId/',
+  getParentRoute: () => GamesRiusRouteRoute,
+} as any)
+const GamesRiusSubmissionsSubmissionIdIndexRoute =
+  GamesRiusSubmissionsSubmissionIdIndexRouteImport.update({
+    id: '/submissions/$submissionId/',
+    path: '/submissions/$submissionId/',
+    getParentRoute: () => GamesRiusRouteRoute,
+  } as any)
+const GamesSiusBrowseRoundIdIndexRoute =
+  GamesSiusBrowseRoundIdIndexRouteImport.update({
+    id: '/$roundId/',
+    path: '/$roundId/',
+    getParentRoute: () => GamesSiusBrowseRoute,
+  } as any)
+const GamesSiusBrowseArchivedIndexRoute =
+  GamesSiusBrowseArchivedIndexRouteImport.update({
+    id: '/archived/',
+    path: '/archived/',
+    getParentRoute: () => GamesSiusBrowseRoute,
+  } as any)
+const GamesSiusBrowseArchivedRoundIdRoute =
+  GamesSiusBrowseArchivedRoundIdRouteImport.update({
+    id: '/archived/$roundId',
+    path: '/archived/$roundId',
+    getParentRoute: () => GamesSiusBrowseRoute,
+  } as any)
+const GamesSiusSetsSetIdIndexRoute = GamesSiusSetsSetIdIndexRouteImport.update({
+  id: '/sets/$setId/',
+  path: '/sets/$setId/',
+  getParentRoute: () => GamesSiusRouteRoute,
+} as any)
+const TricksGlossaryListElementsIndexRoute =
+  TricksGlossaryListElementsIndexRouteImport.update({
+    id: '/elements/',
+    path: '/elements/',
+    getParentRoute: () => TricksGlossaryListRoute,
+  } as any)
+const TricksGlossaryListModifiersIndexRoute =
+  TricksGlossaryListModifiersIndexRouteImport.update({
+    id: '/modifiers/',
+    path: '/modifiers/',
+    getParentRoute: () => TricksGlossaryListRoute,
+  } as any)
+const AuthedGamesBiusSetsSetIdEditRoute =
+  AuthedGamesBiusSetsSetIdEditRouteImport.update({
+    id: '/games/bius/sets/$setId/edit',
+    path: '/games/bius/sets/$setId/edit',
     getParentRoute: () => AuthedRoute,
   } as any)
 const AuthedGamesRiusSetsSetIdEditRoute =
@@ -679,10 +667,22 @@ const AuthedGamesRiusSetsSetIdEditRoute =
     path: '/games/rius/sets/$setId/edit',
     getParentRoute: () => AuthedRoute,
   } as any)
-const AuthedGamesBiusSetsSetIdEditRoute =
-  AuthedGamesBiusSetsSetIdEditRouteImport.update({
-    id: '/games/bius/sets/$setId/edit',
-    path: '/games/bius/sets/$setId/edit',
+const AuthedGamesSiusSetsSetIdEditRoute =
+  AuthedGamesSiusSetsSetIdEditRouteImport.update({
+    id: '/games/sius/sets/$setId/edit',
+    path: '/games/sius/sets/$setId/edit',
+    getParentRoute: () => AuthedRoute,
+  } as any)
+const AuthedTricksGlossaryElementsElementIdSuggestRoute =
+  AuthedTricksGlossaryElementsElementIdSuggestRouteImport.update({
+    id: '/tricks/glossary/elements/$elementId/suggest',
+    path: '/tricks/glossary/elements/$elementId/suggest',
+    getParentRoute: () => AuthedRoute,
+  } as any)
+const AuthedTricksGlossaryModifiersModifierIdSuggestRoute =
+  AuthedTricksGlossaryModifiersModifierIdSuggestRouteImport.update({
+    id: '/tricks/glossary/modifiers/$modifierId/suggest',
+    path: '/tricks/glossary/modifiers/$modifierId/suggest',
     getParentRoute: () => AuthedRoute,
   } as any)
 
@@ -694,10 +694,10 @@ export interface FileRoutesByFullPath {
   '/settings': typeof SettingsRoute
   '/shop': typeof ShopRoute
   '/terms': typeof TermsRoute
-  '/games/bius': typeof GamesBiusBrowseRouteWithChildren
-  '/games/rius': typeof GamesRiusBrowseRouteWithChildren
-  '/games/sius': typeof GamesSiusBrowseRouteWithChildren
-  '/admin': typeof AuthedAdminShellRouteWithChildren
+  '/games/bius': typeof GamesBiusRouteRouteWithChildren
+  '/games/rius': typeof GamesRiusRouteRouteWithChildren
+  '/games/sius': typeof GamesSiusRouteRouteWithChildren
+  '/admin': typeof AuthedAdminRouteWithChildren
   '/feedback': typeof AuthedFeedbackRoute
   '/api/ask': typeof ApiAskRoute
   '/api/health': typeof ApiHealthRoute
@@ -1371,46 +1371,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/terms': {
-      id: '/terms'
-      path: '/terms'
-      fullPath: '/terms'
-      preLoaderRoute: typeof TermsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/shop': {
-      id: '/shop'
-      path: '/shop'
-      fullPath: '/shop'
-      preLoaderRoute: typeof ShopRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/settings': {
-      id: '/settings'
-      path: '/settings'
-      fullPath: '/settings'
-      preLoaderRoute: typeof SettingsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/privacy': {
-      id: '/privacy'
-      path: '/privacy'
-      fullPath: '/privacy'
-      preLoaderRoute: typeof PrivacyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ask': {
-      id: '/ask'
-      path: '/ask'
-      fullPath: '/ask'
-      preLoaderRoute: typeof AskRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/arcade': {
-      id: '/arcade'
-      path: '/arcade'
-      fullPath: '/arcade'
-      preLoaderRoute: typeof ArcadeRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authed': {
@@ -1420,151 +1385,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthedRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/arcade': {
+      id: '/arcade'
+      path: '/arcade'
+      fullPath: '/arcade'
+      preLoaderRoute: typeof ArcadeRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/vault/': {
-      id: '/vault/'
-      path: '/vault'
-      fullPath: '/vault/'
-      preLoaderRoute: typeof VaultIndexRouteImport
+    '/ask': {
+      id: '/ask'
+      path: '/ask'
+      fullPath: '/ask'
+      preLoaderRoute: typeof AskRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/users/': {
-      id: '/users/'
-      path: '/users'
-      fullPath: '/users/'
-      preLoaderRoute: typeof UsersIndexRouteImport
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/tricks/': {
-      id: '/tricks/'
-      path: '/tricks'
-      fullPath: '/tricks/'
-      preLoaderRoute: typeof TricksIndexRouteImport
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/tourney/': {
-      id: '/tourney/'
-      path: '/tourney'
-      fullPath: '/tourney/'
-      preLoaderRoute: typeof TourneyIndexRouteImport
+    '/shop': {
+      id: '/shop'
+      path: '/shop'
+      fullPath: '/shop'
+      preLoaderRoute: typeof ShopRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/posts/': {
-      id: '/posts/'
-      path: '/posts'
-      fullPath: '/posts/'
-      preLoaderRoute: typeof PostsIndexRouteImport
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/metrics/': {
-      id: '/metrics/'
-      path: '/metrics'
-      fullPath: '/metrics/'
-      preLoaderRoute: typeof MetricsIndexRouteImport
-      parentRoute: typeof rootRouteImport
+    '/_authed/admin': {
+      id: '/_authed/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthedAdminRouteImport
+      parentRoute: typeof AuthedRoute
     }
-    '/games/': {
-      id: '/games/'
-      path: '/games'
-      fullPath: '/games/'
-      preLoaderRoute: typeof GamesIndexRouteImport
-      parentRoute: typeof rootRouteImport
+    '/_authed/feedback': {
+      id: '/_authed/feedback'
+      path: '/feedback'
+      fullPath: '/feedback'
+      preLoaderRoute: typeof AuthedFeedbackRouteImport
+      parentRoute: typeof AuthedRoute
     }
-    '/chat/': {
-      id: '/chat/'
-      path: '/chat'
-      fullPath: '/chat/'
-      preLoaderRoute: typeof ChatIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/auth/': {
-      id: '/auth/'
-      path: '/auth'
-      fullPath: '/auth/'
-      preLoaderRoute: typeof AuthIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/vault/history': {
-      id: '/vault/history'
-      path: '/vault/history'
-      fullPath: '/vault/history'
-      preLoaderRoute: typeof VaultHistoryRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/tricks/$trickId': {
-      id: '/tricks/$trickId'
-      path: '/tricks/$trickId'
-      fullPath: '/tricks/$trickId'
-      preLoaderRoute: typeof TricksTrickIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/tourney/join': {
-      id: '/tourney/join'
-      path: '/tourney/join'
-      fullPath: '/tourney/join'
-      preLoaderRoute: typeof TourneyJoinRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/oauth/authorize': {
-      id: '/oauth/authorize'
-      path: '/oauth/authorize'
-      fullPath: '/oauth/authorize'
-      preLoaderRoute: typeof OauthAuthorizeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/metrics/users': {
-      id: '/metrics/users'
-      path: '/metrics/users'
-      fullPath: '/metrics/users'
-      preLoaderRoute: typeof MetricsUsersRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/intro/$': {
-      id: '/intro/$'
-      path: '/intro/$'
-      fullPath: '/intro/$'
-      preLoaderRoute: typeof IntroSplatRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/games/arcade': {
-      id: '/games/arcade'
-      path: '/games/arcade'
-      fullPath: '/games/arcade'
-      preLoaderRoute: typeof GamesArcadeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/auth/verify': {
-      id: '/auth/verify'
-      path: '/auth/verify'
-      fullPath: '/auth/verify'
-      preLoaderRoute: typeof AuthVerifyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/auth/register': {
-      id: '/auth/register'
-      path: '/auth/register'
-      fullPath: '/auth/register'
-      preLoaderRoute: typeof AuthRegisterRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/view': {
-      id: '/api/view'
-      path: '/api/view'
-      fullPath: '/api/view'
-      preLoaderRoute: typeof ApiViewRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/unsubscribe': {
-      id: '/api/unsubscribe'
-      path: '/api/unsubscribe'
-      fullPath: '/api/unsubscribe'
-      preLoaderRoute: typeof ApiUnsubscribeRouteImport
+    '/api/ask': {
+      id: '/api/ask'
+      path: '/api/ask'
+      fullPath: '/api/ask'
+      preLoaderRoute: typeof ApiAskRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/health': {
@@ -1574,39 +1455,60 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiHealthRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/ask': {
-      id: '/api/ask'
-      path: '/api/ask'
-      fullPath: '/api/ask'
-      preLoaderRoute: typeof ApiAskRouteImport
+    '/api/unsubscribe': {
+      id: '/api/unsubscribe'
+      path: '/api/unsubscribe'
+      fullPath: '/api/unsubscribe'
+      preLoaderRoute: typeof ApiUnsubscribeRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_authed/feedback': {
-      id: '/_authed/feedback'
-      path: '/feedback'
-      fullPath: '/feedback'
-      preLoaderRoute: typeof AuthedFeedbackRouteImport
-      parentRoute: typeof AuthedRoute
-    }
-    '/_authed/admin': {
-      id: '/_authed/admin'
-      path: '/admin'
-      fullPath: '/admin'
-      preLoaderRoute: typeof AuthedAdminRouteImport
-      parentRoute: typeof AuthedRoute
-    }
-    '/games/sius': {
-      id: '/games/sius'
-      path: '/games/sius'
-      fullPath: '/games/sius'
-      preLoaderRoute: typeof GamesSiusRouteRouteImport
+    '/api/view': {
+      id: '/api/view'
+      path: '/api/view'
+      fullPath: '/api/view'
+      preLoaderRoute: typeof ApiViewRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/games/rius': {
-      id: '/games/rius'
-      path: '/games/rius'
-      fullPath: '/games/rius'
-      preLoaderRoute: typeof GamesRiusRouteRouteImport
+    '/auth/': {
+      id: '/auth/'
+      path: '/auth'
+      fullPath: '/auth/'
+      preLoaderRoute: typeof AuthIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth/register': {
+      id: '/auth/register'
+      path: '/auth/register'
+      fullPath: '/auth/register'
+      preLoaderRoute: typeof AuthRegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth/verify': {
+      id: '/auth/verify'
+      path: '/auth/verify'
+      fullPath: '/auth/verify'
+      preLoaderRoute: typeof AuthVerifyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/chat/': {
+      id: '/chat/'
+      path: '/chat'
+      fullPath: '/chat/'
+      preLoaderRoute: typeof ChatIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/games/': {
+      id: '/games/'
+      path: '/games'
+      fullPath: '/games/'
+      preLoaderRoute: typeof GamesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/games/arcade': {
+      id: '/games/arcade'
+      path: '/games/arcade'
+      fullPath: '/games/arcade'
+      preLoaderRoute: typeof GamesArcadeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/games/bius': {
@@ -1616,158 +1518,116 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GamesBiusRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/vault/$videoId/': {
-      id: '/vault/$videoId/'
-      path: '/vault/$videoId'
-      fullPath: '/vault/$videoId/'
-      preLoaderRoute: typeof VaultVideoIdIndexRouteImport
+    '/games/rius': {
+      id: '/games/rius'
+      path: '/games/rius'
+      fullPath: '/games/rius'
+      preLoaderRoute: typeof GamesRiusRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/users/globe/': {
-      id: '/users/globe/'
-      path: '/users/globe'
-      fullPath: '/users/globe/'
-      preLoaderRoute: typeof UsersGlobeIndexRouteImport
+    '/games/sius': {
+      id: '/games/sius'
+      path: '/games/sius'
+      fullPath: '/games/sius'
+      preLoaderRoute: typeof GamesSiusRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/users/$userId/': {
-      id: '/users/$userId/'
-      path: '/users/$userId'
-      fullPath: '/users/$userId/'
-      preLoaderRoute: typeof UsersUserIdIndexRouteImport
+    '/intro/$': {
+      id: '/intro/$'
+      path: '/intro/$'
+      fullPath: '/intro/$'
+      preLoaderRoute: typeof IntroSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/tricks/glossary/': {
-      id: '/tricks/glossary/'
-      path: '/tricks/glossary'
-      fullPath: '/tricks/glossary/'
-      preLoaderRoute: typeof TricksGlossaryIndexRouteImport
+    '/metrics/': {
+      id: '/metrics/'
+      path: '/metrics'
+      fullPath: '/metrics/'
+      preLoaderRoute: typeof MetricsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/posts/$postId/': {
-      id: '/posts/$postId/'
-      path: '/posts/$postId'
-      fullPath: '/posts/$postId/'
-      preLoaderRoute: typeof PostsPostIdIndexRouteImport
+    '/metrics/users': {
+      id: '/metrics/users'
+      path: '/metrics/users'
+      fullPath: '/metrics/users'
+      preLoaderRoute: typeof MetricsUsersRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/games/sius/': {
-      id: '/games/sius/'
-      path: '/'
-      fullPath: '/games/sius/'
-      preLoaderRoute: typeof GamesSiusIndexRouteImport
-      parentRoute: typeof GamesSiusRouteRoute
+    '/oauth/authorize': {
+      id: '/oauth/authorize'
+      path: '/oauth/authorize'
+      fullPath: '/oauth/authorize'
+      preLoaderRoute: typeof OauthAuthorizeRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/games/rius/': {
-      id: '/games/rius/'
-      path: '/'
-      fullPath: '/games/rius/'
-      preLoaderRoute: typeof GamesRiusIndexRouteImport
-      parentRoute: typeof GamesRiusRouteRoute
+    '/posts/': {
+      id: '/posts/'
+      path: '/posts'
+      fullPath: '/posts/'
+      preLoaderRoute: typeof PostsIndexRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/games/bius/': {
-      id: '/games/bius/'
-      path: '/'
-      fullPath: '/games/bius/'
-      preLoaderRoute: typeof GamesBiusIndexRouteImport
-      parentRoute: typeof GamesBiusRouteRoute
+    '/tourney/': {
+      id: '/tourney/'
+      path: '/tourney'
+      fullPath: '/tourney/'
+      preLoaderRoute: typeof TourneyIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tourney/join': {
+      id: '/tourney/join'
+      path: '/tourney/join'
+      fullPath: '/tourney/join'
+      preLoaderRoute: typeof TourneyJoinRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tricks/': {
+      id: '/tricks/'
+      path: '/tricks'
+      fullPath: '/tricks/'
+      preLoaderRoute: typeof TricksIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tricks/$trickId': {
+      id: '/tricks/$trickId'
+      path: '/tricks/$trickId'
+      fullPath: '/tricks/$trickId'
+      preLoaderRoute: typeof TricksTrickIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/users/': {
+      id: '/users/'
+      path: '/users'
+      fullPath: '/users/'
+      preLoaderRoute: typeof UsersIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vault/': {
+      id: '/vault/'
+      path: '/vault'
+      fullPath: '/vault/'
+      preLoaderRoute: typeof VaultIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vault/history': {
+      id: '/vault/history'
+      path: '/vault/history'
+      fullPath: '/vault/history'
+      preLoaderRoute: typeof VaultHistoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authed/admin/_shell': {
+      id: '/_authed/admin/_shell'
+      path: ''
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthedAdminShellRouteImport
+      parentRoute: typeof AuthedAdminRoute
     }
     '/_authed/notifications/': {
       id: '/_authed/notifications/'
       path: '/notifications'
       fullPath: '/notifications/'
       preLoaderRoute: typeof AuthedNotificationsIndexRouteImport
-      parentRoute: typeof AuthedRoute
-    }
-    '/vault/$videoId/edit': {
-      id: '/vault/$videoId/edit'
-      path: '/vault/$videoId/edit'
-      fullPath: '/vault/$videoId/edit'
-      preLoaderRoute: typeof VaultVideoIdEditRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/users/$userId/videos': {
-      id: '/users/$userId/videos'
-      path: '/users/$userId/videos'
-      fullPath: '/users/$userId/videos'
-      preLoaderRoute: typeof UsersUserIdVideosRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/users/$userId/tricks': {
-      id: '/users/$userId/tricks'
-      path: '/users/$userId/tricks'
-      fullPath: '/users/$userId/tricks'
-      preLoaderRoute: typeof UsersUserIdTricksRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/users/$userId/activity': {
-      id: '/users/$userId/activity'
-      path: '/users/$userId/activity'
-      fullPath: '/users/$userId/activity'
-      preLoaderRoute: typeof UsersUserIdActivityRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/tricks/glossary/_list': {
-      id: '/tricks/glossary/_list'
-      path: '/tricks/glossary'
-      fullPath: '/tricks/glossary'
-      preLoaderRoute: typeof TricksGlossaryListRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/tourney/$code/live': {
-      id: '/tourney/$code/live'
-      path: '/tourney/$code/live'
-      fullPath: '/tourney/$code/live'
-      preLoaderRoute: typeof TourneyCodeLiveRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/games/sius/_browse': {
-      id: '/games/sius/_browse'
-      path: ''
-      fullPath: '/games/sius'
-      preLoaderRoute: typeof GamesSiusBrowseRouteImport
-      parentRoute: typeof GamesSiusRouteRoute
-    }
-    '/games/rius/_browse': {
-      id: '/games/rius/_browse'
-      path: ''
-      fullPath: '/games/rius'
-      preLoaderRoute: typeof GamesRiusBrowseRouteImport
-      parentRoute: typeof GamesRiusRouteRoute
-    }
-    '/games/bius/_browse': {
-      id: '/games/bius/_browse'
-      path: ''
-      fullPath: '/games/bius'
-      preLoaderRoute: typeof GamesBiusBrowseRouteImport
-      parentRoute: typeof GamesBiusRouteRoute
-    }
-    '/api/mux/webhook': {
-      id: '/api/mux/webhook'
-      path: '/api/mux/webhook'
-      fullPath: '/api/mux/webhook'
-      preLoaderRoute: typeof ApiMuxWebhookRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_authed/tricks/create': {
-      id: '/_authed/tricks/create'
-      path: '/tricks/create'
-      fullPath: '/tricks/create'
-      preLoaderRoute: typeof AuthedTricksCreateRouteImport
-      parentRoute: typeof AuthedRoute
-    }
-    '/_authed/tourney/create': {
-      id: '/_authed/tourney/create'
-      path: '/tourney/create'
-      fullPath: '/tourney/create'
-      preLoaderRoute: typeof AuthedTourneyCreateRouteImport
-      parentRoute: typeof AuthedRoute
-    }
-    '/_authed/posts/create': {
-      id: '/_authed/posts/create'
-      path: '/posts/create'
-      fullPath: '/posts/create'
-      preLoaderRoute: typeof AuthedPostsCreateRouteImport
       parentRoute: typeof AuthedRoute
     }
     '/_authed/notifications/settings': {
@@ -1777,172 +1637,158 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthedNotificationsSettingsRouteImport
       parentRoute: typeof AuthedRoute
     }
-    '/_authed/admin/_shell': {
-      id: '/_authed/admin/_shell'
-      path: ''
-      fullPath: '/admin'
-      preLoaderRoute: typeof AuthedAdminShellRouteImport
-      parentRoute: typeof AuthedAdminRoute
-    }
-    '/games/rius/sets/': {
-      id: '/games/rius/sets/'
-      path: '/sets'
-      fullPath: '/games/rius/sets/'
-      preLoaderRoute: typeof GamesRiusSetsIndexRouteImport
-      parentRoute: typeof GamesRiusRouteRoute
-    }
-    '/_authed/auth/me/': {
-      id: '/_authed/auth/me/'
-      path: '/auth/me'
-      fullPath: '/auth/me/'
-      preLoaderRoute: typeof AuthedAuthMeIndexRouteImport
+    '/_authed/posts/create': {
+      id: '/_authed/posts/create'
+      path: '/posts/create'
+      fullPath: '/posts/create'
+      preLoaderRoute: typeof AuthedPostsCreateRouteImport
       parentRoute: typeof AuthedRoute
     }
-    '/_authed/admin/insights/': {
-      id: '/_authed/admin/insights/'
-      path: '/insights'
-      fullPath: '/admin/insights/'
-      preLoaderRoute: typeof AuthedAdminInsightsIndexRouteImport
-      parentRoute: typeof AuthedAdminRoute
+    '/_authed/tourney/create': {
+      id: '/_authed/tourney/create'
+      path: '/tourney/create'
+      fullPath: '/tourney/create'
+      preLoaderRoute: typeof AuthedTourneyCreateRouteImport
+      parentRoute: typeof AuthedRoute
+    }
+    '/_authed/tricks/create': {
+      id: '/_authed/tricks/create'
+      path: '/tricks/create'
+      fullPath: '/tricks/create'
+      preLoaderRoute: typeof AuthedTricksCreateRouteImport
+      parentRoute: typeof AuthedRoute
+    }
+    '/api/mux/webhook': {
+      id: '/api/mux/webhook'
+      path: '/api/mux/webhook'
+      fullPath: '/api/mux/webhook'
+      preLoaderRoute: typeof ApiMuxWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/games/bius/': {
+      id: '/games/bius/'
+      path: '/'
+      fullPath: '/games/bius/'
+      preLoaderRoute: typeof GamesBiusIndexRouteImport
+      parentRoute: typeof GamesBiusRouteRoute
+    }
+    '/games/bius/_browse': {
+      id: '/games/bius/_browse'
+      path: ''
+      fullPath: '/games/bius'
+      preLoaderRoute: typeof GamesBiusBrowseRouteImport
+      parentRoute: typeof GamesBiusRouteRoute
+    }
+    '/games/rius/': {
+      id: '/games/rius/'
+      path: '/'
+      fullPath: '/games/rius/'
+      preLoaderRoute: typeof GamesRiusIndexRouteImport
+      parentRoute: typeof GamesRiusRouteRoute
+    }
+    '/games/rius/_browse': {
+      id: '/games/rius/_browse'
+      path: ''
+      fullPath: '/games/rius'
+      preLoaderRoute: typeof GamesRiusBrowseRouteImport
+      parentRoute: typeof GamesRiusRouteRoute
+    }
+    '/games/sius/': {
+      id: '/games/sius/'
+      path: '/'
+      fullPath: '/games/sius/'
+      preLoaderRoute: typeof GamesSiusIndexRouteImport
+      parentRoute: typeof GamesSiusRouteRoute
+    }
+    '/games/sius/_browse': {
+      id: '/games/sius/_browse'
+      path: ''
+      fullPath: '/games/sius'
+      preLoaderRoute: typeof GamesSiusBrowseRouteImport
+      parentRoute: typeof GamesSiusRouteRoute
+    }
+    '/posts/$postId/': {
+      id: '/posts/$postId/'
+      path: '/posts/$postId'
+      fullPath: '/posts/$postId/'
+      preLoaderRoute: typeof PostsPostIdIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tourney/$code/live': {
+      id: '/tourney/$code/live'
+      path: '/tourney/$code/live'
+      fullPath: '/tourney/$code/live'
+      preLoaderRoute: typeof TourneyCodeLiveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tricks/glossary/': {
+      id: '/tricks/glossary/'
+      path: '/tricks/glossary'
+      fullPath: '/tricks/glossary/'
+      preLoaderRoute: typeof TricksGlossaryIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tricks/glossary/_list': {
+      id: '/tricks/glossary/_list'
+      path: '/tricks/glossary'
+      fullPath: '/tricks/glossary'
+      preLoaderRoute: typeof TricksGlossaryListRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/users/$userId/': {
+      id: '/users/$userId/'
+      path: '/users/$userId'
+      fullPath: '/users/$userId/'
+      preLoaderRoute: typeof UsersUserIdIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/users/$userId/activity': {
+      id: '/users/$userId/activity'
+      path: '/users/$userId/activity'
+      fullPath: '/users/$userId/activity'
+      preLoaderRoute: typeof UsersUserIdActivityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/users/$userId/tricks': {
+      id: '/users/$userId/tricks'
+      path: '/users/$userId/tricks'
+      fullPath: '/users/$userId/tricks'
+      preLoaderRoute: typeof UsersUserIdTricksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/users/$userId/videos': {
+      id: '/users/$userId/videos'
+      path: '/users/$userId/videos'
+      fullPath: '/users/$userId/videos'
+      preLoaderRoute: typeof UsersUserIdVideosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/users/globe/': {
+      id: '/users/globe/'
+      path: '/users/globe'
+      fullPath: '/users/globe/'
+      preLoaderRoute: typeof UsersGlobeIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vault/$videoId/': {
+      id: '/vault/$videoId/'
+      path: '/vault/$videoId'
+      fullPath: '/vault/$videoId/'
+      preLoaderRoute: typeof VaultVideoIdIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vault/$videoId/edit': {
+      id: '/vault/$videoId/edit'
+      path: '/vault/$videoId/edit'
+      fullPath: '/vault/$videoId/edit'
+      preLoaderRoute: typeof VaultVideoIdEditRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/_authed/admin/_shell/': {
       id: '/_authed/admin/_shell/'
       path: '/'
       fullPath: '/admin/'
       preLoaderRoute: typeof AuthedAdminShellIndexRouteImport
-      parentRoute: typeof AuthedAdminShellRoute
-    }
-    '/games/rius/_browse/active': {
-      id: '/games/rius/_browse/active'
-      path: '/active'
-      fullPath: '/games/rius/active'
-      preLoaderRoute: typeof GamesRiusBrowseActiveRouteImport
-      parentRoute: typeof GamesRiusBrowseRoute
-    }
-    '/api/tourney/sse/$code': {
-      id: '/api/tourney/sse/$code'
-      path: '/api/tourney/sse/$code'
-      fullPath: '/api/tourney/sse/$code'
-      preLoaderRoute: typeof ApiTourneySseCodeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_authed/vault/$videoId/suggest': {
-      id: '/_authed/vault/$videoId/suggest'
-      path: '/vault/$videoId/suggest'
-      fullPath: '/vault/$videoId/suggest'
-      preLoaderRoute: typeof AuthedVaultVideoIdSuggestRouteImport
-      parentRoute: typeof AuthedRoute
-    }
-    '/_authed/tricks/$trickId/suggest': {
-      id: '/_authed/tricks/$trickId/suggest'
-      path: '/tricks/$trickId/suggest'
-      fullPath: '/tricks/$trickId/suggest'
-      preLoaderRoute: typeof AuthedTricksTrickIdSuggestRouteImport
-      parentRoute: typeof AuthedRoute
-    }
-    '/_authed/tricks/$trickId/submit-video': {
-      id: '/_authed/tricks/$trickId/submit-video'
-      path: '/tricks/$trickId/submit-video'
-      fullPath: '/tricks/$trickId/submit-video'
-      preLoaderRoute: typeof AuthedTricksTrickIdSubmitVideoRouteImport
-      parentRoute: typeof AuthedRoute
-    }
-    '/_authed/tricks/$trickId/land': {
-      id: '/_authed/tricks/$trickId/land'
-      path: '/tricks/$trickId/land'
-      fullPath: '/tricks/$trickId/land'
-      preLoaderRoute: typeof AuthedTricksTrickIdLandRouteImport
-      parentRoute: typeof AuthedRoute
-    }
-    '/_authed/tourney/$code/ranking': {
-      id: '/_authed/tourney/$code/ranking'
-      path: '/tourney/$code/ranking'
-      fullPath: '/tourney/$code/ranking'
-      preLoaderRoute: typeof AuthedTourneyCodeRankingRouteImport
-      parentRoute: typeof AuthedRoute
-    }
-    '/_authed/tourney/$code/prelims': {
-      id: '/_authed/tourney/$code/prelims'
-      path: '/tourney/$code/prelims'
-      fullPath: '/tourney/$code/prelims'
-      preLoaderRoute: typeof AuthedTourneyCodePrelimsRouteImport
-      parentRoute: typeof AuthedRoute
-    }
-    '/_authed/tourney/$code/edit': {
-      id: '/_authed/tourney/$code/edit'
-      path: '/tourney/$code/edit'
-      fullPath: '/tourney/$code/edit'
-      preLoaderRoute: typeof AuthedTourneyCodeEditRouteImport
-      parentRoute: typeof AuthedRoute
-    }
-    '/_authed/tourney/$code/bracket': {
-      id: '/_authed/tourney/$code/bracket'
-      path: '/tourney/$code/bracket'
-      fullPath: '/tourney/$code/bracket'
-      preLoaderRoute: typeof AuthedTourneyCodeBracketRouteImport
-      parentRoute: typeof AuthedRoute
-    }
-    '/_authed/posts/$postId/edit': {
-      id: '/_authed/posts/$postId/edit'
-      path: '/posts/$postId/edit'
-      fullPath: '/posts/$postId/edit'
-      preLoaderRoute: typeof AuthedPostsPostIdEditRouteImport
-      parentRoute: typeof AuthedRoute
-    }
-    '/_authed/games/sius/upload': {
-      id: '/_authed/games/sius/upload'
-      path: '/games/sius/upload'
-      fullPath: '/games/sius/upload'
-      preLoaderRoute: typeof AuthedGamesSiusUploadRouteImport
-      parentRoute: typeof AuthedRoute
-    }
-    '/_authed/games/bius/upload': {
-      id: '/_authed/games/bius/upload'
-      path: '/games/bius/upload'
-      fullPath: '/games/bius/upload'
-      preLoaderRoute: typeof AuthedGamesBiusUploadRouteImport
-      parentRoute: typeof AuthedRoute
-    }
-    '/_authed/auth/me/edit': {
-      id: '/_authed/auth/me/edit'
-      path: '/auth/me/edit'
-      fullPath: '/auth/me/edit'
-      preLoaderRoute: typeof AuthedAuthMeEditRouteImport
-      parentRoute: typeof AuthedRoute
-    }
-    '/_authed/admin/insights/members': {
-      id: '/_authed/admin/insights/members'
-      path: '/insights/members'
-      fullPath: '/admin/insights/members'
-      preLoaderRoute: typeof AuthedAdminInsightsMembersRouteImport
-      parentRoute: typeof AuthedAdminRoute
-    }
-    '/_authed/admin/insights/ask': {
-      id: '/_authed/admin/insights/ask'
-      path: '/insights/ask'
-      fullPath: '/admin/insights/ask'
-      preLoaderRoute: typeof AuthedAdminInsightsAskRouteImport
-      parentRoute: typeof AuthedAdminRoute
-    }
-    '/_authed/admin/_shell/traffic': {
-      id: '/_authed/admin/_shell/traffic'
-      path: '/traffic'
-      fullPath: '/admin/traffic'
-      preLoaderRoute: typeof AuthedAdminShellTrafficRouteImport
-      parentRoute: typeof AuthedAdminShellRoute
-    }
-    '/_authed/admin/_shell/sandbox': {
-      id: '/_authed/admin/_shell/sandbox'
-      path: '/sandbox'
-      fullPath: '/admin/sandbox'
-      preLoaderRoute: typeof AuthedAdminShellSandboxRouteImport
-      parentRoute: typeof AuthedAdminShellRoute
-    }
-    '/_authed/admin/_shell/queue': {
-      id: '/_authed/admin/_shell/queue'
-      path: '/queue'
-      fullPath: '/admin/queue'
-      preLoaderRoute: typeof AuthedAdminShellQueueRouteImport
       parentRoute: typeof AuthedAdminShellRoute
     }
     '/_authed/admin/_shell/ask': {
@@ -1952,116 +1798,179 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthedAdminShellAskRouteImport
       parentRoute: typeof AuthedAdminShellRoute
     }
-    '/tricks/glossary/_list/modifiers/': {
-      id: '/tricks/glossary/_list/modifiers/'
-      path: '/modifiers'
-      fullPath: '/tricks/glossary/modifiers/'
-      preLoaderRoute: typeof TricksGlossaryListModifiersIndexRouteImport
-      parentRoute: typeof TricksGlossaryListRoute
+    '/_authed/admin/_shell/queue': {
+      id: '/_authed/admin/_shell/queue'
+      path: '/queue'
+      fullPath: '/admin/queue'
+      preLoaderRoute: typeof AuthedAdminShellQueueRouteImport
+      parentRoute: typeof AuthedAdminShellRoute
     }
-    '/tricks/glossary/_list/elements/': {
-      id: '/tricks/glossary/_list/elements/'
-      path: '/elements'
-      fullPath: '/tricks/glossary/elements/'
-      preLoaderRoute: typeof TricksGlossaryListElementsIndexRouteImport
-      parentRoute: typeof TricksGlossaryListRoute
+    '/_authed/admin/_shell/sandbox': {
+      id: '/_authed/admin/_shell/sandbox'
+      path: '/sandbox'
+      fullPath: '/admin/sandbox'
+      preLoaderRoute: typeof AuthedAdminShellSandboxRouteImport
+      parentRoute: typeof AuthedAdminShellRoute
     }
-    '/games/sius/sets/$setId/': {
-      id: '/games/sius/sets/$setId/'
-      path: '/sets/$setId'
-      fullPath: '/games/sius/sets/$setId/'
-      preLoaderRoute: typeof GamesSiusSetsSetIdIndexRouteImport
-      parentRoute: typeof GamesSiusRouteRoute
+    '/_authed/admin/_shell/traffic': {
+      id: '/_authed/admin/_shell/traffic'
+      path: '/traffic'
+      fullPath: '/admin/traffic'
+      preLoaderRoute: typeof AuthedAdminShellTrafficRouteImport
+      parentRoute: typeof AuthedAdminShellRoute
     }
-    '/games/sius/_browse/archived/': {
-      id: '/games/sius/_browse/archived/'
-      path: '/archived'
-      fullPath: '/games/sius/archived/'
-      preLoaderRoute: typeof GamesSiusBrowseArchivedIndexRouteImport
-      parentRoute: typeof GamesSiusBrowseRoute
+    '/_authed/admin/insights/': {
+      id: '/_authed/admin/insights/'
+      path: '/insights'
+      fullPath: '/admin/insights/'
+      preLoaderRoute: typeof AuthedAdminInsightsIndexRouteImport
+      parentRoute: typeof AuthedAdminRoute
     }
-    '/games/sius/_browse/$roundId/': {
-      id: '/games/sius/_browse/$roundId/'
-      path: '/$roundId'
-      fullPath: '/games/sius/$roundId/'
-      preLoaderRoute: typeof GamesSiusBrowseRoundIdIndexRouteImport
-      parentRoute: typeof GamesSiusBrowseRoute
+    '/_authed/admin/insights/ask': {
+      id: '/_authed/admin/insights/ask'
+      path: '/insights/ask'
+      fullPath: '/admin/insights/ask'
+      preLoaderRoute: typeof AuthedAdminInsightsAskRouteImport
+      parentRoute: typeof AuthedAdminRoute
     }
-    '/games/rius/submissions/$submissionId/': {
-      id: '/games/rius/submissions/$submissionId/'
-      path: '/submissions/$submissionId'
-      fullPath: '/games/rius/submissions/$submissionId/'
-      preLoaderRoute: typeof GamesRiusSubmissionsSubmissionIdIndexRouteImport
-      parentRoute: typeof GamesRiusRouteRoute
+    '/_authed/admin/insights/members': {
+      id: '/_authed/admin/insights/members'
+      path: '/insights/members'
+      fullPath: '/admin/insights/members'
+      preLoaderRoute: typeof AuthedAdminInsightsMembersRouteImport
+      parentRoute: typeof AuthedAdminRoute
     }
-    '/games/rius/sets/$setId/': {
-      id: '/games/rius/sets/$setId/'
-      path: '/sets/$setId'
-      fullPath: '/games/rius/sets/$setId/'
-      preLoaderRoute: typeof GamesRiusSetsSetIdIndexRouteImport
-      parentRoute: typeof GamesRiusRouteRoute
-    }
-    '/games/rius/_browse/upcoming/': {
-      id: '/games/rius/_browse/upcoming/'
-      path: '/upcoming'
-      fullPath: '/games/rius/upcoming/'
-      preLoaderRoute: typeof GamesRiusBrowseUpcomingIndexRouteImport
-      parentRoute: typeof GamesRiusBrowseRoute
-    }
-    '/games/rius/_browse/archived/': {
-      id: '/games/rius/_browse/archived/'
-      path: '/archived'
-      fullPath: '/games/rius/archived/'
-      preLoaderRoute: typeof GamesRiusBrowseArchivedIndexRouteImport
-      parentRoute: typeof GamesRiusBrowseRoute
-    }
-    '/games/bius/sets/$setId/': {
-      id: '/games/bius/sets/$setId/'
-      path: '/sets/$setId'
-      fullPath: '/games/bius/sets/$setId/'
-      preLoaderRoute: typeof GamesBiusSetsSetIdIndexRouteImport
-      parentRoute: typeof GamesBiusRouteRoute
-    }
-    '/games/bius/_browse/$roundId/': {
-      id: '/games/bius/_browse/$roundId/'
-      path: '/$roundId'
-      fullPath: '/games/bius/$roundId/'
-      preLoaderRoute: typeof GamesBiusBrowseRoundIdIndexRouteImport
-      parentRoute: typeof GamesBiusBrowseRoute
-    }
-    '/games/sius/_browse/archived/$roundId': {
-      id: '/games/sius/_browse/archived/$roundId'
-      path: '/archived/$roundId'
-      fullPath: '/games/sius/archived/$roundId'
-      preLoaderRoute: typeof GamesSiusBrowseArchivedRoundIdRouteImport
-      parentRoute: typeof GamesSiusBrowseRoute
-    }
-    '/games/rius/_browse/archived/$riuId': {
-      id: '/games/rius/_browse/archived/$riuId'
-      path: '/archived/$riuId'
-      fullPath: '/games/rius/archived/$riuId'
-      preLoaderRoute: typeof GamesRiusBrowseArchivedRiuIdRouteImport
-      parentRoute: typeof GamesRiusBrowseRoute
-    }
-    '/_authed/tricks/glossary/modifiers/create': {
-      id: '/_authed/tricks/glossary/modifiers/create'
-      path: '/tricks/glossary/modifiers/create'
-      fullPath: '/tricks/glossary/modifiers/create'
-      preLoaderRoute: typeof AuthedTricksGlossaryModifiersCreateRouteImport
+    '/_authed/auth/me/': {
+      id: '/_authed/auth/me/'
+      path: '/auth/me'
+      fullPath: '/auth/me/'
+      preLoaderRoute: typeof AuthedAuthMeIndexRouteImport
       parentRoute: typeof AuthedRoute
     }
-    '/_authed/tricks/glossary/elements/create': {
-      id: '/_authed/tricks/glossary/elements/create'
-      path: '/tricks/glossary/elements/create'
-      fullPath: '/tricks/glossary/elements/create'
-      preLoaderRoute: typeof AuthedTricksGlossaryElementsCreateRouteImport
+    '/_authed/auth/me/edit': {
+      id: '/_authed/auth/me/edit'
+      path: '/auth/me/edit'
+      fullPath: '/auth/me/edit'
+      preLoaderRoute: typeof AuthedAuthMeEditRouteImport
       parentRoute: typeof AuthedRoute
     }
-    '/_authed/games/sius/$siuId/upload': {
-      id: '/_authed/games/sius/$siuId/upload'
-      path: '/games/sius/$siuId/upload'
-      fullPath: '/games/sius/$siuId/upload'
-      preLoaderRoute: typeof AuthedGamesSiusSiuIdUploadRouteImport
+    '/_authed/games/bius/upload': {
+      id: '/_authed/games/bius/upload'
+      path: '/games/bius/upload'
+      fullPath: '/games/bius/upload'
+      preLoaderRoute: typeof AuthedGamesBiusUploadRouteImport
+      parentRoute: typeof AuthedRoute
+    }
+    '/_authed/games/sius/upload': {
+      id: '/_authed/games/sius/upload'
+      path: '/games/sius/upload'
+      fullPath: '/games/sius/upload'
+      preLoaderRoute: typeof AuthedGamesSiusUploadRouteImport
+      parentRoute: typeof AuthedRoute
+    }
+    '/_authed/posts/$postId/edit': {
+      id: '/_authed/posts/$postId/edit'
+      path: '/posts/$postId/edit'
+      fullPath: '/posts/$postId/edit'
+      preLoaderRoute: typeof AuthedPostsPostIdEditRouteImport
+      parentRoute: typeof AuthedRoute
+    }
+    '/_authed/tourney/$code/bracket': {
+      id: '/_authed/tourney/$code/bracket'
+      path: '/tourney/$code/bracket'
+      fullPath: '/tourney/$code/bracket'
+      preLoaderRoute: typeof AuthedTourneyCodeBracketRouteImport
+      parentRoute: typeof AuthedRoute
+    }
+    '/_authed/tourney/$code/edit': {
+      id: '/_authed/tourney/$code/edit'
+      path: '/tourney/$code/edit'
+      fullPath: '/tourney/$code/edit'
+      preLoaderRoute: typeof AuthedTourneyCodeEditRouteImport
+      parentRoute: typeof AuthedRoute
+    }
+    '/_authed/tourney/$code/prelims': {
+      id: '/_authed/tourney/$code/prelims'
+      path: '/tourney/$code/prelims'
+      fullPath: '/tourney/$code/prelims'
+      preLoaderRoute: typeof AuthedTourneyCodePrelimsRouteImport
+      parentRoute: typeof AuthedRoute
+    }
+    '/_authed/tourney/$code/ranking': {
+      id: '/_authed/tourney/$code/ranking'
+      path: '/tourney/$code/ranking'
+      fullPath: '/tourney/$code/ranking'
+      preLoaderRoute: typeof AuthedTourneyCodeRankingRouteImport
+      parentRoute: typeof AuthedRoute
+    }
+    '/_authed/tricks/$trickId/land': {
+      id: '/_authed/tricks/$trickId/land'
+      path: '/tricks/$trickId/land'
+      fullPath: '/tricks/$trickId/land'
+      preLoaderRoute: typeof AuthedTricksTrickIdLandRouteImport
+      parentRoute: typeof AuthedRoute
+    }
+    '/_authed/tricks/$trickId/submit-video': {
+      id: '/_authed/tricks/$trickId/submit-video'
+      path: '/tricks/$trickId/submit-video'
+      fullPath: '/tricks/$trickId/submit-video'
+      preLoaderRoute: typeof AuthedTricksTrickIdSubmitVideoRouteImport
+      parentRoute: typeof AuthedRoute
+    }
+    '/_authed/tricks/$trickId/suggest': {
+      id: '/_authed/tricks/$trickId/suggest'
+      path: '/tricks/$trickId/suggest'
+      fullPath: '/tricks/$trickId/suggest'
+      preLoaderRoute: typeof AuthedTricksTrickIdSuggestRouteImport
+      parentRoute: typeof AuthedRoute
+    }
+    '/_authed/vault/$videoId/suggest': {
+      id: '/_authed/vault/$videoId/suggest'
+      path: '/vault/$videoId/suggest'
+      fullPath: '/vault/$videoId/suggest'
+      preLoaderRoute: typeof AuthedVaultVideoIdSuggestRouteImport
+      parentRoute: typeof AuthedRoute
+    }
+    '/api/tourney/sse/$code': {
+      id: '/api/tourney/sse/$code'
+      path: '/api/tourney/sse/$code'
+      fullPath: '/api/tourney/sse/$code'
+      preLoaderRoute: typeof ApiTourneySseCodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/games/rius/_browse/active': {
+      id: '/games/rius/_browse/active'
+      path: '/active'
+      fullPath: '/games/rius/active'
+      preLoaderRoute: typeof GamesRiusBrowseActiveRouteImport
+      parentRoute: typeof GamesRiusBrowseRoute
+    }
+    '/games/rius/sets/': {
+      id: '/games/rius/sets/'
+      path: '/sets'
+      fullPath: '/games/rius/sets/'
+      preLoaderRoute: typeof GamesRiusSetsIndexRouteImport
+      parentRoute: typeof GamesRiusRouteRoute
+    }
+    '/_authed/admin/tricks/$trickId/edit': {
+      id: '/_authed/admin/tricks/$trickId/edit'
+      path: '/tricks/$trickId/edit'
+      fullPath: '/admin/tricks/$trickId/edit'
+      preLoaderRoute: typeof AuthedAdminTricksTrickIdEditRouteImport
+      parentRoute: typeof AuthedAdminRoute
+    }
+    '/_authed/admin/tricks/$trickId/videos': {
+      id: '/_authed/admin/tricks/$trickId/videos'
+      path: '/tricks/$trickId/videos'
+      fullPath: '/admin/tricks/$trickId/videos'
+      preLoaderRoute: typeof AuthedAdminTricksTrickIdVideosRouteImport
+      parentRoute: typeof AuthedAdminRoute
+    }
+    '/_authed/games/bius/$biuId/upload': {
+      id: '/_authed/games/bius/$biuId/upload'
+      path: '/games/bius/$biuId/upload'
+      fullPath: '/games/bius/$biuId/upload'
+      preLoaderRoute: typeof AuthedGamesBiusBiuIdUploadRouteImport
       parentRoute: typeof AuthedRoute
     }
     '/_authed/games/rius/upcoming/join': {
@@ -2071,46 +1980,123 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthedGamesRiusUpcomingJoinRouteImport
       parentRoute: typeof AuthedRoute
     }
-    '/_authed/games/bius/$biuId/upload': {
-      id: '/_authed/games/bius/$biuId/upload'
-      path: '/games/bius/$biuId/upload'
-      fullPath: '/games/bius/$biuId/upload'
-      preLoaderRoute: typeof AuthedGamesBiusBiuIdUploadRouteImport
+    '/_authed/games/sius/$siuId/upload': {
+      id: '/_authed/games/sius/$siuId/upload'
+      path: '/games/sius/$siuId/upload'
+      fullPath: '/games/sius/$siuId/upload'
+      preLoaderRoute: typeof AuthedGamesSiusSiuIdUploadRouteImport
       parentRoute: typeof AuthedRoute
     }
-    '/_authed/admin/tricks/$trickId/videos': {
-      id: '/_authed/admin/tricks/$trickId/videos'
-      path: '/tricks/$trickId/videos'
-      fullPath: '/admin/tricks/$trickId/videos'
-      preLoaderRoute: typeof AuthedAdminTricksTrickIdVideosRouteImport
-      parentRoute: typeof AuthedAdminRoute
-    }
-    '/_authed/admin/tricks/$trickId/edit': {
-      id: '/_authed/admin/tricks/$trickId/edit'
-      path: '/tricks/$trickId/edit'
-      fullPath: '/admin/tricks/$trickId/edit'
-      preLoaderRoute: typeof AuthedAdminTricksTrickIdEditRouteImport
-      parentRoute: typeof AuthedAdminRoute
-    }
-    '/_authed/tricks/glossary/modifiers/$modifierId/suggest': {
-      id: '/_authed/tricks/glossary/modifiers/$modifierId/suggest'
-      path: '/tricks/glossary/modifiers/$modifierId/suggest'
-      fullPath: '/tricks/glossary/modifiers/$modifierId/suggest'
-      preLoaderRoute: typeof AuthedTricksGlossaryModifiersModifierIdSuggestRouteImport
+    '/_authed/tricks/glossary/elements/create': {
+      id: '/_authed/tricks/glossary/elements/create'
+      path: '/tricks/glossary/elements/create'
+      fullPath: '/tricks/glossary/elements/create'
+      preLoaderRoute: typeof AuthedTricksGlossaryElementsCreateRouteImport
       parentRoute: typeof AuthedRoute
     }
-    '/_authed/tricks/glossary/elements/$elementId/suggest': {
-      id: '/_authed/tricks/glossary/elements/$elementId/suggest'
-      path: '/tricks/glossary/elements/$elementId/suggest'
-      fullPath: '/tricks/glossary/elements/$elementId/suggest'
-      preLoaderRoute: typeof AuthedTricksGlossaryElementsElementIdSuggestRouteImport
+    '/_authed/tricks/glossary/modifiers/create': {
+      id: '/_authed/tricks/glossary/modifiers/create'
+      path: '/tricks/glossary/modifiers/create'
+      fullPath: '/tricks/glossary/modifiers/create'
+      preLoaderRoute: typeof AuthedTricksGlossaryModifiersCreateRouteImport
       parentRoute: typeof AuthedRoute
     }
-    '/_authed/games/sius/sets/$setId/edit': {
-      id: '/_authed/games/sius/sets/$setId/edit'
-      path: '/games/sius/sets/$setId/edit'
-      fullPath: '/games/sius/sets/$setId/edit'
-      preLoaderRoute: typeof AuthedGamesSiusSetsSetIdEditRouteImport
+    '/games/bius/_browse/$roundId/': {
+      id: '/games/bius/_browse/$roundId/'
+      path: '/$roundId'
+      fullPath: '/games/bius/$roundId/'
+      preLoaderRoute: typeof GamesBiusBrowseRoundIdIndexRouteImport
+      parentRoute: typeof GamesBiusBrowseRoute
+    }
+    '/games/bius/sets/$setId/': {
+      id: '/games/bius/sets/$setId/'
+      path: '/sets/$setId'
+      fullPath: '/games/bius/sets/$setId/'
+      preLoaderRoute: typeof GamesBiusSetsSetIdIndexRouteImport
+      parentRoute: typeof GamesBiusRouteRoute
+    }
+    '/games/rius/_browse/archived/': {
+      id: '/games/rius/_browse/archived/'
+      path: '/archived'
+      fullPath: '/games/rius/archived/'
+      preLoaderRoute: typeof GamesRiusBrowseArchivedIndexRouteImport
+      parentRoute: typeof GamesRiusBrowseRoute
+    }
+    '/games/rius/_browse/archived/$riuId': {
+      id: '/games/rius/_browse/archived/$riuId'
+      path: '/archived/$riuId'
+      fullPath: '/games/rius/archived/$riuId'
+      preLoaderRoute: typeof GamesRiusBrowseArchivedRiuIdRouteImport
+      parentRoute: typeof GamesRiusBrowseRoute
+    }
+    '/games/rius/_browse/upcoming/': {
+      id: '/games/rius/_browse/upcoming/'
+      path: '/upcoming'
+      fullPath: '/games/rius/upcoming/'
+      preLoaderRoute: typeof GamesRiusBrowseUpcomingIndexRouteImport
+      parentRoute: typeof GamesRiusBrowseRoute
+    }
+    '/games/rius/sets/$setId/': {
+      id: '/games/rius/sets/$setId/'
+      path: '/sets/$setId'
+      fullPath: '/games/rius/sets/$setId/'
+      preLoaderRoute: typeof GamesRiusSetsSetIdIndexRouteImport
+      parentRoute: typeof GamesRiusRouteRoute
+    }
+    '/games/rius/submissions/$submissionId/': {
+      id: '/games/rius/submissions/$submissionId/'
+      path: '/submissions/$submissionId'
+      fullPath: '/games/rius/submissions/$submissionId/'
+      preLoaderRoute: typeof GamesRiusSubmissionsSubmissionIdIndexRouteImport
+      parentRoute: typeof GamesRiusRouteRoute
+    }
+    '/games/sius/_browse/$roundId/': {
+      id: '/games/sius/_browse/$roundId/'
+      path: '/$roundId'
+      fullPath: '/games/sius/$roundId/'
+      preLoaderRoute: typeof GamesSiusBrowseRoundIdIndexRouteImport
+      parentRoute: typeof GamesSiusBrowseRoute
+    }
+    '/games/sius/_browse/archived/': {
+      id: '/games/sius/_browse/archived/'
+      path: '/archived'
+      fullPath: '/games/sius/archived/'
+      preLoaderRoute: typeof GamesSiusBrowseArchivedIndexRouteImport
+      parentRoute: typeof GamesSiusBrowseRoute
+    }
+    '/games/sius/_browse/archived/$roundId': {
+      id: '/games/sius/_browse/archived/$roundId'
+      path: '/archived/$roundId'
+      fullPath: '/games/sius/archived/$roundId'
+      preLoaderRoute: typeof GamesSiusBrowseArchivedRoundIdRouteImport
+      parentRoute: typeof GamesSiusBrowseRoute
+    }
+    '/games/sius/sets/$setId/': {
+      id: '/games/sius/sets/$setId/'
+      path: '/sets/$setId'
+      fullPath: '/games/sius/sets/$setId/'
+      preLoaderRoute: typeof GamesSiusSetsSetIdIndexRouteImport
+      parentRoute: typeof GamesSiusRouteRoute
+    }
+    '/tricks/glossary/_list/elements/': {
+      id: '/tricks/glossary/_list/elements/'
+      path: '/elements'
+      fullPath: '/tricks/glossary/elements/'
+      preLoaderRoute: typeof TricksGlossaryListElementsIndexRouteImport
+      parentRoute: typeof TricksGlossaryListRoute
+    }
+    '/tricks/glossary/_list/modifiers/': {
+      id: '/tricks/glossary/_list/modifiers/'
+      path: '/modifiers'
+      fullPath: '/tricks/glossary/modifiers/'
+      preLoaderRoute: typeof TricksGlossaryListModifiersIndexRouteImport
+      parentRoute: typeof TricksGlossaryListRoute
+    }
+    '/_authed/games/bius/sets/$setId/edit': {
+      id: '/_authed/games/bius/sets/$setId/edit'
+      path: '/games/bius/sets/$setId/edit'
+      fullPath: '/games/bius/sets/$setId/edit'
+      preLoaderRoute: typeof AuthedGamesBiusSetsSetIdEditRouteImport
       parentRoute: typeof AuthedRoute
     }
     '/_authed/games/rius/sets/$setId/edit': {
@@ -2120,11 +2106,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthedGamesRiusSetsSetIdEditRouteImport
       parentRoute: typeof AuthedRoute
     }
-    '/_authed/games/bius/sets/$setId/edit': {
-      id: '/_authed/games/bius/sets/$setId/edit'
-      path: '/games/bius/sets/$setId/edit'
-      fullPath: '/games/bius/sets/$setId/edit'
-      preLoaderRoute: typeof AuthedGamesBiusSetsSetIdEditRouteImport
+    '/_authed/games/sius/sets/$setId/edit': {
+      id: '/_authed/games/sius/sets/$setId/edit'
+      path: '/games/sius/sets/$setId/edit'
+      fullPath: '/games/sius/sets/$setId/edit'
+      preLoaderRoute: typeof AuthedGamesSiusSetsSetIdEditRouteImport
+      parentRoute: typeof AuthedRoute
+    }
+    '/_authed/tricks/glossary/elements/$elementId/suggest': {
+      id: '/_authed/tricks/glossary/elements/$elementId/suggest'
+      path: '/tricks/glossary/elements/$elementId/suggest'
+      fullPath: '/tricks/glossary/elements/$elementId/suggest'
+      preLoaderRoute: typeof AuthedTricksGlossaryElementsElementIdSuggestRouteImport
+      parentRoute: typeof AuthedRoute
+    }
+    '/_authed/tricks/glossary/modifiers/$modifierId/suggest': {
+      id: '/_authed/tricks/glossary/modifiers/$modifierId/suggest'
+      path: '/tricks/glossary/modifiers/$modifierId/suggest'
+      fullPath: '/tricks/glossary/modifiers/$modifierId/suggest'
+      preLoaderRoute: typeof AuthedTricksGlossaryModifiersModifierIdSuggestRouteImport
       parentRoute: typeof AuthedRoute
     }
   }
