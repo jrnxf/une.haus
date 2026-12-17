@@ -2,45 +2,55 @@ import type { UserVideoItem } from "~/lib/users/fns"
 
 /** Label and destination for the entity a user video belongs to */
 export function getVideoSource(item: UserVideoItem): {
+  /** What kind of entity the video belongs to, like "riu set" */
+  kind: string
+  /** The entity's name, like "180 flip" */
+  title: string
   label: string
   url: string
 } {
   switch (item.type) {
     case "post": {
-      return {
-        label: `post: ${item.title ?? "untitled"}`,
-        url: `/posts/${item.id}`,
-      }
+      return source("post", item.title ?? "untitled", `/posts/${item.id}`)
     }
     case "riuSet": {
-      return {
-        label: `riu set: ${item.title ?? "untitled"}`,
-        url: `/games/rius/sets/${item.id}`,
-      }
+      return source(
+        "riu set",
+        item.title ?? "untitled",
+        `/games/rius/sets/${item.id}`,
+      )
     }
     case "riuSubmission": {
-      return {
-        label: `riu submission: ${item.title ?? "a set"}`,
-        url: `/games/rius/submissions/${item.id}`,
-      }
+      return source(
+        "riu submission",
+        item.title ?? "a set",
+        `/games/rius/submissions/${item.id}`,
+      )
     }
     case "biuSet": {
-      return {
-        label: `biu set: ${item.title ?? "untitled"}`,
-        url: `/games/bius/sets/${item.id}`,
-      }
+      return source(
+        "biu set",
+        item.title ?? "untitled",
+        `/games/bius/sets/${item.id}`,
+      )
     }
     case "siuSet": {
-      return {
-        label: `siu set: ${item.title ?? "untitled"}`,
-        url: `/games/sius/sets/${item.id}`,
-      }
+      return source(
+        "siu set",
+        item.title ?? "untitled",
+        `/games/sius/sets/${item.id}`,
+      )
     }
     case "trickVideo": {
-      return {
-        label: `trick: ${item.title ?? "a trick"}`,
-        url: item.trickId ? `/tricks/${item.trickId}` : "/tricks",
-      }
+      return source(
+        "trick",
+        item.title ?? "a trick",
+        item.trickId ? `/tricks/${item.trickId}` : "/tricks",
+      )
     }
   }
+}
+
+function source(kind: string, title: string, url: string) {
+  return { kind, title, label: `${kind}: ${title}`, url }
 }

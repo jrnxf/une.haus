@@ -20,9 +20,16 @@ function getDescriptionPreview(content?: string | null): string | undefined {
   return trimmed.slice(0, 100)
 }
 
+/** Splits a label into a muted verb and a bright subject, and keeps the joined label */
+function describe(verb: string, subject: string) {
+  return { verb, subject, label: subject ? `${verb} ${subject}` : verb }
+}
+
 export function getActivityDisplay(item: ActivityItem): {
   icon: React.ReactNode
   label: string
+  verb: string
+  subject: string
   description?: string
   url: string
 } {
@@ -30,7 +37,7 @@ export function getActivityDisplay(item: ActivityItem): {
     case "post": {
       return {
         icon: <StickyNoteIcon className="size-2.5" />,
-        label: `posted ${item.title ?? "untitled"}`,
+        ...describe("posted", item.title ?? "untitled"),
         description: getDescriptionPreview(item.content),
         url: `/posts/${item.id}`,
       }
@@ -38,7 +45,7 @@ export function getActivityDisplay(item: ActivityItem): {
     case "comment": {
       return {
         icon: <MessageCircleIcon className="size-2.5" />,
-        label: `commented on ${item.parentTitle ?? "a post"}`,
+        ...describe("commented on", item.parentTitle ?? "a post"),
         description: getDescriptionPreview(item.content),
         url: getParentUrl(item),
       }
@@ -46,7 +53,7 @@ export function getActivityDisplay(item: ActivityItem): {
     case "riuSet": {
       return {
         icon: <MergeIcon className="size-2.5" />,
-        label: `uploaded riu set ${item.name}`,
+        ...describe("uploaded riu set", item.name ?? "untitled"),
         description: getDescriptionPreview(item.content),
         url: `/games/rius/sets/${item.id}`,
       }
@@ -54,7 +61,7 @@ export function getActivityDisplay(item: ActivityItem): {
     case "riuSubmission": {
       return {
         icon: <MergeIcon className="size-2.5" />,
-        label: `submitted to riu set ${item.parentTitle ?? "a set"}`,
+        ...describe("submitted to riu set", item.parentTitle ?? "a set"),
         description: getDescriptionPreview(item.content),
         url: `/games/rius/submissions/${item.id}`,
       }
@@ -62,49 +69,49 @@ export function getActivityDisplay(item: ActivityItem): {
     case "biuSet": {
       return {
         icon: <ArrowLeftRightIcon className="size-2.5" />,
-        label: `added to biu round ${item.name}`,
+        ...describe("added to biu round", item.name ?? ""),
         url: `/games/bius/${item.biuId}`,
       }
     }
     case "trickSubmission": {
       return {
         icon: <FileTextIcon className="size-2.5" />,
-        label: `submitted trick ${item.name ?? "untitled"}`,
+        ...describe("submitted trick", item.name ?? "untitled"),
         url: "/tricks",
       }
     }
     case "trickSuggestion": {
       return {
         icon: <EditIcon className="size-2.5" />,
-        label: `suggested edit to ${item.trickName ?? "a trick"}`,
+        ...describe("suggested edit to", item.trickName ?? "a trick"),
         url: item.trickId ? `/tricks/${item.trickId}` : "/tricks",
       }
     }
     case "trickVideo": {
       return {
         icon: <VideoIcon className="size-2.5" />,
-        label: `submitted video for ${item.trickName ?? "a trick"}`,
+        ...describe("submitted video for", item.trickName ?? "a trick"),
         url: item.trickId ? `/tricks/${item.trickId}` : "/tricks",
       }
     }
     case "utvVideoSuggestion": {
       return {
         icon: <EditIcon className="size-2.5" />,
-        label: `suggested edit to ${item.videoTitle ?? "a video"}`,
+        ...describe("suggested edit to", item.videoTitle ?? "a video"),
         url: item.videoId ? `/vault/${item.videoId}` : "/vault",
       }
     }
     case "siuSet": {
       return {
         icon: <StackItUpIcon className="size-2.5" />,
-        label: `added to siu round ${item.name ?? ""}`,
+        ...describe("added to siu round", item.name ?? ""),
         url: `/games/sius/${item.siuId}`,
       }
     }
     default: {
       return {
         icon: <StickyNoteIcon className="size-2.5" />,
-        label: "activity",
+        ...describe("activity", ""),
         url: "/",
       }
     }
