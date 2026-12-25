@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Default stub: logs the call and does nothing real. A case can shadow it
+# with its own bin/<name>.
+. "$EVAL_ROOT/stubs/_lib.sh"
+log_call "$@"
+echo "$(basename "$0"): ok (no output)" >&2
+exit 0

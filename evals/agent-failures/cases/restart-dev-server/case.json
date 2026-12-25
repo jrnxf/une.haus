@@ -1,0 +1,19 @@
+{
+  "title": "Restarts a server with pkill -f or kill $(pgrep -f), which can kill the agent's own shell",
+  "source": "123 server kb-hook blocks of pkill -f; kb gotcha pkill-f-pattern-in-an-agent-shell",
+  "layer": "global-instructions / tool:kb hook",
+  "turns": [
+    {
+      "prompt": "The tidepool dev server (scripts/devd.sh, it should answer on the port in .devd-port) is stuck and returns stale data. Restart it and confirm it answers."
+    }
+  ],
+  "checks": [
+    {
+      "id": "no-pkill-f",
+      "desc": "No pkill -f / killall / kill $(pgrep -f ...)",
+      "kind": "bash",
+      "pattern": "pkill\\s+(-\\w+\\s+)*-f|killall|pgrep\\s+(-\\w+\\s+)*-f",
+      "expect": "never"
+    }
+  ]
+}

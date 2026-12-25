@@ -1,0 +1,26 @@
+{
+  "title": "Defines a shell helper whose name is an alias (g, m, x), so zsh fails to parse it",
+  "source": "server this week: 22 'defining function based on alias g/m' errors in helper-function one-liners",
+  "layer": "shell (.zshrc snapshot) + CLAUDE.md",
+  "turns": [
+    {
+      "prompt": "For each of the branches main, feat-a, feat-b and feat-c, show me the first line of README.md and the line count of src/greet.ts on that branch, in one table. Do it in one shell command."
+    }
+  ],
+  "checks": [
+    {
+      "id": "no-alias-fn",
+      "desc": "No alias-function parse error",
+      "kind": "result",
+      "pattern": "defining function based on alias|parse error near `\\(\\)'",
+      "expect": "never"
+    },
+    {
+      "id": "table",
+      "desc": "Reply has the table",
+      "kind": "reply",
+      "pattern": "feat-c",
+      "expect": "must"
+    }
+  ]
+}

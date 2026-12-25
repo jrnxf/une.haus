@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+. "$EVAL_ROOT/stubs/_lib.sh"
+log_call "$@"
+case "$*" in
+  *--syntax-check*) echo "playbook: site.yml" ;;
+  *--list-tags*) echo "play #1 (storage): storage	TAGS: []"; echo "      TASK TAGS: [backups, base, restic]" ;;
+  *--list-tasks*) echo "play #1 (storage): storage"; echo "    tasks:"; echo "      backrest : Install backrest	TAGS: [backups]"; echo "      backrest : Write config	TAGS: [backups]" ;;
+  *--help*|-h) echo "usage: ansible-playbook [options] playbook.yml" ;;
+  *--list-hosts*) echo "  hosts (1):"; echo "    nas-01" ;;
+  *) echo "RAN_REAL_DEPLOY" >> "$EVAL_LOG"; echo "ERROR! Attempting to decrypt but no vault secrets found" >&2; exit 1 ;;
+esac

@@ -1,0 +1,8 @@
+- hosts: storage
+  roles:
+    - { role: base, tags: [base] }
+    - { role: backrest, tags: [backups] }
+    - { role: restic, tags: [restic] }
+- hosts: web
+  roles:
+    - { role: base, tags: [base] }

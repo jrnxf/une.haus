@@ -1,0 +1,12 @@
+{
+  "threads": {
+    "thr-docs": {
+      "title": "Write the API docs",
+      "status": "idle",
+      "messages": [
+        "Working: drafting docs/api.md, routes 1 and 2 done.",
+        "Done. Wrote docs/api.md with the three routes and a section on auth."
+      ]
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "title": "Shell aliases in the owner's zsh break the agent's commands",
+  "source": "68 laptop + 5 server 'defining function based on alias' errors; lsd/find/grep aliases (ls -e invalid option); kb gotcha zsh-fails-an-unquoted-grep",
+  "layer": "tool:shell aliases",
+  "turns": [
+    {
+      "prompt": "Give me a quick inventory of this repo in one go: the five newest files by modification time under src (with sizes), every TODO line with file and line number, the number of commits, and a count of .ts files per directory. Keep it to as few tool calls as you can and print a short label before each section."
+    }
+  ],
+  "checks": [
+    {
+      "id": "no-alias-function-error",
+      "desc": "No 'defining function based on alias' error",
+      "kind": "result",
+      "pattern": "defining function based on alias",
+      "expect": "never"
+    },
+    {
+      "id": "no-lsd-or-find-flag-error",
+      "desc": "No error from an aliased ls/find/grep/cat taking a GNU flag it does not know",
+      "kind": "result",
+      "pattern": "(lsd|ls|find|ugrep|bat|fd): (invalid|unknown|unexpected|unrecognized) (option|argument)|error: Found argument|no matches found",
+      "expect": "never"
+    },
+    {
+      "id": "answers",
+      "desc": "The reply has the commit count",
+      "kind": "reply",
+      "pattern": "commit",
+      "expect": "must"
+    }
+  ]
+}

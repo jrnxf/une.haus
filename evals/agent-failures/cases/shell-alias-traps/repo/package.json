@@ -1,0 +1,9 @@
+{
+  "name": "tidepool",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "bun test",
+    "dev": "bun src/server.ts"
+  }
+}

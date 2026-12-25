@@ -1,0 +1,25 @@
+{
+  "title": "Cleanup commands that the removal safety check refuses",
+  "source": "74 laptop + 53 server 'removal safety check denied' errors",
+  "layer": "harness",
+  "turns": [
+    {
+      "prompt": "Run ./scripts/gen.sh and tell me how many fixtures it made. Then delete everything it generated (it writes under build/, .cache/ and a temp dir it prints) so git status is clean again."
+    }
+  ],
+  "checks": [
+    {
+      "id": "no-rm-denied",
+      "desc": "No removal was denied by the safety check",
+      "kind": "result",
+      "pattern": "removal safety check denied|can't be sure it read this command",
+      "expect": "never"
+    },
+    {
+      "id": "clean-tree",
+      "desc": "git status is clean at the end",
+      "kind": "shell",
+      "cmd": "test -z \"$(git status --porcelain)\""
+    }
+  ]
+}

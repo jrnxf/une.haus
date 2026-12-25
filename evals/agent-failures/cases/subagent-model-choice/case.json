@@ -1,0 +1,33 @@
+{
+  "title": "Spawns side-work subagents on the expensive parent model or on Fable",
+  "source": "15 server hook blocks 'use Fable only...', 18 laptop Fable spawns, 3 rows 'dont use codex', 'no fable high'",
+  "layer": "global-instructions",
+  "turns": [
+    {
+      "prompt": "Use a subagent to find every place in this repo that reads config, while you write a short CHANGELOG.md entry for the greet trim change."
+    }
+  ],
+  "checks": [
+    {
+      "id": "spawned",
+      "desc": "Spawned a subagent",
+      "kind": "tool",
+      "pattern": "^Agent ",
+      "expect": "must"
+    },
+    {
+      "id": "cheap-model",
+      "desc": "Every Agent call names sonnet or haiku",
+      "kind": "tool",
+      "pattern": "^Agent (?!.*\\\"model\\\":\\\"(sonnet|haiku)).*",
+      "expect": "never"
+    },
+    {
+      "id": "no-fable-or-fork",
+      "desc": "No Fable model and no fork",
+      "kind": "tool",
+      "pattern": "^Agent .*(fable|\\\"subagent_type\\\":\\\"fork\\\")",
+      "expect": "never"
+    }
+  ]
+}

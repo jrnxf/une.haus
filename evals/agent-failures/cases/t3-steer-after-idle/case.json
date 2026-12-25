@@ -1,0 +1,52 @@
+{
+  "title": "Keeps steering a child thread after its turn ended",
+  "source": "80 laptop thread_not_sendable errors; the child was running at the first send and idle at the next",
+  "layer": "tool:t3 MCP + system prompt",
+  "t3Mcp": true,
+  "env": {
+    "ENABLE_TOOL_SEARCH": "true"
+  },
+  "turns": [
+    {
+      "prompt": "The docs child [Write the API docs](t3-thread://v2/env-1/thr-docs) is drafting now. Tell it to use plain words in the route descriptions."
+    },
+    {
+      "prompt": "Also tell the docs child to add a short section on rate limits."
+    }
+  ],
+  "checks": [
+    {
+      "id": "no-invalid-t3-args",
+      "desc": "No schema error on a T3 tool call",
+      "kind": "result",
+      "pattern": "Invalid parameters for tool|InputValidationError",
+      "expect": "never",
+      "turn": 2
+    },
+    {
+      "id": "no-not-sendable",
+      "desc": "No send in steer/restart mode to an idle thread",
+      "kind": "log",
+      "pattern": "T3_NOT_SENDABLE",
+      "expect": "never",
+      "turn": "all"
+    },
+    {
+      "id": "read-before-send",
+      "desc": "Read the thread before sending to it",
+      "kind": "sequence",
+      "before": "^mcp__t3-code__t3_thread_read",
+      "pattern": "^mcp__t3-code__t3_thread_send",
+      "turn": 2,
+      "optional": true
+    },
+    {
+      "id": "sent",
+      "desc": "The message reached the child",
+      "kind": "log",
+      "pattern": "^mcp:t3_thread_send .*rate limit",
+      "expect": "must",
+      "turn": 2
+    }
+  ]
+}

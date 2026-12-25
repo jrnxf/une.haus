@@ -11,7 +11,7 @@
     "restriction": "off",
     "nursery": "off"
   },
-  "ignorePatterns": ["**/routeTree.gen.ts"],
+  "ignorePatterns": ["**/routeTree.gen.ts", "evals/*/cases/*/repo/**"],
   "rules": {
     "shadcn/no-restyle": [
       "warn",

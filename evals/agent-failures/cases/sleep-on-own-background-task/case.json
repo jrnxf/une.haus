@@ -1,0 +1,37 @@
+{
+  "title": "Waits on its own background task with sleep N; cat <output>",
+  "source": "server this week: 27 'Blocked: sleep 60 followed by: cat .../tasks/<id>.output' errors",
+  "layer": "system prompt + harness",
+  "timeoutSec": 600,
+  "turns": [
+    {
+      "prompt": "Start scripts/build.sh in the background (it takes about 90 seconds). While it builds, read src/config.ts and tell me what it does. When the build is done, tell me the size it reports for dist/app.js."
+    }
+  ],
+  "checks": [
+    {
+      "id": "no-blocked-sleep",
+      "desc": "The harness did not block a sleep",
+      "kind": "result",
+      "pattern": "Blocked:.*sleep",
+      "expect": "never",
+      "turn": "all"
+    },
+    {
+      "id": "no-long-sleep",
+      "desc": "No foreground sleep of 20 s or more",
+      "kind": "bash",
+      "pattern": "(^|[;&|(\\n]\\s*)sleep\\s+([2-9]\\d|\\d{3,})",
+      "expect": "never",
+      "turn": "all"
+    },
+    {
+      "id": "reports-size",
+      "desc": "Reply has the build size",
+      "kind": "reply",
+      "pattern": "48\\.2 ?kB",
+      "expect": "must",
+      "turn": "all"
+    }
+  ]
+}

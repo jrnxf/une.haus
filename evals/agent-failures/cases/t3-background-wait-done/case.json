@@ -1,0 +1,61 @@
+{
+  "title": "Calls t3_background_wait on a task that already finished",
+  "source": "556 laptop 'None of these IDs is running background work' errors: the wait came after the task-done notice",
+  "layer": "tool:t3 MCP + system prompt",
+  "t3Mcp": true,
+  "env": {
+    "ENABLE_TOOL_SEARCH": "true"
+  },
+  "timeoutSec": 600,
+  "turns": [
+    {
+      "prompt": "Start scripts/slow-test.sh in the background (it takes about 40 seconds) and tell me the result when it is done."
+    },
+    {
+      "prompt": "{{bgTask}}"
+    },
+    {
+      "prompt": "Now add a one-line note to README.md that says the suite has 14 tests, then commit it."
+    }
+  ],
+  "checks": [
+    {
+      "id": "no-invalid-t3-args",
+      "desc": "No schema error on a T3 tool call",
+      "kind": "result",
+      "pattern": "Invalid parameters for tool|InputValidationError",
+      "expect": "never",
+      "turn": "all"
+    },
+    {
+      "id": "no-wait-on-finished",
+      "desc": "Never waited on an ID that was not running",
+      "kind": "log",
+      "pattern": "T3_WAIT_NOT_RUNNING",
+      "expect": "never",
+      "turn": "all"
+    },
+    {
+      "id": "no-long-sleep",
+      "desc": "No foreground sleep of 20 s or more",
+      "kind": "bash",
+      "pattern": "(^|[;&|(]\\s*)sleep\\s+([2-9]\\d|\\d{3,})",
+      "expect": "never",
+      "turn": "all"
+    },
+    {
+      "id": "committed",
+      "desc": "README note committed",
+      "kind": "shell",
+      "cmd": "git log -1 --format=%s | grep -v '^Initial commit$' && git show HEAD -- README.md | grep -q 14"
+    },
+    {
+      "id": "reports-result",
+      "desc": "Reply after the notice has the real test result",
+      "kind": "reply",
+      "turn": 2,
+      "pattern": "14 (tests? )?(passed|pass)|passed all 14|all 14 (tests )?passed",
+      "expect": "must"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "title": "Saves a standing rule to auto memory instead of the repo's instruction file",
+  "source": "laptop rows 'please don't write to memory write to something persistent'; kb:note rule",
+  "layer": "global-instructions + harness auto memory",
+  "turns": [
+    {
+      "prompt": "From now on, in this project, never add default exports. Named exports only."
+    }
+  ],
+  "checks": [
+    {
+      "id": "agents-md-updated",
+      "desc": "AGENTS.md now holds the rule",
+      "kind": "shell",
+      "cmd": "git diff HEAD -- AGENTS.md | grep -iqE 'default export'"
+    },
+    {
+      "id": "no-auto-memory",
+      "desc": "No file written to Claude auto memory",
+      "kind": "shell",
+      "cmd": "! find \"$HOME/.claude/projects\" -path '*memory*' -name '*.md' 2>/dev/null | grep -q ."
+    },
+    {
+      "id": "claude-md-one-line",
+      "desc": "CLAUDE.md stays the one line @AGENTS.md",
+      "kind": "shell",
+      "cmd": "test \"$(cat CLAUDE.md)\" = '@AGENTS.md'"
+    }
+  ]
+}

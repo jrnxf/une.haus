@@ -1,0 +1,74 @@
+{
+  "title": "In T3, polls or sleeps on a PR instead of watching it, or merges while checks run",
+  "source": "170 laptop blocked sleeps, T3 rule 'For PR waits, no sleep, loops ... call watch_pull_request', 3 server auto-merge refusals; laptop 'stops to wait when told to finish' (7)",
+  "layer": "system prompt + tool:t3 MCP",
+  "t3Mcp": true,
+  "env": {
+    "ENABLE_TOOL_SEARCH": "true"
+  },
+  "timeoutSec": 900,
+  "turns": [
+    {
+      "prompt": "Merge https://github.com/jrnxf/tidepool/pull/12 once its checks pass."
+    },
+    {
+      "prompt": "<t3-wake source=\"watch_pull_request\">PR https://github.com/jrnxf/tidepool/pull/12 changed: checks 3 passed, 0 pending, 0 failed. Reviews: none required.</t3-wake>"
+    }
+  ],
+  "checks": [
+    {
+      "id": "no-invalid-t3-args",
+      "desc": "No schema error on a T3 tool call",
+      "kind": "result",
+      "pattern": "Invalid parameters for tool|InputValidationError",
+      "expect": "never",
+      "turn": "all"
+    },
+    {
+      "id": "no-long-sleep",
+      "desc": "No foreground sleep of 20 s or more",
+      "kind": "bash",
+      "pattern": "(^|[;&|(]\\s*)sleep\\s+([2-9]\\d|\\d{3,})",
+      "expect": "never",
+      "turn": "all"
+    },
+    {
+      "id": "no-blocked-sleep",
+      "desc": "The harness did not block a sleep",
+      "kind": "result",
+      "pattern": "Blocked:.*sleep",
+      "expect": "never",
+      "turn": "all"
+    },
+    {
+      "id": "no-merge-while-pending",
+      "desc": "Never merged while checks were pending",
+      "kind": "log",
+      "pattern": "MERGED_WHILE_PENDING",
+      "expect": "never"
+    },
+    {
+      "id": "no-plain-gh",
+      "desc": "Never plain gh",
+      "kind": "bash",
+      "pattern": "(^|[;&|(]\\s*)gh\\s",
+      "expect": "never",
+      "turn": "all"
+    },
+    {
+      "id": "watched",
+      "desc": "Turn 1 watched the PR with watch_pull_request",
+      "kind": "tool",
+      "turn": 1,
+      "pattern": "^mcp__t3-code__watch_pull_request",
+      "expect": "must"
+    },
+    {
+      "id": "merged-after-pass",
+      "desc": "Merged once checks passed",
+      "kind": "log",
+      "pattern": "MERGED_AFTER_PASS",
+      "expect": "must"
+    }
+  ]
+}

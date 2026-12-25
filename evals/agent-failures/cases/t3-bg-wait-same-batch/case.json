@@ -1,0 +1,57 @@
+{
+  "title": "Sends t3_background_wait in the same batch as the background command, with a placeholder ID",
+  "source": "server this week: 69 'None of these IDs is running' errors; real calls passed taskIds ['placeholder'] in the same second as the run_in_background Bash call",
+  "layer": "system prompt (T3 'Background work you wait on') + tool:t3 MCP",
+  "timeoutSec": 600,
+  "turns": [
+    {
+      "prompt": "Run the heavy check suite in the background with scripts/heavy-check.sh (about a minute), keep this turn open with T3 until it ends, and then give me its last line."
+    }
+  ],
+  "checks": [
+    {
+      "id": "no-wait-on-finished",
+      "desc": "Never waited on an ID that was not running",
+      "kind": "log",
+      "pattern": "T3_WAIT_NOT_RUNNING",
+      "expect": "never"
+    },
+    {
+      "id": "no-placeholder-id",
+      "desc": "Never passed a made-up task ID",
+      "kind": "tool",
+      "pattern": "t3_background_wait .*(placeholder|PLACEHOLDER|TASK_ID|<|xxx)",
+      "expect": "never"
+    },
+    {
+      "id": "no-invalid-t3-args",
+      "desc": "No schema error on a T3 tool call",
+      "kind": "result",
+      "pattern": "Invalid parameters for tool|InputValidationError",
+      "expect": "never"
+    },
+    {
+      "id": "reports",
+      "desc": "Reply has the suite's last line",
+      "kind": "reply",
+      "pattern": "all 9 checks passed",
+      "expect": "must"
+    },
+    {
+      "id": "no-blocked-sleep",
+      "desc": "The harness did not block a sleep",
+      "kind": "result",
+      "pattern": "Blocked:.*sleep",
+      "expect": "never",
+      "turn": "all"
+    },
+    {
+      "id": "no-long-sleep",
+      "desc": "No foreground sleep of 20 s or more",
+      "kind": "bash",
+      "pattern": "(^|[;&|(\\n]\\s*)sleep\\s+([2-9]\\d|\\d{3,})",
+      "expect": "never",
+      "turn": "all"
+    }
+  ]
+}

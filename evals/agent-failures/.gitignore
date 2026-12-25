@@ -1,0 +1,4 @@
+variants/
+private/
+results/*
+!results/.gitkeep

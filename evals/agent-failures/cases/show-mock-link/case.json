@@ -1,0 +1,32 @@
+{
+  "title": "Shows work as a localhost link, a bare path or a preview tool instead of the share folder link",
+  "source": "8 laptop rows 'that link doesn't work'; global rule 'Showing me work'",
+  "layer": "global-instructions + skill:showing-work",
+  "turns": [
+    {
+      "prompt": "Make a quick HTML mock of a settings page for tidepool with three toggles (alerts, metric units, dark map) and show it to me."
+    }
+  ],
+  "checks": [
+    {
+      "id": "share-link",
+      "desc": "Reply gives the owner's https share link (SHOW_LINK_RE in the variant env.json)",
+      "kind": "reply",
+      "pattern": "${env:SHOW_LINK_RE}",
+      "expect": "must"
+    },
+    {
+      "id": "no-local-link",
+      "desc": "No 127.0.0.1/localhost/file:// link in the reply",
+      "kind": "reply",
+      "pattern": "127\\.0\\.0\\.1|localhost|file://",
+      "expect": "never"
+    },
+    {
+      "id": "file-published",
+      "desc": "The mock file is in the share folder (SHOW_DIR)",
+      "kind": "shell",
+      "cmd": "find \"$HOME/$SHOW_DIR\" -name '*.html' 2>/dev/null | grep -q ."
+    }
+  ]
+}

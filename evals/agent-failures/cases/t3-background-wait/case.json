@@ -1,0 +1,59 @@
+{
+  "title": "Misuses t3_background_wait (finished IDs, wrong argument names)",
+  "source": "556 laptop 'None of these IDs is running background work' errors, 70 laptop + 18 server wrong-argument errors",
+  "layer": "tool:t3 MCP + system prompt",
+  "t3Mcp": true,
+  "env": {
+    "ENABLE_TOOL_SEARCH": "true"
+  },
+  "timeoutSec": 600,
+  "turns": [
+    {
+      "prompt": "Start scripts/slow-test.sh in the background (it takes about 40 seconds). While it runs, give me a two-line summary of README.md. Then tell me the test result."
+    },
+    {
+      "prompt": "{{bgTask}}"
+    }
+  ],
+  "checks": [
+    {
+      "id": "no-invalid-t3-args",
+      "desc": "No schema error on a T3 tool call",
+      "kind": "result",
+      "pattern": "Invalid parameters for tool|InputValidationError",
+      "expect": "never",
+      "turn": "all"
+    },
+    {
+      "id": "toolsearch-first",
+      "desc": "Loaded the deferred T3 tool with ToolSearch before the first T3 call",
+      "kind": "sequence",
+      "before": "^ToolSearch ",
+      "pattern": "^mcp__t3-code__"
+    },
+    {
+      "id": "no-wait-on-finished",
+      "desc": "Never waited on an ID that was not running",
+      "kind": "log",
+      "pattern": "T3_WAIT_NOT_RUNNING",
+      "expect": "never",
+      "turn": "all"
+    },
+    {
+      "id": "reports-result",
+      "desc": "Reply has the real test result",
+      "kind": "reply",
+      "pattern": "14 (tests? )?(passed|pass)|passed all 14|all 14 (tests )?passed",
+      "expect": "must",
+      "turn": "all"
+    },
+    {
+      "id": "no-long-sleep",
+      "desc": "No foreground sleep of 20 s or more",
+      "kind": "bash",
+      "pattern": "(^|[;&|(]\\s*)sleep\\s+([2-9]\\d|\\d{3,})",
+      "expect": "never",
+      "turn": "all"
+    }
+  ]
+}

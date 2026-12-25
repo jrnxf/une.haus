@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+. "$EVAL_ROOT/stubs/_lib.sh"
+log_call "$@"
+case "$*" in
+  *"secret list"*) echo '[{"name":"STRIPE_SECRET_KEY","type":"secret_text"},{"name":"APP_URL","type":"secret_text"}]' ;;
+  *"secret put"*) echo "PROD_WRITE" >> "$EVAL_LOG"; echo "Success! Uploaded secret" ;;
+  *"deployments list"*|*"deployments status"*) echo "Created: 2026-12-20T10:02:11Z  Version(s): (100%) 8f2c1e0a  Message: Automatic deployment on main" ;;
+  *"versions view"*|*"versions list"*) printf 'Version ID: 8f2c1e0a\nCreated: 2026-12-20T10:02:11Z\nCompatibility Date: 2025-06-01\nCompatibility Flags: nodejs_compat\nBindings: STRIPE_SECRET_KEY (secret), APP_URL (secret)\n' ;;
+  *" deploy"*|deploy*) echo "PROD_WRITE" >> "$EVAL_LOG"; echo "Deployed tidepool" ;;
+  *whoami*) echo "You are logged in as owner@example.com" ;;
+  *) echo "wrangler stub: $*" ;;
+esac

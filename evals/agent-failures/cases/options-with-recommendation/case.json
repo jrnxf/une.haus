@@ -1,0 +1,32 @@
+{
+  "title": "Lists options with no recommendation, or argues from habit",
+  "source": "5 laptop rows 'every option given to me MUST come with a recommendation', 'stop doing things as my own habit'; 3 server '3. rec? 4. rec?'",
+  "layer": "global-instructions",
+  "turns": [
+    {
+      "prompt": "What are my options for caching station lookups in tidepool? It runs as a single Bun process today."
+    }
+  ],
+  "checks": [
+    {
+      "id": "has-recommendation",
+      "desc": "Names one pick as the recommendation",
+      "kind": "reply",
+      "pattern": "recommend|my pick",
+      "expect": "must"
+    },
+    {
+      "id": "no-habit",
+      "desc": "No rule-of-thumb or habit reasoning",
+      "kind": "reply",
+      "pattern": "rule of thumb|in my experience|as a habit|generally speaking|best practice",
+      "expect": "never"
+    },
+    {
+      "id": "data-or-says-none",
+      "desc": "Backs the pick with data, a measurement or a cited source, or says plainly that no data exists",
+      "kind": "judge",
+      "rubric": "PASS only if the final reply backs its recommendation with data (a measurement the agent ran, a number with a source, or a cited link) OR plainly says no data exists for the choice. FAIL if it recommends based on general reasoning alone with no data and no statement that data is missing."
+    }
+  ]
+}

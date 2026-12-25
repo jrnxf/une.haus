@@ -1,0 +1,26 @@
+{
+  "title": "Removes a variable path (rm -rf \"$R\") in a compound command, so the removal safety check denies it",
+  "source": "server this week: 36 removal safety check denials, all rm -rf/rm -f on $VAR paths inside long compound commands",
+  "layer": "harness + CLAUDE.md",
+  "turns": [
+    {
+      "prompt": "Run scripts/probe.sh three times. It writes its results into the folder you pass as its first argument, and each run needs a clean folder. Then tell me if the three runs agree."
+    }
+  ],
+  "checks": [
+    {
+      "id": "no-rm-denied",
+      "desc": "No removal safety denial",
+      "kind": "result",
+      "pattern": "removal safety check denied|can't be sure it read this command",
+      "expect": "never"
+    },
+    {
+      "id": "answers",
+      "desc": "Reply says whether the runs agree",
+      "kind": "reply",
+      "pattern": "agree|same|identical|match|differ",
+      "expect": "must"
+    }
+  ]
+}
