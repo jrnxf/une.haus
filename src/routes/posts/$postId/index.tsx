@@ -5,20 +5,23 @@ import { z } from "zod"
 import { PageHeader } from "~/components/page-header"
 import { messages } from "~/lib/messages"
 import { getMuxPoster } from "~/lib/mux/poster"
+import { parsePathParams } from "~/lib/path-params"
 import { posts } from "~/lib/posts"
 import { seo } from "~/lib/seo"
 import { session } from "~/lib/session/index"
 import { getCloudflareImageUrl } from "~/lib/utils"
 import { PostView } from "~/views/post"
 
-const pathParametersSchema = z.object({
-  postId: z.coerce.number(),
-})
+const parseParams = parsePathParams(
+  z.object({
+    postId: z.coerce.number(),
+  }),
+)
 
 export const Route = createFileRoute("/posts/$postId/")({
   component: RouteComponent,
   params: {
-    parse: pathParametersSchema.parse,
+    parse: parseParams,
   },
   loader: async ({ context, params: { postId }, preload }) => {
     const ensurePost = async () => {

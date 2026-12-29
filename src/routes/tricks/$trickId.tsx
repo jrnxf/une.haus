@@ -16,6 +16,7 @@ import {
   EmptyTitle,
 } from "~/components/ui/empty"
 import { getMuxPoster } from "~/lib/mux/poster"
+import { parseTrickParams } from "~/lib/path-params"
 import { seo } from "~/lib/seo"
 import { session } from "~/lib/session"
 import { tricks } from "~/lib/tricks"
@@ -24,6 +25,7 @@ import { users } from "~/lib/users"
 import { DetailHeader } from "~/views/detail-header"
 
 export const Route = createFileRoute("/tricks/$trickId")({
+  params: { parse: parseTrickParams },
   loader: async ({ context, params }) => {
     const [graph, sessionData] = await Promise.all([
       context.queryClient.ensureQueryData(tricks.graph.queryOptions()),

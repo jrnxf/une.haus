@@ -21,6 +21,7 @@ import { UserVideosListView } from "~/components/users/user-videos-list-view"
 import { useFilteredList } from "~/hooks/use-filtered-list"
 import { useLab } from "~/lib/labs/hooks"
 import { listViewSearchSchema } from "~/lib/list-view/engine"
+import { parseUserParams } from "~/lib/path-params"
 import { seo } from "~/lib/seo"
 import { session } from "~/lib/session/index"
 import { users } from "~/lib/users"
@@ -35,7 +36,7 @@ type VideoQueryParams = {
 
 export const Route = createFileRoute("/users/$userId/videos")({
   component: VideosPage,
-  params: users.get.schema,
+  params: { parse: parseUserParams },
   validateSearch: userVideosFiltersSchema.extend({
     // The linear-style list view (labs) keeps its own params.
     ...listViewSearchSchema.shape,

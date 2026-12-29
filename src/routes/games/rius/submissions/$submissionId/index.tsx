@@ -13,6 +13,7 @@ import { invariant } from "~/lib/invariant"
 import { messages } from "~/lib/messages"
 import { useCreateMessage } from "~/lib/messages/hooks"
 import { getMuxPoster } from "~/lib/mux/poster"
+import { parsePathParams } from "~/lib/path-params"
 import { useLikeUnlikeRecord } from "~/lib/reactions/hooks"
 import { seo } from "~/lib/seo"
 import { useSessionUser } from "~/lib/session/hooks"
@@ -21,14 +22,16 @@ import { DetailActionsMenu } from "~/views/detail-actions-menu"
 import { DetailHeader } from "~/views/detail-header"
 import { MessagesView } from "~/views/messages"
 
-const pathParametersSchema = z.object({
-  submissionId: z.coerce.number(),
-})
+const parseParams = parsePathParams(
+  z.object({
+    submissionId: z.coerce.number(),
+  }),
+)
 
 export const Route = createFileRoute("/games/rius/submissions/$submissionId/")({
   component: RouteComponent,
   params: {
-    parse: pathParametersSchema.parse,
+    parse: parseParams,
   },
   loader: async ({ context, params: { submissionId }, preload }) => {
     const ensureSubmission = async () => {

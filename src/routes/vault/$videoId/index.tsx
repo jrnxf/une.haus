@@ -12,6 +12,7 @@ import { invariant } from "~/lib/invariant"
 import { messages } from "~/lib/messages"
 import { useCreateMessage } from "~/lib/messages/hooks"
 import { getMuxPoster } from "~/lib/mux/poster"
+import { parsePathParams } from "~/lib/path-params"
 import { useLikeUnlikeRecord } from "~/lib/reactions/hooks"
 import { seo } from "~/lib/seo"
 import { useIsAdmin, useSessionUser } from "~/lib/session/hooks"
@@ -22,14 +23,16 @@ import { MessagesView } from "~/views/messages"
 
 import type { UserDiscipline } from "~/db/enums"
 
-const pathParametersSchema = z.object({
-  videoId: z.coerce.number(),
-})
+const parseParams = parsePathParams(
+  z.object({
+    videoId: z.coerce.number(),
+  }),
+)
 
 export const Route = createFileRoute("/vault/$videoId/")({
   component: RouteComponent,
   params: {
-    parse: pathParametersSchema.parse,
+    parse: parseParams,
   },
   loader: async ({ context, params: { videoId }, preload }) => {
     const ensureVideo = async () => {

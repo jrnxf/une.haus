@@ -5,17 +5,20 @@ import { z } from "zod"
 import { EditRiuSetForm } from "~/components/forms/games/rius"
 import { PageHeader } from "~/components/page-header"
 import { games } from "~/lib/games"
+import { parsePathParams } from "~/lib/path-params"
 import { session } from "~/lib/session/index"
 import { errorFmt } from "~/lib/utils"
 
-const pathParametersSchema = z.object({
-  setId: z.coerce.number(),
-})
+const parseParams = parsePathParams(
+  z.object({
+    setId: z.coerce.number(),
+  }),
+)
 
 export const Route = createFileRoute("/_authed/games/rius/sets/$setId/edit")({
   component: RouteComponent,
   params: {
-    parse: pathParametersSchema.parse,
+    parse: parseParams,
   },
   loader: async ({ context, params: { setId } }) => {
     let set

@@ -25,19 +25,22 @@ import { Input } from "~/components/ui/input"
 import { Textarea } from "~/components/ui/textarea"
 import { USER_DISCIPLINES } from "~/db/enums"
 import { invariant } from "~/lib/invariant"
+import { parsePathParams } from "~/lib/path-params"
 import { session } from "~/lib/session"
 import { users } from "~/lib/users"
 import { utv } from "~/lib/utv/core"
 
 import type { UtvVideoSuggestionDiff } from "~/db/schema"
 
-const pathParametersSchema = z.object({
-  videoId: z.coerce.number(),
-})
+const parseParams = parsePathParams(
+  z.object({
+    videoId: z.coerce.number(),
+  }),
+)
 
 export const Route = createFileRoute("/_authed/vault/$videoId/suggest")({
   params: {
-    parse: pathParametersSchema.parse,
+    parse: parseParams,
   },
   beforeLoad: async ({ context, params }) => {
     const sessionData = await context.queryClient.ensureQueryData(

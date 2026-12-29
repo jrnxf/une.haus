@@ -15,6 +15,7 @@ import {
   EmptyTitle,
 } from "~/components/ui/empty"
 import { Progress } from "~/components/ui/progress"
+import { parseUserParams } from "~/lib/path-params"
 import { seo } from "~/lib/seo"
 import { useSessionUser } from "~/lib/session/hooks"
 import { session } from "~/lib/session/index"
@@ -24,7 +25,7 @@ import { errorFmt } from "~/lib/utils"
 
 export const Route = createFileRoute("/users/$userId/tricks")({
   component: RouteComponent,
-  params: users.get.schema,
+  params: { parse: parseUserParams },
   loader: async ({ context, params: { userId } }) => {
     try {
       const [user] = await Promise.all([

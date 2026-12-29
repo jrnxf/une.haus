@@ -18,6 +18,7 @@ import { Label } from "~/components/ui/label"
 import { VideoPlayer } from "~/components/video-player"
 import { invariant } from "~/lib/invariant"
 import { getMuxPoster } from "~/lib/mux/poster"
+import { parsePathParams } from "~/lib/path-params"
 import { session } from "~/lib/session"
 import { generateOrderId, type OrderedRiderEntry } from "~/lib/tourney/bracket"
 import { users } from "~/lib/users"
@@ -27,13 +28,15 @@ import type { MuxPlayerRefAttributes } from "@mux/mux-player-react"
 
 import type { UserDiscipline } from "~/db/enums"
 
-const pathParametersSchema = z.object({
-  videoId: z.coerce.number(),
-})
+const parseParams = parsePathParams(
+  z.object({
+    videoId: z.coerce.number(),
+  }),
+)
 
 export const Route = createFileRoute("/vault/$videoId/edit")({
   params: {
-    parse: pathParametersSchema.parse,
+    parse: parseParams,
   },
   beforeLoad: async ({ context, params }) => {
     const sessionData = await context.queryClient.ensureQueryData(

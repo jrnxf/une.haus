@@ -19,6 +19,7 @@ import {
 } from "~/components/ui/empty"
 import { Field, FieldLabel } from "~/components/ui/field"
 import { getMuxPoster } from "~/lib/mux/poster"
+import { parseTrickParams } from "~/lib/path-params"
 import { tricks } from "~/lib/tricks"
 import { useLandTrick } from "~/lib/tricks/landings/hooks"
 import { cn } from "~/lib/utils"
@@ -27,6 +28,7 @@ import { cn } from "~/lib/utils"
 const strip = (s: string) => s.toLowerCase().replaceAll(/[^a-z0-9]/g, "")
 
 export const Route = createFileRoute("/_authed/tricks/$trickId/land")({
+  params: { parse: parseTrickParams },
   loader: async ({ context, params }) => {
     const trickId = Number(params.trickId)
     await Promise.all([

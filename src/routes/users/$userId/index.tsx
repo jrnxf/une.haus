@@ -2,6 +2,7 @@ import { useSuspenseQuery } from "@tanstack/react-query"
 import { createFileRoute, redirect } from "@tanstack/react-router"
 
 import { PageHeader } from "~/components/page-header"
+import { parseUserParams } from "~/lib/path-params"
 import { seo } from "~/lib/seo"
 import { session } from "~/lib/session/index"
 import { tricks } from "~/lib/tricks"
@@ -11,7 +12,7 @@ import { UserView } from "~/views/user"
 
 export const Route = createFileRoute("/users/$userId/")({
   component: RouteComponent,
-  params: users.get.schema,
+  params: { parse: parseUserParams },
   loader: async ({ context, params: { userId } }) => {
     try {
       const [user] = await Promise.all([

@@ -32,6 +32,7 @@ import {
 } from "~/components/ui/empty"
 import { Textarea } from "~/components/ui/textarea"
 import { VideoPlayer } from "~/components/video-player"
+import { parseTrickParams } from "~/lib/path-params"
 import { tricks } from "~/lib/tricks"
 import { MULTIPLE_TRICKS_REJECTION } from "~/lib/tricks/videos/schemas"
 
@@ -39,6 +40,7 @@ const MAX_ACTIVE_VIDEOS = 5
 const MAX_PINNED_VIDEOS = 3
 
 export const Route = createFileRoute("/_authed/admin/tricks/$trickId/videos")({
+  params: { parse: parseTrickParams },
   loader: async ({ context, params }) => {
     const trickId = Number(params.trickId)
     await Promise.all([

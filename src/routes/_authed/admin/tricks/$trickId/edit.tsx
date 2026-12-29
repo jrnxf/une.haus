@@ -11,10 +11,12 @@ import {
   type TrickFormDefaultValues,
 } from "~/components/forms/trick"
 import { PageHeader } from "~/components/page-header"
+import { parseTrickParams } from "~/lib/path-params"
 import { tricks } from "~/lib/tricks"
 import { users } from "~/lib/users"
 
 export const Route = createFileRoute("/_authed/admin/tricks/$trickId/edit")({
+  params: { parse: parseTrickParams },
   loader: async ({ context, params }) => {
     await Promise.all([
       context.queryClient.ensureQueryData(
