@@ -17,6 +17,7 @@ import { invariant } from "~/lib/invariant"
 import { messages } from "~/lib/messages"
 import { useCreateMessage } from "~/lib/messages/hooks"
 import { getMuxPoster } from "~/lib/mux/poster"
+import { parsePathParams } from "~/lib/path-params"
 import { useLikeUnlikeRecord } from "~/lib/reactions/hooks"
 import { seo } from "~/lib/seo"
 import { session } from "~/lib/session/index"
@@ -28,14 +29,16 @@ import { DetailHeader } from "~/views/detail-header"
 import type { useSessionUser } from "~/lib/session/hooks"
 import type { ServerFnReturn } from "~/lib/types"
 
-const pathParametersSchema = z.object({
-  setId: z.coerce.number(),
-})
+const parseParams = parsePathParams(
+  z.object({
+    setId: z.coerce.number(),
+  }),
+)
 
 export const Route = createFileRoute("/games/rius/sets/$setId/")({
   component: RouteComponent,
   params: {
-    parse: pathParametersSchema.parse,
+    parse: parseParams,
   },
   loader: async ({ context, params: { setId }, preload }) => {
     const ensureSet = async () => {

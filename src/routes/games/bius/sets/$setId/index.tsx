@@ -18,6 +18,7 @@ import { invariant } from "~/lib/invariant"
 import { messages } from "~/lib/messages"
 import { useCreateMessage } from "~/lib/messages/hooks"
 import { getMuxPoster } from "~/lib/mux/poster"
+import { parsePathParams } from "~/lib/path-params"
 import { useLikeUnlikeRecord } from "~/lib/reactions/hooks"
 import { seo } from "~/lib/seo"
 import { useSessionUser } from "~/lib/session/hooks"
@@ -26,14 +27,16 @@ import { CollapsibleMessages } from "~/views/collapsible-messages"
 import { DetailActionsMenu } from "~/views/detail-actions-menu"
 import { DetailHeader } from "~/views/detail-header"
 
-const pathParametersSchema = z.object({
-  setId: z.coerce.number(),
-})
+const parseParams = parsePathParams(
+  z.object({
+    setId: z.coerce.number(),
+  }),
+)
 
 export const Route = createFileRoute("/games/bius/sets/$setId/")({
   component: RouteComponent,
   params: {
-    parse: pathParametersSchema.parse,
+    parse: parseParams,
   },
   loader: async ({ context, params: { setId }, preload }) => {
     try {

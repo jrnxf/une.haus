@@ -23,20 +23,23 @@ import {
 } from "~/components/ui/form"
 import { Input } from "~/components/ui/input"
 import { Textarea } from "~/components/ui/textarea"
+import { parsePathParams } from "~/lib/path-params"
 import { useIsAdmin } from "~/lib/session/hooks"
 import { tricks } from "~/lib/tricks"
 
 import type { GlossaryProposalDiff } from "~/db/schema"
 
-const pathParametersSchema = z.object({
-  elementId: z.coerce.number(),
-})
+const parseParams = parsePathParams(
+  z.object({
+    elementId: z.coerce.number(),
+  }),
+)
 
 export const Route = createFileRoute(
   "/_authed/tricks/glossary/elements/$elementId/suggest",
 )({
   params: {
-    parse: pathParametersSchema.parse,
+    parse: parseParams,
   },
   loader: async ({ context }) => {
     await context.queryClient.ensureQueryData(

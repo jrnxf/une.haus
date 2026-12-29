@@ -4,6 +4,7 @@ import { ActivityFeed, ActivityListView } from "~/components/activity-feed"
 import { PageHeader } from "~/components/page-header"
 import { useLab } from "~/lib/labs/hooks"
 import { listViewSearchSchema } from "~/lib/list-view/engine"
+import { parseUserParams } from "~/lib/path-params"
 import { seo } from "~/lib/seo"
 import { session } from "~/lib/session/index"
 import { users } from "~/lib/users"
@@ -12,7 +13,7 @@ import { errorFmt } from "~/lib/utils"
 
 export const Route = createFileRoute("/users/$userId/activity")({
   component: RouteComponent,
-  params: users.get.schema,
+  params: { parse: parseUserParams },
   // The linear-style activity view (labs) keeps its filter in the URL.
   validateSearch: listViewSearchSchema,
   loaderDeps: ({ search }) => ({ filters: search.filters }),

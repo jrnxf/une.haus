@@ -27,12 +27,14 @@ import {
 } from "~/components/ui/form"
 import { Input } from "~/components/ui/input"
 import { Textarea } from "~/components/ui/textarea"
+import { parseTrickParams } from "~/lib/path-params"
 import { session } from "~/lib/session"
 import { tricks } from "~/lib/tricks"
 
 import type { TrickSuggestionDiff } from "~/db/schema"
 
 export const Route = createFileRoute("/_authed/tricks/$trickId/suggest")({
+  params: { parse: parseTrickParams },
   beforeLoad: async ({ context, params }) => {
     const sessionData = await context.queryClient.ensureQueryData(
       session.get.queryOptions(),

@@ -15,14 +15,17 @@ import {
   EmptyTitle,
 } from "~/components/ui/empty"
 import { games } from "~/lib/games"
+import { parsePathParams } from "~/lib/path-params"
 
-const pathParametersSchema = z.object({
-  roundId: z.coerce.number(),
-})
+const parseParams = parsePathParams(
+  z.object({
+    roundId: z.coerce.number(),
+  }),
+)
 
 export const Route = createFileRoute("/games/sius/_browse/$roundId/")({
   params: {
-    parse: pathParametersSchema.parse,
+    parse: parseParams,
   },
   loader: async ({ context, params: { roundId } }) => {
     const rounds = await context.queryClient.ensureQueryData(

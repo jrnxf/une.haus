@@ -23,20 +23,23 @@ import {
 } from "~/components/ui/form"
 import { Input } from "~/components/ui/input"
 import { POST_TAGS } from "~/db/enums"
+import { parsePathParams } from "~/lib/path-params"
 import { posts } from "~/lib/posts"
 import { session } from "~/lib/session/index"
 import { errorFmt } from "~/lib/utils"
 
 import type { ServerFnReturn } from "~/lib/types"
 
-const pathParametersSchema = z.object({
-  postId: z.coerce.number(),
-})
+const parseParams = parsePathParams(
+  z.object({
+    postId: z.coerce.number(),
+  }),
+)
 
 export const Route = createFileRoute("/_authed/posts/$postId/edit")({
   component: RouteComponent,
   params: {
-    parse: pathParametersSchema.parse,
+    parse: parseParams,
   },
   beforeLoad: async ({ context, params: { postId } }) => {
     const post = await context.queryClient.ensureQueryData(

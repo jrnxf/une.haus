@@ -6,16 +6,19 @@ import { AddSetForm, CreateFirstSetForm } from "~/components/forms/games/sius"
 import { PageHeader } from "~/components/page-header"
 import { games } from "~/lib/games"
 import { invariant } from "~/lib/invariant"
+import { parsePathParams } from "~/lib/path-params"
 import { session } from "~/lib/session/index"
 
-const paramsSchema = z.object({
-  siuId: z.coerce.number().int().positive(),
-})
+const parseParams = parsePathParams(
+  z.object({
+    siuId: z.coerce.number().int().positive(),
+  }),
+)
 
 export const Route = createFileRoute("/_authed/games/sius/$siuId/upload")({
   component: RouteComponent,
   params: {
-    parse: paramsSchema.parse,
+    parse: parseParams,
   },
   loader: async ({ context, params }) => {
     const rounds = await context.queryClient.ensureQueryData(
