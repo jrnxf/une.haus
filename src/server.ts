@@ -4,6 +4,7 @@ import * as Sentry from "@sentry/cloudflare"
 import handler from "@tanstack/react-start/server-entry"
 
 import { runWithRequestDb } from "~/db"
+import { D1_BOOKMARK_COOKIE, readBookmark } from "~/lib/d1-bookmark"
 import { runWithExecutionContext } from "~/lib/execution-context"
 import { ROTATION_CRON } from "~/lib/games/rius/lifecycle"
 import { rotate } from "~/lib/games/rius/lifecycle.server"
@@ -74,17 +75,6 @@ function withEarlyHints(response: Response): Response {
   const withLink = new Response(response.body, response)
   withLink.headers.append("Link", EARLY_HINTS_LINK)
   return withLink
-}
-
-// D1 Sessions API bookmark round-trip: the cookie carries the database
-// version this browser last saw, so the next request's session never reads
-// a replica older than that (read-your-writes across requests).
-const D1_BOOKMARK_COOKIE = "d1-bookmark"
-
-function readBookmark(request: Request): string | undefined {
-  const cookie = request.headers.get("cookie") ?? ""
-  const match = cookie.match(/(?:^|;\s*)d1-bookmark=([^;]+)/)
-  return match?.[1]
 }
 
 function withBookmark(response: Response, bookmark: string | null): Response {
